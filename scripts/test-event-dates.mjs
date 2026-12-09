@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  compareEventListOrder,
   getEventLastDate,
   getNextEventDate,
   getTokyoDateString,
@@ -104,4 +105,21 @@ test("discovery filtering drops ended and stale events without changing the fres
     ),
     false,
   );
+});
+
+test("list sorts inclusive period, next occurrence, descending priority and stable ID", () => {
+  const today = "2026-12-09";
+  const event = (id, start_date, end_date, display_priority = 1, occurrence_dates) =>
+    ({ id, start_date, end_date, display_priority, occurrence_dates });
+  const items = [
+    event("long", "2026-11-01", "2027-01-08", 100),
+    event("future", "2026-12-20", "2026-12-20", 100),
+    event("b", today, today),
+    event("high", today, null, 10),
+    event("a", today, null),
+    event("recurring", "2026-12-08", "2026-12-12", 100, ["2026-12-08", "2026-12-12"]),
+    event("ongoing", "2026-12-08", "2026-12-12"),
+  ];
+  assert.deepEqual(items.sort((a, b) => compareEventListOrder(a, b, today)).map(e => e.id),
+    ["high", "a", "b", "future", "ongoing", "recurring", "long"]);
 });

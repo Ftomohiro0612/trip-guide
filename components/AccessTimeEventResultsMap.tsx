@@ -10,27 +10,25 @@ import { refreshEventViewsForDate } from "@/lib/event-dates";
 import type { MapFacility } from "@/lib/map-facilities";
 
 export default function AccessTimeEventResultsMap({
-  entries,
+  facilities: mapFacilities,
   views: inputViews,
   maxAgeDays,
 }: {
-  entries: { facility: MapFacility; eventIds: string[] }[];
+  facilities: MapFacility[];
   views: EventViewsInput;
   maxAgeDays: number;
 }) {
   const views = useEventViews(inputViews);
   const today = useTokyoToday();
   const facilities = useMemo(() => {
-    const currentIds = new Set(
+    const currentFacilityIds = new Set(
       (today
         ? refreshEventViewsForDate(views, today, maxAgeDays)
         : views
-      ).map((view) => view.event.id),
+      ).map((view) => view.event.facility_id),
     );
-    return entries.flatMap(({ facility, eventIds }) =>
-      eventIds.some((id) => currentIds.has(id)) ? [facility] : [],
-    );
-  }, [entries, maxAgeDays, today, views]);
+    return mapFacilities.filter((facility) => currentFacilityIds.has(facility.id));
+  }, [mapFacilities, maxAgeDays, today, views]);
 
   if (facilities.length === 0) return null;
 

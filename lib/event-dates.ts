@@ -109,6 +109,26 @@ export function getNextEventDate(
   return event.start_date <= todayString ? todayString : event.start_date;
 }
 
+type ListEvent = Pick<EventDateFields, "start_date" | "end_date" | "occurrence_dates"> & {
+  id: string;
+  display_priority: number;
+};
+
+function periodDays(event: ListEvent): number {
+  if (!event.end_date) return 1;
+  if (!event.start_date) return Infinity;
+  return (daysBetween(event.start_date, event.end_date) ?? Infinity) + 1;
+}
+
+export function compareEventListOrder(a: ListEvent, b: ListEvent, today: string): number {
+  const periodOrder = periodDays(a) - periodDays(b);
+  if (periodOrder) return periodOrder;
+  const nextA = getNextEventDate(a, today) ?? "9999-99-99";
+  const nextB = getNextEventDate(b, today) ?? "9999-99-99";
+  return nextA.localeCompare(nextB) || b.display_priority - a.display_priority ||
+    (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
+
 export function isThisWeekend(
   event: Pick<EventDateFields, "end_date" | "occurrence_dates" | "start_date">,
   today: string | Date = getTokyoDateString(),

@@ -22,6 +22,7 @@ const {
   selectChildEventViews,
   selectSeasonalEventViews,
 } = require("../lib/event-discovery.ts");
+const { selectAreaEventPicks } = require("../lib/event-area-recommendations.ts");
 const { selectSeasonalFacilities } = require("../lib/seasonal-facilities.ts");
 
 test("child picks prefer Tier A, avoid seasonal overlap, facilities, and themes", () => {
@@ -117,3 +118,24 @@ function facility(id, description, prefectureId, categoryId) {
     things_to_do: [],
   };
 }
+
+test("regional picks widen to three, preferring unrepresented facilities and themes", () => {
+  const today = "2026-12-09";
+  const views = [
+    view("local", 1, "mie", ["science"], today),
+    view("other-science", 2, "tokyo", ["space"], today),
+    view("workshop", 3, "tokyo", ["craft"], today),
+    view("animals", 4, "tokyo", ["animal_contact"], today),
+    view("same-venue", 1, "mie", ["science"], today),
+    view("expired", 5, "osaka", ["craft"], "2026-11-01"),
+  ];
+  const select = areas => selectAreaEventPicks(views, today, areas);
+  assert.deepEqual(select(["osaka"]), select([]));
+  const mixed = select(["mie"]);
+  assert.equal(mixed.localCount, 1);
+  assert.deepEqual(mixed.picks.map(p => p.view.event.id), ["local", "animals", "workshop"]);
+  const local = select(["tokyo"]);
+  assert.equal(local.localCount, 3);
+  assert.ok(local.picks.every(p => p.view.event.prefecture === "tokyo"));
+  assert.equal(select(["tokyo", "mie"]).localCount, 3);
+});

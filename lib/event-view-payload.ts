@@ -4,6 +4,7 @@ import type { EventItem, EventView } from "@/lib/events";
 // the client boundary. Research evidence stays in the canonical server data.
 const EVENT_FIELDS = [
   "id",
+  "display_priority",
   "facility_id",
   "venue_name",
   "prefecture",
