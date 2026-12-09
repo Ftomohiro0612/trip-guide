@@ -54,21 +54,30 @@ export function isEventCurrentOnDate(
 export function isEventDiscoverableOnDate(
   event: EventDateFields,
   today: string | Date,
-  maxAgeDays: number,
+  maxAgeDays: number | null,
+  facilityIds?: ReadonlySet<number>,
 ): boolean {
   const todayString = normalizeDateInput(today);
-  const checkedAgeDays = daysBetween(event.source_checked_at, todayString);
+  // Client views have already passed the server's facility ID lookup.
   const hasValidVenue =
-    event.facility_id !== null || Boolean(event.venue_name?.trim());
+    event.facility_id === null
+      ? Boolean(event.venue_name?.trim())
+      : facilityIds?.has(event.facility_id) ?? true;
 
+  if (
+    !VISIBLE_EVENT_STATUSES.has(event.status) ||
+    !hasValidVenue ||
+    !isEventCurrentOnDate(event, todayString) ||
+    !/^https?:\/\/\S+$/u.test(event.official_url.trim())
+  ) {
+    return false;
+  }
+
+  const checkedAgeDays = daysBetween(event.source_checked_at, todayString);
   return (
-    VISIBLE_EVENT_STATUSES.has(event.status) &&
-    isEventCurrentOnDate(event, todayString) &&
     checkedAgeDays !== null &&
     checkedAgeDays >= 0 &&
-    checkedAgeDays <= maxAgeDays &&
-    /^https?:\/\/\S+$/u.test(event.official_url.trim()) &&
-    hasValidVenue
+    (maxAgeDays === null || checkedAgeDays <= maxAgeDays)
   );
 }
 
@@ -78,7 +87,7 @@ export function refreshEventViewsForDate<
 >(
   views: readonly TView[],
   today: string,
-  maxAgeDays: number,
+  maxAgeDays: number | null,
 ): TView[] {
   return views
     .filter((view) =>
@@ -107,6 +116,26 @@ export function getNextEventDate(
   const endDate = isDateOnly(event.end_date) ? event.end_date : event.start_date;
   if (endDate < todayString) return null;
   return event.start_date <= todayString ? todayString : event.start_date;
+}
+
+type ListEvent = Pick<EventDateFields, "start_date" | "end_date" | "occurrence_dates"> & {
+  id: string;
+  display_priority: number;
+};
+
+function periodDays(event: ListEvent): number {
+  if (!event.end_date) return 1;
+  if (!event.start_date) return Infinity;
+  return (daysBetween(event.start_date, event.end_date) ?? Infinity) + 1;
+}
+
+export function compareEventListOrder(a: ListEvent, b: ListEvent, today: string): number {
+  const periodOrder = periodDays(a) - periodDays(b);
+  if (periodOrder) return periodOrder;
+  const nextA = getNextEventDate(a, today) ?? "9999-99-99";
+  const nextB = getNextEventDate(b, today) ?? "9999-99-99";
+  return nextA.localeCompare(nextB) || b.display_priority - a.display_priority ||
+    (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 }
 
 export function isThisWeekend(

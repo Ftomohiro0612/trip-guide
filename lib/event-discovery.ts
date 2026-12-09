@@ -203,6 +203,7 @@ export function selectChildEventViews(
   today: string,
   excludedEventIds: ReadonlySet<string> = new Set(),
   limit = 3,
+  priorThemes: readonly string[] = [],
 ): ChildEventSelection {
   const horizon = addDays(today, EVENT_CHILD_PICK_HORIZON_DAYS);
   const candidates = views.flatMap((view) => {
@@ -229,7 +230,7 @@ export function selectChildEventViews(
     .sort(compareChildCandidates);
   const picks: ChildEventCandidate[] = [];
   const facilities = new Set<string>();
-  const themes = new Set<string>();
+  const themes = new Set(priorThemes);
 
   for (const candidate of ranked) {
     if (picks.length >= limit) break;

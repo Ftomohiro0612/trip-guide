@@ -27,6 +27,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import CategoryIcon from "@/components/CategoryIcon";
 import styles from "./MapView.module.css";
 import type { PrefectureId } from "@/types/facility";
+import {
+  CURRENT_LOCATION_EVENT_NAME, persistMapCurrentLocation, readMapLocation, requestCurrentLocation, shareEventMapLocation,
+} from "@/lib/current-location-session";
 import type { MapFacility } from "@/lib/map-facilities";
 import { driveTimeEstimateLabel, haversineDistanceKm } from "@/lib/distance";
 import { formatBBoxParam, parseBBoxParam } from "@/lib/geo-bounds";
@@ -105,8 +108,6 @@ const DEFAULT_ZOOM = 8;
 
 const LOCATION_GUIDE_TEXT =
   "「📍 現在地」を押すと地図に現在地を表示します。現在地はサーバーに送信せず、このタブ内で一時的に利用します。";
-const CURRENT_LOCATION_STORAGE_KEY = "mapview:currentLocation";
-const CURRENT_LOCATION_EVENT_NAME = "mapview:currentLocation";
 
 type CurrentLocationSource = "locate" | "restore";
 type CurrentLocationState = {
@@ -169,32 +170,8 @@ function readPersistedState(storageKey?: string): PersistedMapViewState | null {
 }
 
 function readPersistedCurrentLocation(): CurrentLocationState | null {
-  if (typeof window === "undefined") return null;
-
-  try {
-    const raw = window.sessionStorage.getItem(CURRENT_LOCATION_STORAGE_KEY);
-    if (!raw) return null;
-
-    const parsed = JSON.parse(raw);
-    if (!validCenter(parsed)) return null;
-
-    return { position: parsed, source: "restore" };
-  } catch {
-    return null;
-  }
-}
-
-function persistCurrentLocation(position: [number, number]) {
-  if (typeof window === "undefined") return;
-
-  try {
-    window.sessionStorage.setItem(
-      CURRENT_LOCATION_STORAGE_KEY,
-      JSON.stringify(position),
-    );
-  } catch {
-    // sessionStorage may be unavailable or full; current location should still display.
-  }
+  const position = readMapLocation();
+  return position ? { position, source: "restore" } : null;
 }
 
 interface PlacedFacility extends MapFacility {
@@ -220,6 +197,7 @@ export default function MapView({
   highlightedFacilityId,
   totalItems,
 }: Props) {
+  const pathname = usePathname();
   const placed = useMemo(() => facilities.filter(hasCoords), [facilities]);
   const searchParams = useSearchParams();
   const area = enableAreaSearch ? parseBBoxParam(searchParams.get("bbox")) : null;
@@ -311,7 +289,7 @@ export default function MapView({
     }
 
     setLocating(true);
-    navigator.geolocation.getCurrentPosition(
+    requestCurrentLocation(
       (position) => {
         setLocating(false);
         setLocationNotice(null);
@@ -319,14 +297,14 @@ export default function MapView({
           position.coords.latitude,
           position.coords.longitude,
         ];
-        persistCurrentLocation(nextPosition);
+        if (pathname === "/events") shareEventMapLocation(nextPosition);
+        else persistMapCurrentLocation(nextPosition);
         setCurrentLocation({ position: nextPosition, source: "locate" });
       },
       () => {
         setLocating(false);
         setLocationNotice("位置情報を取得できませんでした（ブラウザの許可が必要です）");
       },
-      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 },
     );
   };
 

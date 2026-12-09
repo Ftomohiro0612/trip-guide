@@ -4,10 +4,12 @@ import { useEventViews } from "@/components/useEventViews";
 import type { EventViewsInput } from "@/lib/event-view-payload";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import AreaEventRecommendations from "@/components/AreaEventRecommendations";
+import type { PrefectureCenter } from "@/lib/event-area-recommendations";
 import EventCard from "@/components/EventCard";
 import EventDateReservationFilters from "@/components/EventDateReservationFilters";
 import { useTokyoToday } from "@/components/useTokyoToday";
-import { refreshEventViewsForDate } from "@/lib/event-dates";
+import { compareEventListOrder, refreshEventViewsForDate } from "@/lib/event-dates";
 import {
   EVENT_DISCOVERY_TYPE_LABELS,
   getEventAnchorId,
@@ -34,9 +36,11 @@ interface PrefectureOption {
 interface EventFilterBarProps {
   views: EventViewsInput;
   prefectureOptions?: PrefectureOption[];
+  mapSlot?: React.ReactNode;
+  recommendationCenters?: PrefectureCenter[];
   showPrefectureFilter?: boolean;
   showPrefectureOnCard?: boolean;
-  maxAgeDays: number;
+  maxAgeDays: number | null;
   referenceDate: string;
 }
 
@@ -50,9 +54,13 @@ const DISCOVERY_TYPES = Object.entries(EVENT_DISCOVERY_TYPE_LABELS) as [
   string,
 ][];
 
+const EMPTY_OPTIONS: PrefectureOption[] = [];
+
 export default function EventFilterBar({
   views: inputViews,
-  prefectureOptions = [],
+  prefectureOptions = EMPTY_OPTIONS,
+  mapSlot,
+  recommendationCenters,
   showPrefectureFilter = true,
   showPrefectureOnCard = true,
   maxAgeDays,
@@ -91,9 +99,16 @@ export default function EventFilterBar({
     [maxAgeDays, today, views],
   );
 
+  const areaOptions = useMemo(() => {
+    const present = new Set(currentViews.map(({ event }) => event.prefecture));
+    return prefectureOptions.filter(({ id }) => present.has(id));
+  }, [currentViews, prefectureOptions]);
+
   useEffect(() => {
     function readUrlState() {
       const url = new URL(window.location.href);
+      const requested = url.searchParams.getAll("prefecture");
+      setSelectedPrefectures(areaOptions.filter(({ id }) => requested.includes(id)).map(({ id }) => id));
       setKeyword(url.searchParams.get("q") ?? "");
       setFocusedEventId(url.searchParams.get("event"));
       if (url.searchParams.has("type")) {
@@ -109,7 +124,7 @@ export default function EventFilterBar({
     readUrlState();
     window.addEventListener("popstate", readUrlState);
     return () => window.removeEventListener("popstate", readUrlState);
-  }, []);
+  }, [areaOptions]);
 
   const availableRecommendedTags = useMemo(() => {
     const tags = new Set<RecommendedForTag>();
@@ -141,11 +156,9 @@ export default function EventFilterBar({
       },
       showPrefectureFilter,
     );
-    if (!focusedEventId) return filtered;
-    return [...filtered].sort(
-      (a, b) =>
-        Number(b.event.id === focusedEventId) -
-        Number(a.event.id === focusedEventId),
+    return filtered.sort((a, b) =>
+      Number(b.event.id === focusedEventId) - Number(a.event.id === focusedEventId) ||
+      compareEventListOrder(a.event, b.event, today ?? referenceDate),
     );
   }, [
     currentViews,
@@ -199,6 +212,16 @@ export default function EventFilterBar({
     );
   }
 
+  function togglePrefecture(id: EventPrefecture) {
+    const selected = toggleValue(selectedPrefectures, id);
+    setSelectedPrefectures(selected);
+    setCurrentPage(1);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("prefecture");
+    for (const area of selected) url.searchParams.append("prefecture", area);
+    window.history.replaceState(null, "", url);
+  }
+
   function clearFilters() {
     setCurrentPage(1);
     setKeyword("");
@@ -212,6 +235,7 @@ export default function EventFilterBar({
     setReservation(null);
     const url = new URL(window.location.href);
     url.searchParams.delete("q");
+    url.searchParams.delete("prefecture");
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }
 
@@ -237,7 +261,7 @@ export default function EventFilterBar({
     });
   }
 
-  return (
+  const eventList = (
     <section
       aria-labelledby="event-list-heading"
       aria-hidden={today ? undefined : true}
@@ -269,30 +293,36 @@ export default function EventFilterBar({
         </div>
 
         <div className="mt-3 grid grid-cols-2 gap-3">
-          {showPrefectureFilter && prefectureOptions.length > 0 ? (
-            <label className="text-xs font-bold text-slate-600">
-              エリア
-              <select
-                value={selectedPrefectures[0] ?? ""}
-                onChange={(event) => {
-                  setCurrentPage(1);
-                  setSelectedPrefectures(
-                    event.target.value
-                      ? [event.target.value as EventPrefecture]
-                      : [],
-                  );
-                }}
-                data-filter-select="prefecture"
-                className="mt-1 min-h-11 w-full rounded-md border border-slate-300 bg-white px-2 text-sm font-normal text-slate-900"
-              >
-                <option value="">全国</option>
-                {prefectureOptions.map((prefecture) => (
-                  <option key={prefecture.id} value={prefecture.id}>
-                    {prefecture.name}
-                  </option>
+          {showPrefectureFilter && areaOptions.length > 0 ? (
+            <div className="min-w-0 text-xs font-bold text-slate-600">
+              <details>
+                <summary className="cursor-pointer rounded-md focus-visible:outline-brand">
+                  エリア
+                  <span className="mt-1 flex min-h-11 items-center rounded-md border border-slate-300 px-2 text-sm text-slate-900">
+                    {selectedPrefectures.length ? `${selectedPrefectures.length}地域を選択中` : "全国"}
+                  </span>
+                </summary>
+                <fieldset className="mt-1 max-h-64 overflow-y-auto rounded-md border border-slate-200 p-1">
+                  <legend className="sr-only">エリア</legend>
+                  {areaOptions.map(({ id, name }) => (
+                    <label key={id} className="flex min-h-11 cursor-pointer items-center gap-2 px-2">
+                      <input type="checkbox" value={id} checked={selectedPrefectures.includes(id)}
+                        onChange={() => togglePrefecture(id)} />
+                      {name}
+                    </label>
+                  ))}
+                </fieldset>
+              </details>
+              <div className="flex flex-wrap gap-1">
+                {areaOptions.filter(({ id }) => selectedPrefectures.includes(id)).map(({ id, name }) => (
+                  <button key={id} type="button" aria-label={`${name}を解除`}
+                    className="mt-1 min-h-9 rounded-full bg-sky-50 px-2 text-brand focus-visible:outline-brand"
+                    onClick={() => togglePrefecture(id)}>
+                    {name} ×
+                  </button>
                 ))}
-              </select>
-            </label>
+              </div>
+            </div>
           ) : null}
 
           <label className="text-xs font-bold text-slate-600">
@@ -411,6 +441,8 @@ export default function EventFilterBar({
         </details>
       </div>
 
+      {mapSlot && <div className="mb-6">{mapSlot}</div>}
+
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
           <h2
@@ -483,6 +515,19 @@ export default function EventFilterBar({
         </nav>
       ) : null}
     </section>
+  );
+
+  return (
+    <>
+      {recommendationCenters && (
+        <AreaEventRecommendations
+          views={currentViews}
+          today={today ?? referenceDate}
+          centers={recommendationCenters}
+        />
+      )}
+      {eventList}
+    </>
   );
 }
 

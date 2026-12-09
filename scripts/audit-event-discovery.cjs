@@ -23,8 +23,8 @@ const {
   selectSeasonalEventViews,
 } = require("../lib/event-discovery.ts");
 const {
-  getEventLastDate,
   getNextEventDate,
+  isEventDiscoverableOnDate,
   isThisMonth,
   isThisWeekend,
 } = require("../lib/event-dates.ts");
@@ -39,6 +39,7 @@ const facilityData = JSON.parse(
 const facilities = new Map(
   facilityData.facilities.map((facility) => [facility.id, facility]),
 );
+const facilityIds = new Set(facilities.keys());
 const prefectures = new Map(
   facilityData.metadata.prefectures.map((prefecture) => [
     prefecture.id,
@@ -106,24 +107,9 @@ process.stdout.write(`${JSON.stringify(audit, null, 2)}\n`);
 function getVisibleViews(today) {
   const maxAgeDays = eventData.metadata.freshness_days_page;
   return eventData.events
-    .filter((event) => {
-      const lastDate = getEventLastDate(event);
-      const checkedAge = daysBetween(event.source_checked_at, today);
-      const hasPlace =
-        event.facility_id !== null
-          ? facilities.has(event.facility_id)
-          : Boolean(event.venue_name?.trim());
-      return (
-        ["scheduled", "ongoing"].includes(event.status) &&
-        lastDate !== null &&
-        lastDate >= today &&
-        checkedAge !== null &&
-        checkedAge >= 0 &&
-        checkedAge <= maxAgeDays &&
-        /^https?:\/\/\S+$/u.test(event.official_url.trim()) &&
-        hasPlace
-      );
-    })
+    .filter((event) =>
+      isEventDiscoverableOnDate(event, today, maxAgeDays, facilityIds),
+    )
     .sort((a, b) =>
       (a.start_date ?? "9999").localeCompare(b.start_date ?? "9999") ||
       b.display_priority - a.display_priority ||
@@ -168,11 +154,4 @@ function facilityKey(view) {
 
 function repeated(values) {
   return values.filter((value, index) => values.indexOf(value) !== index);
-}
-
-function daysBetween(from, to) {
-  const start = Date.parse(`${from}T00:00:00Z`);
-  const end = Date.parse(`${to}T00:00:00Z`);
-  if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
-  return Math.floor((end - start) / 86_400_000);
 }

@@ -13,9 +13,9 @@ import type {
   RecommendedForTag,
 } from "@/types/facility";
 import {
-  getEventLastDate,
   getNextEventDate,
   getTokyoDateString,
+  isEventDiscoverableOnDate,
   isThisMonth,
   isThisWeekend,
 } from "@/lib/event-dates";
@@ -153,8 +153,8 @@ interface EventsData {
     purpose: string;
     total_events: number;
     prefectures: EventPrefecture[];
-    freshness_days_page: number;
-    freshness_days_top_x: number;
+    freshness_days_page: number | null;
+    freshness_days_top_x: number | null;
   };
   events: EventItem[];
 }
@@ -248,7 +248,6 @@ export const SUMMER_HERO_EVENT_IDS = summerEventsData.metadata.hero_event_ids;
 export const SUMMER_RESEARCH_CANDIDATE_COUNT =
   summerEventsData.metadata.candidate_count;
 
-const VISIBLE_STATUSES = new Set<EventStatus>(["scheduled", "ongoing"]);
 const facilityIdSet = new Set(facilities.map((facility) => facility.id));
 const facilityById = new Map(facilities.map((facility) => [facility.id, facility]));
 
@@ -259,27 +258,10 @@ export function getBuildDateString(date = new Date()): string {
 export function isVisibleEvent(
   event: EventItem,
   today: string | Date,
-  maxAgeDays: number,
-  facilityIds: Set<number>,
+  maxAgeDays: number | null,
+  facilityIds: ReadonlySet<number>,
 ): boolean {
-  const todayString = normalizeDateInput(today);
-  const checkedAgeDays = daysBetween(event.source_checked_at, todayString);
-  const hasValidVenue =
-    event.facility_id === null && Boolean(event.venue_name?.trim());
-  const hasValidFacility =
-    event.facility_id !== null && facilityIds.has(event.facility_id);
-  const lastDate = getEventLastDate(event);
-
-  return (
-    VISIBLE_STATUSES.has(event.status) &&
-    lastDate !== null &&
-    lastDate >= todayString &&
-    checkedAgeDays !== null &&
-    checkedAgeDays >= 0 &&
-    checkedAgeDays <= maxAgeDays &&
-    /^https?:\/\/\S+$/u.test(event.official_url.trim()) &&
-    (hasValidFacility || hasValidVenue)
-  );
+  return isEventDiscoverableOnDate(event, today, maxAgeDays, facilityIds);
 }
 
 export function getVisibleEvents(
@@ -307,8 +289,13 @@ export function getVisibleEventsByFacility(
   maxAgeDays = EVENT_PAGE_MAX_AGE_DAYS,
   limit = 3,
 ): EventItem[] {
-  return getVisibleEvents(today, maxAgeDays)
-    .filter((event) => event.facility_id === facilityId)
+  return events
+    .filter(
+      (event) =>
+        event.facility_id === facilityId &&
+        isVisibleEvent(event, today, maxAgeDays, facilityIdSet),
+    )
+    .sort(compareEventsByStartDate)
     .slice(0, limit);
 }
 
@@ -433,19 +420,6 @@ function compareEventsByNextDate(
 
 function normalizeDateInput(date: string | Date): string {
   return typeof date === "string" ? date : getBuildDateString(date);
-}
-
-function daysBetween(fromDate: string, toDate: string): number | null {
-  const from = parseDateOnly(fromDate);
-  const to = parseDateOnly(toDate);
-  if (from === null || to === null) return null;
-  return Math.floor((to - from) / 86_400_000);
-}
-
-function parseDateOnly(value: string | null): number | null {
-  if (value === null || !/^\d{4}-\d{2}-\d{2}$/u.test(value)) return null;
-  const [year, month, day] = value.split("-").map(Number);
-  return Date.UTC(year, month - 1, day);
 }
 
 function normalizeSummerEvent(source: SummerEventSource): EventItem {

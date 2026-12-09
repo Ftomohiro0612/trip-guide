@@ -14,7 +14,7 @@ export default function LandingEventPicks({
   views,
 }: {
   heading: string;
-  maxAgeDays: number;
+  maxAgeDays: number | null;
   referenceDate: string;
   views: EventView[];
 }) {

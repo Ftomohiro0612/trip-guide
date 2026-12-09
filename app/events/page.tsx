@@ -6,7 +6,8 @@ import AffiliateExperienceCta from "@/components/AffiliateExperienceCta";
 import AccessTimeEventResultsMap from "@/components/AccessTimeEventResultsMap";
 import EventFilterBar from "@/components/EventFilterBar";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
-import SeasonalOutingCta from "@/components/SeasonalOutingCta";
+import { getFacilitiesByPrefecture, prefectures } from "@/lib/facilities";
+import type { Coordinate } from "@/lib/distance";
 import {
   EVENT_PAGE_MAX_AGE_DAYS,
   eventPrefectures,
@@ -30,34 +31,36 @@ export default function EventsIndexPage() {
   const eventViews = packEventViews(
     visibleEvents.map((event) => toEventView(event, today)),
   );
-  const eventFacilityMap = new Map<
-    number,
-    { facility: MapFacility; eventIds: string[] }
-  >();
+  const eventFacilityMap = new Map<number, MapFacility>();
   for (const event of visibleEvents) {
     const facility = getFacilityForEvent(event);
-    if (!facility) continue;
-    const entry = eventFacilityMap.get(facility.id) ?? {
-      facility: {
-        id: facility.id,
-        slug: facility.slug,
-        name: facility.name,
-        prefecture_id: facility.prefecture_id,
-        category_id: facility.category_id,
-        latitude: facility.latitude,
-        longitude: facility.longitude,
-        closure_status: facility.closure_status,
-        image: facility.image,
-        is_free: facility.is_free,
-        rain_friendly: facility.rain_friendly,
-        target_age: facility.target_age,
-        things_to_do: facility.things_to_do,
-      },
-      eventIds: [],
-    };
-    entry.eventIds.push(event.id);
-    eventFacilityMap.set(facility.id, entry);
+    if (!facility || eventFacilityMap.has(facility.id)) continue;
+    eventFacilityMap.set(facility.id, {
+      id: facility.id,
+      slug: facility.slug,
+      name: facility.name,
+      prefecture_id: facility.prefecture_id,
+      category_id: facility.category_id,
+      latitude: facility.latitude,
+      longitude: facility.longitude,
+      closure_status: facility.closure_status,
+      image: facility.image,
+      is_free: facility.is_free,
+      rain_friendly: facility.rain_friendly,
+      target_age: facility.target_age,
+      things_to_do: facility.things_to_do,
+    });
   }
+  // Use all prefectures so a location with no eligible events falls back to national picks.
+  const areaCenters = prefectures.flatMap(({ id }) => {
+    const points = getFacilitiesByPrefecture(id).flatMap(({ latitude, longitude }) =>
+      latitude != null && longitude != null ? [[latitude, longitude] as Coordinate] : [],
+    );
+    if (!points.length) return [];
+    const latitude = points.reduce((total, p) => total + p[0], 0) / points.length;
+    const longitude = points.reduce((total, p) => total + p[1], 0) / points.length;
+    return [{ id, center: [latitude, longitude] as Coordinate }];
+  });
   const prefectureOptions = eventPrefectures.map((prefectureId) => ({
     id: prefectureId,
     name: getEventPrefectureLabel(prefectureId),
@@ -91,24 +94,20 @@ export default function EventsIndexPage() {
         <EventFilterBar
           views={eventViews}
           prefectureOptions={prefectureOptions}
+          recommendationCenters={areaCenters}
+          mapSlot={
+            <AccessTimeEventResultsMap
+              facilities={Array.from(eventFacilityMap.values())}
+              views={eventViews}
+              maxAgeDays={EVENT_PAGE_MAX_AGE_DAYS}
+            />
+          }
           maxAgeDays={EVENT_PAGE_MAX_AGE_DAYS}
           referenceDate={today}
         />
 
-        <SeasonalOutingCta
-          placement="events"
-          views={eventViews}
-          referenceDate={today}
-        />
         <div className="mt-10">
           <AffiliateExperienceCta placement="events_index" />
-        </div>
-        <div className="mt-10">
-          <AccessTimeEventResultsMap
-            entries={Array.from(eventFacilityMap.values())}
-            views={eventViews}
-            maxAgeDays={EVENT_PAGE_MAX_AGE_DAYS}
-          />
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  compareEventListOrder,
   getEventLastDate,
   getNextEventDate,
   getTokyoDateString,
@@ -87,7 +88,7 @@ test("multi-week events remain current through their end date and use today as t
   assert.equal(isEventCurrentOnDate(multiWeekEvent, "2026-10-27"), false);
 });
 
-test("discovery filtering drops ended and stale events without changing the freshness window", () => {
+test("a feature-specific confirmation window still hides stale events", () => {
   assert.equal(
     isEventDiscoverableOnDate(baseEvent, "2026-10-18", 21),
     true,
@@ -104,4 +105,50 @@ test("discovery filtering drops ended and stale events without changing the fres
     ),
     false,
   );
+});
+
+test("regular events require official confirmation with no maximum check age", () => {
+  const today = "2026-12-09";
+  const event = { ...baseEvent, end_date: today };
+  const facilityIds = new Set([event.facility_id]);
+  assert.equal(isEventDiscoverableOnDate(event, today, null, facilityIds), true);
+  assert.equal(isEventDiscoverableOnDate(event, today, null), true);
+  assert.equal(isEventDiscoverableOnDate(event, "2026-12-10", null), false);
+  assert.equal(
+    isEventDiscoverableOnDate({ ...event, source_checked_at: today }, today, null),
+    true,
+  );
+  assert.equal(
+    isEventDiscoverableOnDate(
+      { ...event, facility_id: null, venue_name: "会場" }, today, null, facilityIds,
+    ),
+    true,
+  );
+  for (const fields of [
+    { source_checked_at: "" },
+    { source_checked_at: "2026-12-10" },
+    { status: "cancelled" },
+    { official_url: "" },
+    { facility_id: null, venue_name: " " },
+    { facility_id: 999, venue_name: "会場" },
+  ]) {
+    assert.equal(isEventDiscoverableOnDate({ ...event, ...fields }, today, null, facilityIds), false);
+  }
+});
+
+test("list sorts inclusive period, next occurrence, descending priority and stable ID", () => {
+  const today = "2026-12-09";
+  const event = (id, start_date, end_date, display_priority = 1, occurrence_dates) =>
+    ({ id, start_date, end_date, display_priority, occurrence_dates });
+  const items = [
+    event("long", "2026-11-01", "2027-01-08", 100),
+    event("future", "2026-12-20", "2026-12-20", 100),
+    event("b", today, today),
+    event("high", today, null, 10),
+    event("a", today, null),
+    event("recurring", "2026-12-08", "2026-12-12", 100, ["2026-12-08", "2026-12-12"]),
+    event("ongoing", "2026-12-08", "2026-12-12"),
+  ];
+  assert.deepEqual(items.sort((a, b) => compareEventListOrder(a, b, today)).map(e => e.id),
+    ["high", "a", "b", "future", "ongoing", "recurring", "long"]);
 });
