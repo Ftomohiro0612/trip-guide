@@ -15,7 +15,7 @@ export default function FacilityEventsClient({
   prefecture,
 }: {
   views: EventViewsInput;
-  maxAgeDays: number;
+  maxAgeDays: number | null;
   prefecture?: { id: string; name: string };
 }) {
   const views = useEventViews(inputViews);

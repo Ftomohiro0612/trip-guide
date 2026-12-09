@@ -40,7 +40,7 @@ interface EventFilterBarProps {
   recommendationCenters?: PrefectureCenter[];
   showPrefectureFilter?: boolean;
   showPrefectureOnCard?: boolean;
-  maxAgeDays: number;
+  maxAgeDays: number | null;
   referenceDate: string;
 }
 

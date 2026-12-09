@@ -88,7 +88,7 @@ test("multi-week events remain current through their end date and use today as t
   assert.equal(isEventCurrentOnDate(multiWeekEvent, "2026-10-27"), false);
 });
 
-test("discovery filtering drops ended and stale events without changing the freshness window", () => {
+test("a feature-specific confirmation window still hides stale events", () => {
   assert.equal(
     isEventDiscoverableOnDate(baseEvent, "2026-10-18", 21),
     true,
@@ -105,6 +105,35 @@ test("discovery filtering drops ended and stale events without changing the fres
     ),
     false,
   );
+});
+
+test("regular events require official confirmation with no maximum check age", () => {
+  const today = "2026-12-09";
+  const event = { ...baseEvent, end_date: today };
+  const facilityIds = new Set([event.facility_id]);
+  assert.equal(isEventDiscoverableOnDate(event, today, null, facilityIds), true);
+  assert.equal(isEventDiscoverableOnDate(event, today, null), true);
+  assert.equal(isEventDiscoverableOnDate(event, "2026-12-10", null), false);
+  assert.equal(
+    isEventDiscoverableOnDate({ ...event, source_checked_at: today }, today, null),
+    true,
+  );
+  assert.equal(
+    isEventDiscoverableOnDate(
+      { ...event, facility_id: null, venue_name: "会場" }, today, null, facilityIds,
+    ),
+    true,
+  );
+  for (const fields of [
+    { source_checked_at: "" },
+    { source_checked_at: "2026-12-10" },
+    { status: "cancelled" },
+    { official_url: "" },
+    { facility_id: null, venue_name: " " },
+    { facility_id: 999, venue_name: "会場" },
+  ]) {
+    assert.equal(isEventDiscoverableOnDate({ ...event, ...fields }, today, null, facilityIds), false);
+  }
 });
 
 test("list sorts inclusive period, next occurrence, descending priority and stable ID", () => {

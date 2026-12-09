@@ -54,21 +54,30 @@ export function isEventCurrentOnDate(
 export function isEventDiscoverableOnDate(
   event: EventDateFields,
   today: string | Date,
-  maxAgeDays: number,
+  maxAgeDays: number | null,
+  facilityIds?: ReadonlySet<number>,
 ): boolean {
   const todayString = normalizeDateInput(today);
-  const checkedAgeDays = daysBetween(event.source_checked_at, todayString);
+  // Client views have already passed the server's facility ID lookup.
   const hasValidVenue =
-    event.facility_id !== null || Boolean(event.venue_name?.trim());
+    event.facility_id === null
+      ? Boolean(event.venue_name?.trim())
+      : facilityIds?.has(event.facility_id) ?? true;
 
+  if (
+    !VISIBLE_EVENT_STATUSES.has(event.status) ||
+    !hasValidVenue ||
+    !isEventCurrentOnDate(event, todayString) ||
+    !/^https?:\/\/\S+$/u.test(event.official_url.trim())
+  ) {
+    return false;
+  }
+
+  const checkedAgeDays = daysBetween(event.source_checked_at, todayString);
   return (
-    VISIBLE_EVENT_STATUSES.has(event.status) &&
-    isEventCurrentOnDate(event, todayString) &&
     checkedAgeDays !== null &&
     checkedAgeDays >= 0 &&
-    checkedAgeDays <= maxAgeDays &&
-    /^https?:\/\/\S+$/u.test(event.official_url.trim()) &&
-    hasValidVenue
+    (maxAgeDays === null || checkedAgeDays <= maxAgeDays)
   );
 }
 
@@ -78,7 +87,7 @@ export function refreshEventViewsForDate<
 >(
   views: readonly TView[],
   today: string,
-  maxAgeDays: number,
+  maxAgeDays: number | null,
 ): TView[] {
   return views
     .filter((view) =>

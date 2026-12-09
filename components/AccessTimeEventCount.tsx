@@ -12,7 +12,7 @@ export default function AccessTimeEventCount({
   maxAgeDays,
 }: {
   views: EventViewsInput;
-  maxAgeDays: number;
+  maxAgeDays: number | null;
 }) {
   const views = useEventViews(inputViews);
   const today = useTokyoToday();

@@ -16,7 +16,7 @@ export default function AccessTimeEventResultsMap({
 }: {
   facilities: MapFacility[];
   views: EventViewsInput;
-  maxAgeDays: number;
+  maxAgeDays: number | null;
 }) {
   const views = useEventViews(inputViews);
   const today = useTokyoToday();

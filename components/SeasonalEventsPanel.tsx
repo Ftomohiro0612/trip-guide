@@ -22,7 +22,7 @@ export default function SeasonalEventsPanel({
 }: {
   views: EventViewsInput;
   referenceDate: string;
-  maxAgeDays: number;
+  maxAgeDays: number | null;
   placement: "home" | "events";
 }) {
   const views = useEventViews(inputViews);

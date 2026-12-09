@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Event display metadata
+
+In `data/events_data.json`, `freshness_days_page` and `freshness_days_top_x` are both `null`, meaning no maximum age for an official-site check. Display still requires a check date on or before the current date in Asia/Tokyo. Only scheduled or ongoing events with a valid official URL and facility or venue remain visible through their last event date.
+
+The summer feature uses its own numeric `freshness_days_hub` and `freshness_days_hero` settings in `data/summer_events_2026.json`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

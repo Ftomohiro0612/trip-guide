@@ -5,7 +5,7 @@ import { packEventViews, unpackEventViews } from "../lib/event-view-payload.ts";
 import { refreshEventViewsForDate } from "../lib/event-dates.ts";
 import { filterEventViews } from "../lib/event-filter.ts";
 
-const events = JSON.parse(readFileSync(new URL("../data/events_data.json", import.meta.url))).events;
+const { events, metadata } = JSON.parse(readFileSync(new URL("../data/events_data.json", import.meta.url)));
 const views = events.map((event) => ({
   event,
   facilityName: event.facility_id === null ? null : "施設名",
@@ -18,7 +18,7 @@ const views = events.map((event) => ({
 }));
 
 const serverOnlyFields = new Set([
-  "source_urls", "source_notes", "image", "display_priority", "feature_hubs", "organizer",
+  "source_urls", "source_notes", "image", "feature_hubs", "organizer",
 ]);
 
 test("event payload round-trips every client field without changing canonical data", () => {
@@ -41,10 +41,12 @@ test("event payload round-trips every client field without changing canonical da
 });
 
 test("packed views preserve date refresh, filter membership and order across access dates", () => {
+  assert.equal(metadata.freshness_days_page, null);
+  assert.equal(metadata.freshness_days_top_x, null);
   const restored = unpackEventViews(packEventViews(views));
   for (const today of ["2026-11-06", "2026-11-07", "2026-12-01"]) {
-    const before = refreshEventViewsForDate(views, today, 30);
-    const after = refreshEventViewsForDate(restored, today, 30);
+    const before = refreshEventViewsForDate(views, today, metadata.freshness_days_page);
+    const after = refreshEventViewsForDate(restored, today, metadata.freshness_days_page);
     assert.deepEqual(
       after.map(({ event, isThisWeekend, isThisMonth }) => [event.id, isThisWeekend, isThisMonth]),
       before.map(({ event, isThisWeekend, isThisMonth }) => [event.id, isThisWeekend, isThisMonth]),
