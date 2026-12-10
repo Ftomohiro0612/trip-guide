@@ -47,7 +47,7 @@
           "checked_at": "2026-12-10T11:51:48.964166+00:00",
           "cadence_role": "follow_through",
           "source_type": "prefecture_official",
-          "published_event_ids": "evt-w50d3a-osaka-ichigo-minoh evt-w50d3a-osaka-fukakita-setsu evt-w50d3a-osaka-kyuhoji-setsu evt-w50d3a-osaka-kyuhoji-marche-jan evt-w50d3a-osaka-sayama-cooking evt-w50d3a-osaka-wahha-manzai evt-w50d3a-osaka-wahha-kodan"
+          "published_event_ids": "evt-w50d3a-osaka-ichigo-minoh evt-w50d3a-osaka-fukakita-setsu evt-w50d3a-osaka-kyuhoji-setsu evt-w50d3a-osaka-sayama-cooking evt-w50d3a-osaka-wahha-manzai evt-w50d3a-osaka-wahha-kodan"
         },
         {
           "url": "https://www.pref.osaka.lg.jp/cgi-bin/event_cal_multi/calendar.cgi?type=2&year=2027&month=2",
@@ -847,7 +847,7 @@
           "checked_at": "2026-12-10T12:05:20.193395+00:00",
           "cadence_role": "follow_through",
           "source_type": "seasonal_new_arrival",
-          "published_event_ids": "evt-w50d3a-osaka-ten-market evt-w50d3a-osaka-castle-light"
+          "published_event_ids": "evt-w50d3a-osaka-castle-light"
         },
         {
           "url": "https://osaka-info.jp/news/post_135/",
@@ -1149,11 +1149,11 @@
         {
           "source_type": "prefecture_official",
           "title": "久宝寺こうえんマルシェ 1月",
-          "disposition": "added",
+          "disposition": "duplicate_or_already_present",
           "official_url": "https://www.pref.osaka.lg.jp/moyo/o130140/000220.html",
           "listing_url": "https://www.pref.osaka.lg.jp/cgi-bin/event_cal_multi/calendar.cgi?type=2&year=2027&month=1",
-          "reason": "公式で開催日・会場・参加経路を確認。",
-          "event_id": "evt-w50d3a-osaka-kyuhoji-marche-jan"
+          "reason": "公式案内で開催を確認。既存イベントと同一。",
+          "event_id": "evt-w45d5-osaka-20270124-5a9291a0"
         },
         {
           "source_type": "prefecture_official",
@@ -1697,11 +1697,11 @@
         {
           "source_type": "seasonal_new_arrival",
           "title": "クリスマスマーケット in 大阪 てんしば 2026",
-          "disposition": "added",
+          "disposition": "duplicate_or_already_present",
           "official_url": "https://osaka-christmasmarket.com/",
           "listing_url": "https://osaka-info.jp/news/post_133/",
-          "reason": "公式で開催日・会場・参加経路を確認。",
-          "event_id": "evt-w50d3a-osaka-ten-market"
+          "reason": "公式案内で開催を確認。既存イベントと同一。",
+          "event_id": "evt-w45d5-osaka-20261120-c182ebb0"
         },
         {
           "source_type": "seasonal_new_arrival",
@@ -1891,8 +1891,8 @@
         }
       ],
       "candidates_found": 91,
-      "added": 31,
-      "duplicate_or_already_present": 20,
+      "added": 29,
+      "duplicate_or_already_present": 22,
       "hold": 26,
       "stale_false": 14
     }
