@@ -86,6 +86,7 @@ test("SEO P1b plain-link graph preserves zero inbound orphans", () => {
     "facility-7508",
     "facility-7509",
     "facility-8085",
+    "facility-8381", // The operator announced permanent closure: https://www.nap-camp.com/shizuoka/14181/topics_dtl?campsite_topics_id=16946
   ]);
   assert.equal(afterOrphans, 0);
   console.log(
