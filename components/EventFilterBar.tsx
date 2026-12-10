@@ -134,8 +134,8 @@ export default function EventFilterBar({
   }, [showPrefectureFilter, explicitUrl, userChoseFilters, prefectureOptions, profileAreas]);
   const personalised = defaultPrefectures.length > 0;
   const selectedPrefectures = personalised ? defaultPrefectures : manualPrefectures;
-  // The released list is hidden until client date hydration. Resolve the initial
-  // area before revealing it so a national result list never flashes and reflows.
+  // After date hydration, keep the map's dimensions while resolving the area.
+  // Leaflet must not initialize inside a display:none container.
   const showList = Boolean(today) && (!recommendationCenters ||
     (explicitUrl !== null && (explicitUrl || userChoseFilters || loadState === "guest" || accountAreas !== null)));
 
@@ -312,7 +312,8 @@ export default function EventFilterBar({
     <section
       aria-labelledby="event-list-heading"
       aria-hidden={showList ? undefined : true}
-      hidden={!showList}
+      hidden={!today}
+      className={today && !showList ? "invisible" : undefined}
       data-access-date={today ?? undefined}
     >
       <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
