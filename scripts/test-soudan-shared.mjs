@@ -170,8 +170,8 @@ test('all invalid/null/error links render exactly the same unavailable result', 
 test('canon lookup resolves only requested references and falls back without invented address', async () => {
   let facilityLookups = 0;
   let eventLookups = 0;
-  const facility = { name: '現在の施設', address: '正本の住所', prefecture: '東京都', is_free: true, url: 'https://example.test', source_checked_at: '2026-10-25' };
-  const event = { title: '現在のイベント', date_label: '10月25日', source_checked_at: '2026-10-24', status: 'ended' };
+  const facility = { name: '現在の施設', address: '正本の住所', prefecture: '東京都', is_free: true, url: 'https://example.test', source_checked_at: '2026-10-25', things_to_do: ['すべり台', '砂場', '水遊び', '4つ目'] };
+  const event = { title: '現在のイベント', summary: '親子で工作。持ち物あり。', date_label: '10月25日', source_checked_at: '2026-10-24', status: 'ended' };
   const { getSharedFacts } = load('lib/soudan-shared-facts.ts', {
     './facilities': { getFacilityBySlug: (slug) => { facilityLookups++; return slug === 'exists' ? facility : undefined; }, isFacilityVisible: (f) => !!f },
     './events': { getEventById: (id) => { eventLookups++; return id === 'exists' ? event : undefined; }, toEventView: (e) => ({ event: e, venueName: '会場', prefectureLabel: '東京都' }), getFacilityForEvent: () => facility },
@@ -184,12 +184,14 @@ test('canon lookup resolves only requested references and falls back without inv
   assert.equal(current.address, facility.address);
   assert.ok(current.mapUrl.includes(encodeURIComponent(facility.address)));
   assert.equal(current.fromSnapshot, false);
+  assert.deepEqual(current.doing, ['すべり台', '砂場', '水遊び']);
   const removed = await getSharedFacts({ kind: 'facility', facility_slug: 'removed', snapshot: old });
-  assert.deepEqual(removed, { snapshot: old, address: null, mapUrl: null, fromSnapshot: true });
+  assert.deepEqual(removed, { snapshot: old, address: null, mapUrl: null, fromSnapshot: true, doing: [] });
   const currentEvent = await getSharedFacts({ kind: 'event', event_id: 'exists', snapshot: old });
   assert.equal(currentEvent.snapshot.title, event.title);
   assert.equal(currentEvent.snapshot.source_checked_at, '2026-10-24');
   assert.equal(currentEvent.address, facility.address);
+  assert.deepEqual(currentEvent.doing, ['親子で工作。']);
   assert.equal((await getSharedFacts({ kind: 'event', event_id: 'removed', snapshot: old })).fromSnapshot, true);
   assert.equal(facilityLookups, 2);
   assert.equal(eventLookups, 2);
