@@ -130,10 +130,12 @@ function SceneView({
   scene,
   eager,
   demo,
+  pageNumber,
 }: {
   scene: AlbumScene;
   eager: boolean;
   demo: boolean;
+  pageNumber: number;
 }) {
   const moment = scene.moment;
   return (
@@ -181,7 +183,7 @@ function SceneView({
       <Quotes moment={moment} />
       {!demo && (
         <Link
-          href={`/mypage/visits/${moment.visitId}`}
+          href={`/mypage/visits/${moment.visitId}?from=album&p=${pageNumber}`}
           className="inline-block text-xs font-bold text-stone-500 underline underline-offset-4"
         >
           この日の記録を見る
@@ -396,7 +398,7 @@ function PageBody({
     case "cover":
       return <CoverView page={page} />;
     case "scene":
-      return <SceneView scene={page.scene} eager={index <= 1} demo={demo} />;
+      return <SceneView scene={page.scene} eager={index <= 1} demo={demo} pageNumber={index + 1} />;
     case "month":
       return <MonthView month={page.month} moments={page.moments} onOpen={onOpen} />;
     case "likes":
@@ -572,6 +574,7 @@ export default function AlbumBook({ album, demo = false }: { album: FamilyAlbum;
                 scene={{ kind: "memo", title: "ほかのおでかけ", fact: "", moment: openMoment }}
                 eager
                 demo={demo}
+                pageNumber={active + 1}
               />
             </div>
           </div>

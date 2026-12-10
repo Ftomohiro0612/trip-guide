@@ -178,8 +178,10 @@ test("scenes are capped and ordered chronologically", () => {
     }),
   );
   const album = buildFamilyAlbum({ year: 2026, visits });
-  const scenes = album.pages.filter((page) => page.kind === "scene");
-  assert.ok(scenes.length <= 10);
+  const featured = album.pages.filter(
+    (page) => page.kind === "scene" && page.scene.kind !== "photo_day",
+  );
+  assert.ok(featured.length <= 12);
   const months = album.pages
     .filter((page) => page.kind === "scene" || page.kind === "month")
     .map((page) => (page.kind === "scene" ? page.scene.moment.month : page.month));
@@ -217,4 +219,22 @@ test("memo and diary scenes do not repeat a caption above the quote", () => {
   const scenes = album.pages.filter((page) => page.kind === "scene" && ["memo", "diary"].includes(page.scene.kind));
   assert.ok(scenes.length > 0);
   for (const page of scenes) assert.equal(page.scene.fact, "");
+});
+
+test("every photo day gets its own page; the month list keeps photo-less days", () => {
+  const visits = [
+    ...Array.from({ length: 6 }, (_, index) =>
+      visit({ id: `photo-${index}`, visitedOn: `2026-05-${10 + index}`, photoUrls: [`p${index}.jpg`] }),
+    ),
+    visit({ id: "no-photo", visitedOn: "2026-05-20" }),
+  ];
+  const album = buildFamilyAlbum({ year: 2026, visits });
+  const scenePhotoIds = album.pages
+    .filter((page) => page.kind === "scene")
+    .map((page) => page.scene.moment.visitId);
+  for (let index = 0; index < 6; index += 1) assert.ok(scenePhotoIds.includes(`photo-${index}`));
+  const listed = album.pages
+    .filter((page) => page.kind === "month")
+    .flatMap((page) => page.moments.map((moment) => moment.visitId));
+  assert.ok(listed.every((id) => !id.startsWith("photo-")));
 });
