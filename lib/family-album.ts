@@ -67,7 +67,8 @@ export type AlbumSceneKind =
   | "diary"
   | "memo"
   | "event"
-  | "year_last";
+  | "year_last"
+  | "photo_day";
 
 export type AlbumScene = {
   kind: AlbumSceneKind;
@@ -144,6 +145,8 @@ const SEASONS: { name: string; months: number[] }[] = [
 
 const MAX_SCENES = 12;
 const MONTH_PAGE_SIZE = 4;
+/** 特集に入らなかった写真のある日を、1日1ページで見せる上限 */
+const MAX_PHOTO_PAGES = 30;
 
 function cleanText(value: string | null | undefined): string | null {
   const trimmed = value?.trim();
@@ -542,6 +545,21 @@ export function buildFamilyAlbum({
   }
 
   const selectionOrder = [...scenes];
+
+  // 特集に入らなかった写真のある日は、1日1ページにする(一覧の小さな写真に埋もれさせない)
+  const photoDays = yearVisits
+    .filter((visit) => !used.has(visit.id) && visit.photoUrls.length > 0)
+    .slice(0, MAX_PHOTO_PAGES);
+  for (const visit of photoDays) {
+    const moment = toMoment(visit);
+    used.add(visit.id);
+    scenes.push({
+      kind: "photo_day",
+      title: `${moment.month > 0 ? `${moment.month}月` : `${year}年`}のおでかけ`,
+      fact: "",
+      moment,
+    });
+  }
   // 場面は時系列(1年をめくる順)に並べる
   const visitOrder = new Map(yearVisits.map((visit, index) => [visit.id, index]));
   scenes.sort(
@@ -549,7 +567,7 @@ export function buildFamilyAlbum({
       (visitOrder.get(a.moment.visitId) ?? 0) - (visitOrder.get(b.moment.visitId) ?? 0),
   );
 
-  // 場面に入らなかった訪問は、月ごとのページにまとめて全件載せる
+  // 残り(主に写真のない日)は、月ごとのページにまとめて全件載せる
   const rest = yearVisits.filter((visit) => !used.has(visit.id));
   const restByMonth = new Map<number, AlbumMoment[]>();
   for (const visit of rest) {
