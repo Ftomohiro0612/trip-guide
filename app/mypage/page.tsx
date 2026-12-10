@@ -704,6 +704,23 @@ export default async function MypagePage() {
           prefectures={prefectures.map(({ id, name }) => ({ id, name }))} />
       )}
 
+      {/* スマホでは週末提案のすぐ下に置き、家族に送ったあと戻ってすぐ記録できるようにする(PC は lg:order のまま) */}
+      <section data-mypage-section="quick-actions" className="rounded-[1.75rem] bg-gradient-to-br from-white via-white to-brand/10 p-4 shadow-sm ring-1 ring-brand/15 sm:p-5 lg:col-span-2 lg:order-4">
+        <h2 className="sr-only">クイックアクション</h2>
+        <div className="grid grid-cols-4 gap-2">
+          <ActionCard href="/mypage/visits/new" icon="✏️" label="記録する" primary />
+          <ActionCard href="/mypage/visits" icon="📖" label="振り返る" />
+          <ActionCard href="/mypage/wishlist" icon="⭐" label="行きたい" />
+          <ActionCard href="/mypage/visits/from-photo" icon="📷" label="写真から" />
+        </div>
+        <Link href="/mypage/soudan" className="mt-3 block rounded-xl border border-brand/15 bg-white p-4 text-sm font-bold text-brand hover:bg-brand/5">
+          おでかけ相談 → <span className="mt-1 block text-xs font-normal text-slate-500">家族に送った相談と、家族からの返事を見る</span>
+        </Link>
+        <Link href="/facilities" className="mt-2.5 inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-medium text-slate-500 transition-colors hover:text-brand hover:underline">
+          🔍 遊び場を探す
+        </Link>
+      </section>
+
       <div
         data-mypage-section="memory-photos"
         className={
@@ -821,22 +838,6 @@ export default async function MypagePage() {
           />
         </div>
       )}
-
-      <section data-mypage-section="quick-actions" className="rounded-[1.75rem] bg-gradient-to-br from-white via-white to-brand/10 p-4 shadow-sm ring-1 ring-brand/15 sm:p-5 lg:col-span-2 lg:order-4">
-        <h2 className="sr-only">クイックアクション</h2>
-        <div className="grid grid-cols-4 gap-2">
-          <ActionCard href="/mypage/visits/new" icon="✏️" label="記録する" primary />
-          <ActionCard href="/mypage/visits" icon="📖" label="振り返る" />
-          <ActionCard href="/mypage/wishlist" icon="⭐" label="行きたい" />
-          <ActionCard href="/mypage/visits/from-photo" icon="📷" label="写真から" />
-        </div>
-        <Link href="/mypage/soudan" className="mt-3 block rounded-xl border border-brand/15 bg-white p-4 text-sm font-bold text-brand hover:bg-brand/5">
-          おでかけ相談 → <span className="mt-1 block text-xs font-normal text-slate-500">候補・理由・調べたことをまとめて家族に送る</span>
-        </Link>
-        <Link href="/facilities" className="mt-2.5 inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-medium text-slate-500 transition-colors hover:text-brand hover:underline">
-          🔍 遊び場を探す
-        </Link>
-      </section>
 
       {familyStats.totalVisitCount > 0 && familyStats.totalVisitCount < 3 && (
         <div data-mypage-section="backfill-nudge" className="rounded-[1.75rem] bg-gradient-to-br from-accent/15 via-white to-brand/10 p-5 shadow-sm ring-1 ring-accent/20 sm:p-6 lg:col-span-2 lg:order-4">

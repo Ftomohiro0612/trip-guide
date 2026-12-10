@@ -33,14 +33,14 @@ export default function CompareCards({ items }: { items: CompareItem[] }) {
 }
 
 /** 家族の「いいね・気になる」と、ひと言(新しい順に2件)。作成者の画面で使う。 */
-export function FamilyVoices({ responses }: { responses: ConsultationResponse[] }) {
+export function FamilyVoices({ responses, choose = false }: { responses: ConsultationResponse[]; choose?: boolean }) {
   const family = responses.filter((r) => r.source === "link");
   const likes = family.filter((r) => r.reaction === "like").length;
   const concerns = family.filter((r) => r.reaction === "concern").length;
   const notes = family.filter((r) => !r.reaction && r.body).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 2);
   if (!likes && !concerns && notes.length === 0) return <p className="text-xs text-slate-500">まだ返事はありません</p>;
   return <div className="space-y-1 text-xs text-slate-700">
-    {(likes > 0 || concerns > 0) && <p className="font-bold">{[likes && `いいね ${likes}`, concerns && `気になる ${concerns}`].filter(Boolean).join(" · ")}</p>}
+    {(likes > 0 || concerns > 0) && <p className="font-bold">{[likes && `${choose ? "こっちがいい" : "いいね"} ${likes}`, concerns && `気になる ${concerns}`].filter(Boolean).join(" · ")}</p>}
     {notes.map((r) => <p key={r.id} className="break-words"><span className="font-bold">{r.author_label}</span>「{r.body}」</p>)}
   </div>;
 }
