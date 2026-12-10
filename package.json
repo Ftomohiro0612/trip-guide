@@ -65,7 +65,8 @@
     "cf:preview": "opennextjs-cloudflare preview",
     "cf:deploy": "opennextjs-cloudflare deploy",
     "cf:deploy:redirects": "wrangler deploy --config wrangler.redirects.jsonc",
-    "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "album:test": "node --test scripts/test-family-album.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.3",
