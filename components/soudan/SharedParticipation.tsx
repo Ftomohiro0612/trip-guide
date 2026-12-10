@@ -6,7 +6,7 @@ import type { ConsultationResponse, Reaction, ResponseKind } from "@/lib/soudan/
 import type { SoudanAnalyticsEvent } from "@/lib/soudan/analytics";
 import { RESPONSE_KINDS } from "@/lib/soudan/types";
 import { isHttpUrl } from "@/lib/soudan/validation";
-import { buttonClass, inputClass, Notice } from "./Ui";
+import { buttonClass, inputClass, Notice, primaryClass } from "./Ui";
 
 const labels = { finding: "分かったこと", correction: "訂正", unverified: "未確認", comment: "一言" };
 const fields = { hours: "営業時間", price: "料金", reservation: "予約", other: "その他" };
@@ -59,7 +59,8 @@ export function SharedParticipation({ children, lead }: { children: React.ReactN
 }
 
 /** quick: 候補の下に置く「いいね・気になる・ひと言」だけの返信欄 */
-export function SharedResponseForm({ token, candidateId, replyTo, onSaved, quick = false }: { token: string; candidateId: string | null; replyTo?: string; onSaved?: () => void; quick?: boolean }) {
+/** choose: 2件以上を見比べているとき、「いいね」を「こっちがいい」として出す */
+export function SharedResponseForm({ token, candidateId, replyTo, onSaved, quick = false, choose = false }: { token: string; candidateId: string | null; replyTo?: string; onSaved?: () => void; quick?: boolean; choose?: boolean }) {
   const author = useContext(Author);
   const router = useRouter();
   const [kind, setKind] = useState<ResponseKind>(replyTo ? "finding" : "comment");
@@ -76,15 +77,18 @@ export function SharedResponseForm({ token, candidateId, replyTo, onSaved, quick
       const result = await response.json();
       if (!response.ok || !result.ok) { setMessage(result.message || "送信できませんでした。少し時間をおいてお試しください。"); return; }
       track({ name: "soudan_response", properties: { kind: responseKind } });
-      form.reset(); setMessage("書き残しました。最新の内容を読み込みます。"); router.refresh(); onSaved?.();
+      form.reset(); setMessage(reaction === "like" && choose ? "「こっちがいい」を送りました。" : reaction ? "送りました。" : "書き残しました。最新の内容を読み込みます。"); router.refresh(); onSaved?.();
     } catch { setMessage("通信できませんでした。もう一度お試しください。"); }
     finally { running.current = false; setPending(false); }
   }
   if (quick) return <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); void send(e.currentTarget, null); }}>
     <fieldset disabled={pending} className="space-y-2">
-      <div className="flex flex-wrap gap-1.5">{(["like", "concern"] as const).map((reaction) => <button key={reaction} type="button" className={`${buttonClass} min-h-10 px-2.5 text-xs`} onClick={(e) => void send(e.currentTarget.form!, reaction)}>{reaction === "like" ? "いいね" : "気になる"}</button>)}</div>
-      <label className="block text-xs font-bold">ひと言<input name="body" required maxLength={500} className={inputClass} placeholder="例: ここ行きたい！" /></label>
-      <button type="submit" className={`${buttonClass} w-full`}>{pending ? "送信中…" : "返す"}</button>
+      {choose && <button type="button" className={`${primaryClass} w-full`} onClick={(e) => void send(e.currentTarget.form!, "like")}>{pending ? "送信中…" : "こっちがいい"}</button>}
+      <div className="flex flex-wrap gap-1.5">{(choose ? ["concern"] as const : ["like", "concern"] as const).map((reaction) => <button key={reaction} type="button" className={`${buttonClass} min-h-10 px-2.5 text-xs`} onClick={(e) => void send(e.currentTarget.form!, reaction)}>{reaction === "like" ? "いいね" : "気になる"}</button>)}</div>
+      <details><summary className="cursor-pointer text-xs font-bold text-slate-600">ひと言そえる</summary>
+        <label className="mt-2 block text-xs font-bold">ひと言<input name="body" required maxLength={500} className={inputClass} placeholder="例: ここ行きたい！" /></label>
+        <button type="submit" className={`${buttonClass} mt-2 w-full`}>{pending ? "送信中…" : "送る"}</button>
+      </details>
     </fieldset>
     <Notice>{message}</Notice>
   </form>;
