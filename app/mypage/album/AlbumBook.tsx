@@ -157,9 +157,11 @@ function SceneView({
       ) : (
         <NoPhotoCard moment={moment} />
       )}
-      <p className="border-l-4 border-amber-400 pl-3 text-base font-bold leading-relaxed text-stone-800">
-        {scene.fact}
-      </p>
+      {scene.fact && (
+        <p className="border-l-4 border-amber-400 pl-3 text-base font-bold leading-relaxed text-stone-800">
+          {scene.fact}
+        </p>
+      )}
       {scene.revisitDates && (
         <ol className="flex flex-wrap gap-2">
           {scene.revisitDates.map((date, index) => (
@@ -189,7 +191,15 @@ function SceneView({
   );
 }
 
-function MonthView({ month, moments, demo }: { month: number; moments: AlbumMoment[]; demo: boolean }) {
+function MonthView({
+  month,
+  moments,
+  onOpen,
+}: {
+  month: number;
+  moments: AlbumMoment[];
+  onOpen: (moment: AlbumMoment) => void;
+}) {
   return (
     <div className="space-y-4">
       <div>
@@ -238,7 +248,14 @@ function MonthView({ month, moments, demo }: { month: number; moments: AlbumMome
           );
           return (
             <li key={moment.visitId}>
-              {demo ? body : <Link href={`/mypage/visits/${moment.visitId}`}>{body}</Link>}
+              <button
+                type="button"
+                onClick={() => onOpen(moment)}
+                className="block w-full text-left"
+                aria-label={`${moment.dateLabel} ${moment.facilityName}をひらく`}
+              >
+                {body}
+              </button>
             </li>
           );
         })}
@@ -364,14 +381,24 @@ function ClosingView({ page, demo }: { page: Extract<AlbumPage, { kind: "closing
   );
 }
 
-function PageBody({ page, index, demo }: { page: AlbumPage; index: number; demo: boolean }) {
+function PageBody({
+  page,
+  index,
+  demo,
+  onOpen,
+}: {
+  page: AlbumPage;
+  index: number;
+  demo: boolean;
+  onOpen: (moment: AlbumMoment) => void;
+}) {
   switch (page.kind) {
     case "cover":
       return <CoverView page={page} />;
     case "scene":
       return <SceneView scene={page.scene} eager={index <= 1} demo={demo} />;
     case "month":
-      return <MonthView month={page.month} moments={page.moments} demo={demo} />;
+      return <MonthView month={page.month} moments={page.moments} onOpen={onOpen} />;
     case "likes":
       return <LikesView rows={page.rows} />;
     case "closing":
@@ -382,7 +409,44 @@ function PageBody({ page, index, demo }: { page: AlbumPage; index: number; demo:
 export default function AlbumBook({ album, demo = false }: { album: FamilyAlbum; demo?: boolean }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [openMoment, setOpenMoment] = useState<AlbumMoment | null>(null);
   const total = album.pages.length;
+
+  // 記録の詳細から戻ったときに同じページを開けるよう、ページ番号だけを URL の # に残す
+  const restoredRef = useRef(false);
+  useEffect(() => {
+    // 開発時の二重実行でも、最初に読んだページ番号だけを使う
+    if (restoredRef.current) return;
+    const match = /^#p=(\d+)$/.exec(window.location.hash);
+    if (!match || total === 0) {
+      restoredRef.current = true;
+      return;
+    }
+    const index = Math.max(0, Math.min(total - 1, Number(match[1]) - 1));
+    // 画像や文字の読み込みで幅が決まるまで、少しずつ待ってから合わせる
+    let tries = 0;
+    let frame = 0;
+    const apply = () => {
+      const scroller = scrollerRef.current;
+      if (scroller && scroller.clientWidth > 0) {
+        scroller.scrollTo({ left: index * scroller.clientWidth, behavior: "instant" as ScrollBehavior });
+        if (Math.round(scroller.scrollLeft / scroller.clientWidth) === index || tries > 30) {
+          restoredRef.current = true;
+          setActive(index);
+          return;
+        }
+      }
+      tries += 1;
+      frame = window.setTimeout(apply, 50);
+    };
+    frame = window.setTimeout(apply, 0);
+    return () => window.clearTimeout(frame);
+  }, [total]);
+
+  useEffect(() => {
+    if (total === 0 || !restoredRef.current) return;
+    window.history.replaceState(window.history.state, "", `#p=${active + 1}`);
+  }, [active, total]);
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -404,12 +468,16 @@ export default function AlbumBook({ album, demo = false }: { album: FamilyAlbum;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (openMoment) {
+        if (event.key === "Escape") setOpenMoment(null);
+        return;
+      }
       if (event.key === "ArrowRight") goTo(active + 1);
       if (event.key === "ArrowLeft") goTo(active - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [active, goTo]);
+  }, [active, goTo, openMoment]);
 
   if (total === 0) {
     return (
@@ -477,10 +545,37 @@ export default function AlbumBook({ album, demo = false }: { album: FamilyAlbum;
               className="h-full w-full shrink-0 snap-start snap-always overflow-y-auto overscroll-y-contain px-5 pb-24 pt-2"
               aria-label={`${index + 1}ページ目`}
             >
-              <PageBody page={page} index={index} demo={demo} />
+              <PageBody page={page} index={index} demo={demo} onOpen={setOpenMoment} />
             </section>
           ))}
         </div>
+
+        {openMoment && (
+          <div
+            className={`absolute inset-0 z-40 flex flex-col ${PAPER}`}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${openMoment.dateLabel} ${openMoment.facilityName}`}
+          >
+            <div className="flex h-14 shrink-0 items-center px-4">
+              <button
+                type="button"
+                onClick={() => setOpenMoment(null)}
+                className="rounded-full bg-white/80 px-3 py-1.5 text-sm font-bold text-stone-700 shadow-sm"
+                autoFocus
+              >
+                ← アルバムに戻る
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-5 pb-10 pt-2">
+              <SceneView
+                scene={{ kind: "memo", title: "ほかのおでかけ", fact: "", moment: openMoment }}
+                eager
+                demo={demo}
+              />
+            </div>
+          </div>
+        )}
 
         <nav
           className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"

@@ -185,3 +185,36 @@ test("scenes are capped and ordered chronologically", () => {
     .map((page) => (page.kind === "scene" ? page.scene.moment.month : page.month));
   assert.deepEqual(months, [...months].sort((a, b) => a - b));
 });
+
+test("an all-loved day with photos becomes its own scene before season-first records", () => {
+  const visits = [
+    ...["2026-01-05", "2026-03-05", "2026-06-05", "2026-09-05", "2026-12-05"].map((day) =>
+      visit({ visitedOn: day, children: [child("a", "ひなた", "neutral", [])] }),
+    ),
+    ...Array.from({ length: 8 }, (_, index) =>
+      visit({ visitedOn: `2026-04-${10 + index}`, parentMemo: `メモ${index}` }),
+    ),
+    visit({
+      id: "loved-photo",
+      visitedOn: "2026-05-09",
+      photoUrls: ["p.jpg"],
+      children: [child("a", "ひなた", "loved", []), child("b", "そうた", "loved", [])],
+    }),
+  ];
+  const album = buildFamilyAlbum({ year: 2026, visits });
+  const scene = album.pages.find(
+    (page) => page.kind === "scene" && page.scene.moment.visitId === "loved-photo",
+  );
+  assert.ok(scene, "loved photo day should be a scene");
+  assert.equal(scene.scene.kind, "all_loved");
+});
+
+test("memo and diary scenes do not repeat a caption above the quote", () => {
+  const album = buildFamilyAlbum({
+    year: 2026,
+    visits: [visit({ parentMemo: "遊具が多い" }), visit({ children: [child("a", "ひなた", "enjoyed", [], "たのしい")] })],
+  });
+  const scenes = album.pages.filter((page) => page.kind === "scene" && ["memo", "diary"].includes(page.scene.kind));
+  assert.ok(scenes.length > 0);
+  for (const page of scenes) assert.equal(page.scene.fact, "");
+});
