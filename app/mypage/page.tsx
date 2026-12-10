@@ -733,6 +733,24 @@ export default async function MypagePage() {
               </span>
             </Link>
 
+            <Link
+              href="/mypage/album"
+              data-mypage-section="family-album-entry"
+              className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-amber-100 px-4 py-3 text-amber-950 transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span className="min-w-0">
+                <span className="block text-[10px] font-bold tracking-[0.18em] text-amber-800/70">
+                  2026 ALBUM
+                </span>
+                <span className="block truncate text-base font-black">
+                  2026年 わが家のおでかけアルバム
+                </span>
+              </span>
+              <span className="shrink-0 text-sm font-black" aria-hidden="true">
+                めくる →
+              </span>
+            </Link>
+
             {memoryPhotosWithUrls.length > 0 && (
               <section className="mt-4 border-t border-white/10 pt-4">
                 <div className="flex items-center justify-between gap-3">
