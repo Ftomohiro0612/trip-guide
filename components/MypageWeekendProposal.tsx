@@ -70,7 +70,7 @@ export default function MypageWeekendProposal({ hasArea, hasChildren, picks = []
                   </ul>
                 </div>
                 <div className="mt-auto flex flex-wrap items-start gap-x-3">
-                  <SoudanAddButton kind={kind} reference={reference} addWeekendAction={addPicks} />
+                  <SoudanAddButton kind={kind} reference={reference} addWeekendAction={addPicks} comparePair />
                   {facts.official_url && <a href={facts.official_url} aria-label={`${facts.title}の公式サイト`}
                     target="_blank" rel="noopener noreferrer" className={linkClass}>公式サイト ↗</a>}
                 </div>

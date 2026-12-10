@@ -57,6 +57,7 @@ function harness(steps = [], { user = { id: 'owner' }, authError = false } = {})
     return mod.exports;
   }
   return { post: load('app/api/soudan/candidates/route.ts').POST, get: load('app/api/soudan/destinations/route.ts').GET,
+    weekend: load('lib/soudan-owner-server.ts').addWeekendSoudanCandidates,
     calls, invalidations, lookups, get authCalls() { return authCalls; }, done() { assert.equal(steps.length, 0); } };
 }
 
@@ -158,4 +159,31 @@ test('public facility/event component graph never imports page Server Actions', 
   const button = readFileSync('components/SoudanAddButton.tsx', 'utf8');
   assert.doesNotMatch(button, /@\/app\/mypage\/soudan\/actions/);
   for (const api of ['destinations', 'candidates']) assert.ok(button.includes(`fetch("/api/soudan/${api}"`));
+});
+
+test('weekend pair goes to the top of an existing consultation, in pick order', async () => {
+  const h = harness([
+    { table: 'consultations', data: parent },
+    { table: 'consultation_candidates', data: [{ event_id: null, facility_slug: 'other', sort_order: 0 }, { event_id: null, facility_slug: 'other2', sort_order: 1 }] },
+    { table: 'consultation_candidates', operation: 'insert', verify: (call) => {
+      assert.equal(JSON.stringify(call.value.map((row) => [row.event_id ?? row.facility_slug, row.sort_order])), JSON.stringify([['fixture', -2], ['fixture', -1]]));
+      assert.equal(call.value[0].kind, 'event'); assert.equal(call.value[1].kind, 'facility');
+    } },
+    { table: 'consultations', operation: 'update' },
+  ]);
+  const result = await h.weekend([{ kind: 'event', reference: 'fixture' }, { kind: 'facility', reference: 'fixture' }], id);
+  assert.equal(result.ok, true);
+  h.done();
+});
+
+test('weekend pair in a new consultation starts at sort_order 0', async () => {
+  const h = harness([
+    { table: 'consultations', operation: 'insert', data: { id, title: '週末' } },
+    { table: 'consultation_candidates', data: [] },
+    { table: 'consultation_candidates', operation: 'insert', verify: (call) => assert.equal(JSON.stringify(call.value.map((row) => row.sort_order)), '[0,1]') },
+    { table: 'consultations', operation: 'update' },
+  ]);
+  const result = await h.weekend([{ kind: 'event', reference: 'fixture' }, { kind: 'facility', reference: 'fixture' }], null);
+  assert.equal(result.ok, true);
+  h.done();
 });
