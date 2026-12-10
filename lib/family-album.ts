@@ -142,7 +142,7 @@ const SEASONS: { name: string; months: number[] }[] = [
   { name: "冬", months: [12] },
 ];
 
-const MAX_SCENES = 10;
+const MAX_SCENES = 12;
 const MONTH_PAGE_SIZE = 4;
 
 function cleanText(value: string | null | undefined): string | null {
@@ -409,7 +409,29 @@ export function buildFamilyAlbum({
     });
   }
 
-  // 3. 季節ごとの「はじめての場所」(年をまたいでも最初の記録である場所)
+  // 3. みんな「大満足」の日(写真のある日を優先。季節の最初の記録より先に採る)
+  const lovedCandidates = byRichness(
+    yearVisits.filter(
+      (visit) =>
+        !used.has(visit.id) &&
+        visit.children.length > 0 &&
+        visit.children.every((child) => child.satisfaction === "loved"),
+    ),
+  ).slice(0, 4);
+  for (const visit of lovedCandidates) {
+    const names = visit.children.map((child) => child.nickname);
+    pick({
+      kind: "all_loved",
+      title: names.length > 1 ? "みんな「大満足」の日" : `${names[0]}が「大満足」の日`,
+      fact:
+        names.length > 1
+          ? `${names.join("・")}、全員の記録が「大満足」`
+          : `${names[0]}の記録は「大満足」`,
+      moment: toMoment(visit),
+    });
+  }
+
+  // 4. 季節ごとの「はじめての場所」(年をまたいでも最初の記録である場所)
   const historyRows: AlbumHistoryInput[] =
     history ??
     visits.map((visit) => ({
@@ -456,28 +478,6 @@ export function buildFamilyAlbum({
     pick(scene);
   }
 
-  // 4. みんな「大満足」の日
-  const lovedCandidates = byRichness(
-    yearVisits.filter(
-      (visit) =>
-        !used.has(visit.id) &&
-        visit.children.length > 0 &&
-        visit.children.every((child) => child.satisfaction === "loved"),
-    ),
-  ).slice(0, 2);
-  for (const visit of lovedCandidates) {
-    const names = visit.children.map((child) => child.nickname);
-    pick({
-      kind: "all_loved",
-      title: names.length > 1 ? "みんな「大満足」の日" : `${names[0]}が「大満足」の日`,
-      fact:
-        names.length > 1
-          ? `${names.join("・")}、全員の記録が「大満足」`
-          : `${names[0]}の記録は「大満足」`,
-      moment: toMoment(visit),
-    });
-  }
-
   // 5. 子どもの日記(原文のまま)
   const diaryCandidates = byRichness(
     yearVisits.filter(
@@ -489,7 +489,8 @@ export function buildFamilyAlbum({
     pick({
       kind: "diary",
       title: `${writer.nickname}の日記から`,
-      fact: "この日に残した日記",
+      // 日記そのものを下に引用するので、見出しの一言は重ねない
+      fact: "",
       moment: toMoment(visit),
     });
   }
@@ -515,7 +516,7 @@ export function buildFamilyAlbum({
     pick({
       kind: "memo",
       title: "あの日のひとこと",
-      fact: "この日に残したメモ",
+      fact: "",
       moment: toMoment(visit),
     });
   }
