@@ -7,10 +7,8 @@ import ChildAvatar from "@/components/ChildAvatar";
 import ChildRecommendationSection from "@/components/ChildRecommendationSection";
 import MypageHero from "@/components/MypageHero";
 import MypageWeekendProposal from "@/components/MypageWeekendProposal";
-import { getVisibleEvents, toEventView } from "@/lib/events";
-import { discoverableFacilities } from "@/lib/facilities";
-import { getTokyoDateString, isThisWeekend } from "@/lib/event-dates";
-import { selectWeekendPicks } from "@/lib/weekend-proposal";
+import { DEFAULT_WEEKEND_CONDITIONS } from "@/lib/weekend-conditions";
+import { buildWeekendProposal } from "@/lib/weekend-server";
 import VisitIntentBanner from "@/components/VisitIntentBanner";
 import MonthlyBarChart, { type MonthData } from "@/components/MonthlyBarChart";
 import MonthlyDiffCard from "@/components/MonthlyDiffCard";
@@ -680,19 +678,18 @@ export default async function MypagePage() {
     const prefecture = prefectures.find((item) => item.id === id);
     return prefecture ? [prefecture.name] : [];
   });
-  const today = getTokyoDateString(now);
-  const weekendPicks = user && selectedPrefectureIds.length > 0 && hasChildren
-    ? selectWeekendPicks({
-        children: recommendationChildren,
-        areas: selectedPrefectureIds,
-        events: getVisibleEvents(today)
-          .filter((event) => isThisWeekend(event, today))
-          .map((event) => toEventView(event, today)),
-        facilities: discoverableFacilities,
-        rankedFacilities: recommendations.facilities.map(({ facility }) => facility.id),
-        now,
-      })
-    : [];
+  // Names stay out of the re-selection request: the browser sends this
+  // nameless context back and fills the nicknames in itself.
+  const weekendFamily = {
+    children: recommendationChildren.map(({ birthYear, birthMonth, interests }) => ({
+      birthYear, birthMonth, interests: interests.map(({ id, count }) => ({ id, count })),
+    })),
+    areas: selectedPrefectureIds,
+    rankedFacilities: recommendations.facilities.map(({ facility }) => facility.id),
+  };
+  const weekendProposal = user && hasChildren
+    ? buildWeekendProposal({ ...weekendFamily, children: recommendationChildren }, DEFAULT_WEEKEND_CONDITIONS, now)
+    : undefined;
 
   return (
     <div className="mx-auto max-w-lg space-y-6 px-4 py-5 lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-start lg:gap-x-8 lg:gap-y-8 lg:space-y-0 lg:py-8">
@@ -700,7 +697,12 @@ export default async function MypagePage() {
       <div data-mypage-section="hero" className="lg:col-span-2 lg:order-1">
         <MypageHero kids={heroChildren} stats={familyStats} />
       </div>
-      {user && <MypageWeekendProposal hasArea={selectedPrefectureIds.length > 0} hasChildren={hasChildren} picks={weekendPicks} />}
+      {user && (
+        <MypageWeekendProposal hasArea={selectedPrefectureIds.length > 0} hasChildren={hasChildren}
+          initial={weekendProposal} family={weekendFamily}
+          nicknames={recommendationChildren.map(({ nickname }) => nickname)}
+          prefectures={prefectures.map(({ id, name }) => ({ id, name }))} />
+      )}
 
       <div
         data-mypage-section="memory-photos"
