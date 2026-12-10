@@ -1,0 +1,4800 @@
+{
+  "mission_id": "MEM-EVT-OPS-2026-W50-GROUP-B-D-PART-4",
+  "executed_in_this_mission": true,
+  "executed_at": "2026-12-10T15:12:55.386024+00:00",
+  "horizon_end_date": "2027-02-04",
+  "per_region": {
+    "shizuoka": {
+      "sources_checked": [
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/event/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:19:29.061322Z",
+          "source_type": "municipal_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/odpf/event/v1.html?x=221309_hamamatsu_event",
+          "status": 200,
+          "checked_at": "2026-12-10T14:19:54.506902Z",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/odpf/event/v1.html?m=index&x=221309_hamamatsu_event&t=N&x=221309_hamamatsu_event&s=%E3%81%93%E3%81%9D%E3%81%A0%E3%81%A6",
+          "status": 200,
+          "checked_at": "2026-12-10T14:19:54.506484Z",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/odpf/event/v1.html?m=index&x=221309_hamamatsu_event&t=N&x=221309_hamamatsu_event&s=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88",
+          "status": 200,
+          "checked_at": "2026-12-10T14:19:54.514208Z",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/somu/r8-12gatukeisai.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:20:30.629268Z",
+          "source_type": "municipal_official",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-shizuoka-acd6b935c4"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2612/4info-06event.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:25.152542+00:00",
+          "source_type": "municipal_official",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-shizuoka-83fdaf56e2 evt-w50d4-shizuoka-2c3dec58ac"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/odpf/event/v1.html?m=detail&x=221309_hamamatsu_event",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:25.147591+00:00",
+          "source_type": "municipal_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/documents/177234/12-1_kodomokan.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T14:20:30.673281Z",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/documents/177234/12-2_syonennoie.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T14:21:26.165351+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/documents/177234/12-4_chuolibrary.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T14:21:26.130593+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/documents/177234/12-6_carbon.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T14:21:26.172299+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/documents/177234/12-8_kentikusikai.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T14:21:26.125064+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/documents/177234/12-7_kagakukan.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T14:21:26.217052+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/shin-ene/enepa.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:25.205238+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/machinaka/shinko/commerce/toshin/hureaiday.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:53.410239+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hcf.or.jp/shiminkyodo/gekitotsu/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:54.211117+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/hamakyo-c/en-gakkounotorikumi/kodomonoshiten.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:53.459866+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/tn-machi/culture_art/matatsu/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:53.589445+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.lib-city-hamamatsu.jp/access/chuo/event/event_candle_2026winter.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:54.799076+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://navi.sist.ac.jp/event/miraifes2026/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:54.017072+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/26kikakutaikenn/taikennkoza.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:23.580647+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/103tenji/theme/r8mokkanhakataru.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:23.898440+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/09annex/hakubut05.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.292998+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45271/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:25.675036+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamabosai.jp/event_doc/134680.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:20:16.606043Z",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:53.946611+00:00",
+          "source_type": "municipal_official",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-shizuoka-2baa472d7e evt-w50d4-shizuoka-200feb8972 evt-w50d4-shizuoka-b28a05d14f evt-w50d4-shizuoka-e88d5ec3e0 evt-w50d4-shizuoka-223f7dd77a evt-w50d4-shizuoka-dd98d36100 evt-w50d4-shizuoka-37725c308a evt-w50d4-shizuoka-a1b8ac42d6 evt-w50d4-shizuoka-6495244289 evt-w50d4-shizuoka-a552bfcc98 evt-w50d4-shizuoka-fdc3f893fc evt-w50d4-shizuoka-8c9a936af3 evt-w50d4-shizuoka-41eb6b0cc9"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/43994/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.408588+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/44270/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:24.605169+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45064/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:24.471870+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45069/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.839501+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/44255/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:24.827986+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45079/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:24.434709+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45331/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.343301+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45077/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.465855+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45099/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.233797+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45264/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.583997+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45246/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.719597+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45104/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:26.778787+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45098/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.309539+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45095/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.616666+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45097/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:26.760439+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45067/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.676035+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45256/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.928641+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45273/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.803394+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.mirai-ra.jp/event/45105/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.729545+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:53.734568+00:00",
+          "source_type": "municipal_official",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-shizuoka-2335d3a52d"
+        },
+        {
+          "url": "https://kamoeartcenter.org/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:53.928096+00:00",
+          "source_type": "municipal_official",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-shizuoka-1e71b0cde4 evt-w50d4-shizuoka-97d51ddcbd evt-w50d4-shizuoka-8a801071ad evt-w50d4-shizuoka-9686408dd6"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/09annex/hakubut05.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:23:25.292998+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://kamoeartcenter.org/events/20261219/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:27:49.380503+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://kamoeartcenter.org/events/20261206%e2%80%901213/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:27:49.190175+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://kamoeartcenter.org/events/20270109/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:27:49.558440+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://kamoeartcenter.org/events/20270116-asaichi/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:27:49.506422+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://kamoeartcenter.org/events/20270116-asaichi-ws/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:27:49.477220+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://kamoeartcenter.org/events/20270124-0220/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:27:49.608211+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://kamoeartcenter.org/events/20270219-harada/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:27:49.631951+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/event_calendar.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:28:46.544387+00:00",
+          "source_type": "prefecture_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/cgi-bin/event_cal/cal_month.cgi",
+          "status": 200,
+          "checked_at": "2026-12-10T14:28:46.418315+00:00",
+          "source_type": "prefecture_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/event/boshu/index.html",
+          "status": 404,
+          "checked_at": "2026-12-10T14:30:05.749339+00:00",
+          "source_type": "prefecture_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kensei/pr/kishateikyoshiryo/1081427/1086932.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:28:46.561259+00:00",
+          "source_type": "prefecture_official",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-shizuoka-27bd712c3f"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:28:46.455067+00:00",
+          "source_type": "prefecture_official",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-shizuoka-ca21f156dd evt-w50d4-shizuoka-edb063a67e"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059492/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:29:32.925926+00:00",
+          "source_type": "prefecture_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059493/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:05.794299+00:00",
+          "source_type": "prefecture_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/bosaikinkyu/sonae/earthquake/bosaicenter/1072201/1086583/1086595.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:28:46.618054+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://sunpu-jo.shizuoka-outdoor-friends.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:29:34.479759+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/086/932/11_1202tosyokankikaku.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T14:29:33.176883+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.tosyokan.pref.shizuoka.jp/contents/info/2026/post_291.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:30.453825+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/086/932/02_1202hai2.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T14:29:33.201082+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kurashikankyo/recycle/recycle/1064783/1064782.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:05.865803+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/086/932/05_1202kankou2.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T14:29:33.060200+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059492/1075906.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:05.799796+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058571/1059489/1059762.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:05.749200+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059493/1066509.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:30.368726+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059749/1059750.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:30.421230+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059493/1059767.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:30.557641+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059495/1060435.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:30.612754+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://hellonavi.jp/event",
+          "status": 200,
+          "checked_at": "2026-12-10T14:31:16.744935+00:00",
+          "source_type": "tourism_board",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-shizuoka-8715d63b01 evt-w50d4-shizuoka-500fc1c7ea evt-w50d4-shizuoka-434da5dee0 evt-w50d4-shizuoka-d06384a3a3 evt-w50d4-shizuoka-562816f236 evt-w50d4-shizuoka-a19b91e230 evt-w50d4-shizuoka-54a80ab194 evt-w50d4-shizuoka-46142cd552 evt-w50d4-shizuoka-9900e7f97b evt-w50d4-shizuoka-89fca3a557 evt-w50d4-shizuoka-2929e9f168 evt-w50d4-shizuoka-f8dc100a84 evt-w50d4-shizuoka-9ef8e7f10f evt-w50d4-shizuoka-98465b5dfd evt-w50d4-shizuoka-316b39473c evt-w50d4-shizuoka-a0302f7c43 evt-w50d4-shizuoka-55d2aedbef evt-w50d4-shizuoka-e4effb40c0 evt-w50d4-shizuoka-8e4d4994b4 evt-w50d4-shizuoka-81f8117891 evt-w50d4-shizuoka-b519bdc3e2"
+        },
+        {
+          "url": "https://hellonavi.jp/event/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:31:16.976602+00:00",
+          "source_type": "tourism_board",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://itospa.com/event/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:31:16.417770+00:00",
+          "source_type": "tourism_board",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://itospa.com/event/index_2_1______0_.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:31:54.769827+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://itospa.com/event/detail_54711.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:31:55.568721+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://itospa.com/event/detail_10025.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:31:55.628482+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://itospa.com/event/detail_54051.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:36:57.865730+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://iwata-onpaku.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:31:16.699093+00:00",
+          "source_type": "tourism_board",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-shizuoka-5a19263e00"
+        },
+        {
+          "url": "https://hamamatsujazzweek.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:31:16.530588+00:00",
+          "source_type": "tourism_board",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://event.l-ma.co.jp/festas/chubu/hamamatsu2026dec/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:48.553969+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.granship.or.jp/visitors/event/detail.php?id=3734",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:48.545645+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.tv-sdt.co.jp/event/?seq=827",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:48.452229+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://takumishuku.jp/news/yorutakumishuku_christmas2026/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:48.560309+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.granship.or.jp/visitors/event/detail.php?id=3638",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:48.431362+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.granship.or.jp/visitors/event/detail.php?id=3641",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:48.425830+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.granship.or.jp/visitors/event/detail.php?id=3612",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:48.553646+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://fujisanhanabi.com/fujimotorsportsforest/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:48.793924+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.iwata-souzoukan.jp/christmas2026/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:49.743749+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.iwata-souzoukan.jp/news/2026_12gallery/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:48.675178+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.seribi.jp/exhibition.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:52.968738+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://sanobi.or.jp/exhibition/machida-naoko_2026/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:52.930004+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://sanobi.or.jp/exhibition/haibara_2026/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:52.961402+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.izugateway.com/kn_event/6824/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:53.255317+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://takumishuku.jp/news/takumishuku_gokantecho/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:53.112714+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://takumishuku.jp/news/autumn_and_winter_2026/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:53.155462+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://takumishuku.jp/news/craft_experiences_2027_mebuki/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:52.837800+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://takumishuku.jp/news/take_hikari_exhibition/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:52.915579+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.nukumori.jp/event/3624",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:52.879175+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.momozawa.fun/wp/news/8709/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:53.982363+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://shizuoka-christmas.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:56.939537+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://xmas-shizuoka.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:57.516119+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://christmasforest2026-shizuoka.swoony-kite-3256.chatgpt.site/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:57.168077+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.akinofuku-museum.jp",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:58.950912+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.akinofuku-museum.jp/exhibition/%E4%BA%AC%E3%81%AE%E7%99%BE%E6%99%AF/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:57.999432+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.fujieda.shizuoka.jp/kyodomuse/1/802/17471.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:57.095605+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.fujieda.shizuoka.jp/kyodomuse/1/802/22210.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:57.098469+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.dream-plaza.co.jp/events/5108/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:57.118635+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.shimada.shizuoka.jp/shimahaku/docs/920038771.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:57.054254+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.shimada.shizuoka.jp/shimahaku/docs/925524572.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:34:57.066912+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.c-c-c.or.jp/schedule/gdis2026",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:01.894981+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.c-c-c.or.jp/schedule/watanabe",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:01.866483+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.c-c-c.or.jp/schedule/sanuki",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:02.279357+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://toi-annai.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:02.332526+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.shimoda-city.info/suisen",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:02.836110+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.ataminews.gr.jp/event/8",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:02.692008+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://pal2.co.jp/events/kobitos",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:02.048745+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://izushaboten.com/animal/kapibara/kapiroten/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:01.822667+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.gooutcamp.jp/winter/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:02.622952+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.sbs-bunkafukushi.com/event/Se-ojxWc",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:02.321049+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://shimoda-aquarium.com",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:05.878114+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://minamiizu.magichour.studio/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:06.788577+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.parche.co.jp/topics/756",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:05.659512+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://e-flowerpark.com/news/event/45375/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:05.970634+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://life-newold.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:05.846816+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://daitetsu.jp/stargazingtrain2026",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:06.007507+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kasuisai.or.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:05.653099+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://eva-hamamatsu.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:05.672402+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.ataminews.gr.jp/notices/462",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:05.760343+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.jukkoku-cable.jp/manten1059/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:05.803886+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://ajirospa.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:09.775749+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.iwata-kaori.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:10.142156+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://granillumi.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:09.996299+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://acao.jp/forest",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:09.702557+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://nijinosato-illumination.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:10.771270+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.tokinosumika.com/9964/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:09.798599+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.tokinosumika.com/10116/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:09.787530+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://iloveshizuoka.jp/event/2026/10/14196/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:09.822802+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://shimada-lumilink.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:10.233763+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.fujieda.shizuoka.jp/soshiki/toshikensetsu/hanatomidori/event/1479185152263.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:09.806875+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://shizuoka-anime.com/stamprally2026/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:16.301777+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://fswh.jp/activities/circuitwalk/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:13.726836+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://hamanako-kosai.jp/news-event/13388/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:13.840272+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://hamanako-ct.jp/tournament/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:13.861580+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://hamamatsu-daisuki.net/wanko/5145/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:16.548948+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://izutaga.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:13.535424+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://mtfuji-whc.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:14.024879+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.syncmap.jp/go-fujieda-rally",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:13.668676+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.susono.shizuoka.jp/kanko/susono_trip/event/22698.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:13.751251+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.premiumoutlets.co.jp/gotemba/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:13.622294+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://hmihotelgroup.com/sainosato/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:35:18.389575+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://cafe.parco.jp/event/chiikawarestaurant_drinkT_shizuoka?area=031750",
+          "status": 504,
+          "checked_at": "2026-12-10T14:35:28.221056+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://life-newold.jugem.jp/?eid=23",
+          "status": 200,
+          "checked_at": "2026-12-10T14:36:57.269250+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://shimoda-aquarium.com/2026-event/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:36:57.897120+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://mtfuji-whc.jp/exhibition-r8-4-2/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:36:57.399510+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.dream-plaza.co.jp/events/2737/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:36:57.479104+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.dream-plaza.co.jp/events/2392/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:36:57.482204+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.granship.or.jp/visitors/event/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:36:57.419949+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://izutaga.jp/menu.php?obj=153&now=1076",
+          "status": 200,
+          "checked_at": "2026-12-10T14:36:57.393209+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://iwata-onpaku.jp/program/program-1937/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:40:44.085903+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://iwata-onpaku.jp/program/program-2011/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:40:44.151965+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://iwata-onpaku.jp/program/program-2055/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:40:44.138673+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://iwata-onpaku.jp/2026/12/post-3048/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:40:44.085043+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://hellonavi.jp/news",
+          "status": 200,
+          "checked_at": "2026-12-10T14:45:10.255957+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-shizuoka-6a141749c7"
+        },
+        {
+          "url": "https://hellonavi.jp/news/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:45:10.243362+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.yuto-maisaka-sports.com/maisaka/event/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:45:11.505414+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://hellonavi.jp/news/413",
+          "status": 200,
+          "checked_at": "2026-12-10T14:45:25.383021+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://hellonavi.jp/news/378",
+          "status": 200,
+          "checked_at": "2026-12-10T14:45:25.381258+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://shizuoka-anime.com/stamprally2026/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:45:44.568641+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yuto-maisaka-sports.com/maisaka/event/%e7%ac%ac2%e6%9c%9f%e3%80%80%e3%82%86%e3%81%8c%e3%81%bf%e6%94%b9%e5%96%84%e3%82%b9%e3%83%88%e3%83%ac%e3%83%83%e3%83%81%e6%95%99%e5%ae%a4/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:45:43.181946+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://daidogei.com/news/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:46:08.364391+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.izu-shirahama.jp/?page_id=274",
+          "status": 200,
+          "checked_at": "2026-12-10T14:46:11.713301+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.ataminews.gr.jp/event/8",
+          "status": 200,
+          "checked_at": "2026-12-10T14:46:08.609696+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.shimoda-city.info/suisen",
+          "status": 200,
+          "checked_at": "2026-12-10T14:46:09.642879+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-shizuoka-61c1eae0d9"
+        },
+        {
+          "url": "https://daidogei.com/news/590/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:46:42.169699+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.shimoda-city.info/_files/ugd/74d32f_e49dd7eb9285453e85bcfcfe9ccb5a77.pdf",
+          "status": "refused",
+          "checked_at": "2026-12-10T14:46:42.264Z",
+          "source_type": "festival_fireworks",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.shimoda-city.info/post/20261210",
+          "status": 429,
+          "checked_at": "2026-12-10T14:47:03.180407+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.shimoda.shizuoka.jp/category/100200event_ikou/110751.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:47:03.351621+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.shimoda-city.info/instaphotocon",
+          "status": 200,
+          "checked_at": "2026-12-10T14:47:15.466120+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.shimoda-city.info/post/%E5%86%AC%E3%82%92%E5%BD%A9%E3%82%8B%E8%8A%B1%E3%82%81%E3%81%90%E3%82%8A%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%97%E3%83%A9%E3%83%AA%E3%83%BC%E9%96%8B%E5%82%AC%E4%B8%AD%EF%BC%81",
+          "status": 200,
+          "checked_at": "2026-12-10T14:47:17.690940+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://www.hamamatsu-pippi.net/calendar/",
+          "status": 404,
+          "checked_at": "2026-12-10T14:20:16.886989Z",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/202612/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:20:35.829379Z",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://kodomokan.entetsuassist-dms.com/event/",
+          "status": "refused",
+          "checked_at": "2026-12-10T14:19:55Z",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.hamabosai.jp/event/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:19:54.786514Z",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.hamabosai.jp/event_doc/138358.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:20:16.671282Z",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://h-seisyounen-ie.entetsuassist-dms.com/",
+          "status": "refused",
+          "checked_at": "2026-12-10T14:22:54.360Z",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:53.734568+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://kamoeartcenter.org/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:53.928096+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://kodomokan.entetsuassist-dms.com/",
+          "status": "refused",
+          "checked_at": "2026-12-10T14:22:54.740Z",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.mirai-ra.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:22:25.358280+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.lib-city-hamamatsu.jp/chuo.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:27:49.220747+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:29:10.152102+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058571/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:29:10.152134+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059749/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:06.001159+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058571/1059489/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:29:32.979655+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059495/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:05.824878+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.tosyokan.pref.shizuoka.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:30:05.800044+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3036",
+          "status": 200,
+          "checked_at": "2026-12-10T14:31:55.042256+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3050",
+          "status": 200,
+          "checked_at": "2026-12-10T14:31:55.276098+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3048",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:36.851788+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3049",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:37.097558+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3039",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:37.055940+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2865",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:37.045836+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3069",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:36.938492+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3034",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:35.068699+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3024",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:35.005410+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3078",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:35.049595+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3056",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:42.156247+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3060",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:41.814135+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3067",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:41.822373+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3076",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:42.183967+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3070",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:41.880412+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3052",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:41.698708+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2961",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:42.215465+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2658",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:42.114000+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2844",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:47.100807+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2962",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:47.218910+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2871",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:47.044256+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2883",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:46.935912+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3017",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:47.087130+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2998",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:47.265421+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3032",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:47.197657+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2991",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:47.754487+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3041",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:52.627504+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3043",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:53.026706+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3025",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:52.936079+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2789",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:53.079559+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2826",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:52.939917+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3021",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:52.787766+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2925",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:52.848714+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2923",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:53.071103+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3020",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:58.229977+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3051",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:58.500384+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3009",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:57.888773+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2855",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:57.916874+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2973",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:58.411533+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3063",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:58.278143+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3047",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:58.067027+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3016",
+          "status": 200,
+          "checked_at": "2026-12-10T14:32:58.255476+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3073",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:03.452593+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2981",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:03.731391+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2846",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:04.055745+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2848",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:03.672277+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2892",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:03.548065+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2900",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:03.732612+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3003",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:03.912548+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3035",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:03.903312+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3066",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:09.718695+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2945",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:09.095273+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2792",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:09.371289+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3019",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:09.281265+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3005",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:09.606663+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2810",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:09.628326+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2909",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:09.902832+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3071",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:09.349835+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2979",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:13.192902+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2976",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:13.490935+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3026",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:13.307042+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2530",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:13.343813+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2748",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:13.321169+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3001",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:13.608436+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2995",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:13.514216+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3042",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:13.459526+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3074",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:16.976016+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3075",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:16.981303+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3059",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:16.974781+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2926",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:16.979343+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3040",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:17.021578+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3057",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:17.002469+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3054",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:17.049638+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2980",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:17.022233+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2894",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:20.000497+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3030",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:19.852810+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3079",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:20.011353+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2585",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:19.970089+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2971",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:20.006863+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3077",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:20.163319+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2893",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:19.987588+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3055",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:20.022285+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2771",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:38.148683+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2911",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:23.076456+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2992",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:23.415388+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3014",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:23.140812+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3002",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:23.140752+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3031",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:23.165835+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3037",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:23.134132+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2879",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:23.240698+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2791",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:41.220389+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3072",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:41.309502+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2790",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:41.473628+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3064",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:41.505104+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3065",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:41.524806+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3061",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:41.494248+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2933",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:41.570715+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3018",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:41.477426+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2317",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:44.640795+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2868",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:44.548318+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2870",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:44.540368+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3038",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:44.600884+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3010",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:44.391079+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/3062",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:44.425773+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://loco.kufu.jp/shizuoka/events/2967",
+          "status": 200,
+          "checked_at": "2026-12-10T14:33:44.587562+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "candidates_found": 152,
+      "added": 48,
+      "duplicate_or_already_present": 52,
+      "hold": 36,
+      "stale_false": 16,
+      "candidate_dispositions": [
+        {
+          "title": "冬フェスタ2026",
+          "event_id": "evt-shizuoka-w43-hama-20260908014",
+          "official_url": "https://www.hamabosai.jp/event_doc/134680.html",
+          "date": "2026-12-12",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "災害ケースマネジメント一般向け学習講座",
+          "source_url": "https://www.hamabosai.jp/event_doc/138358.html",
+          "reason": "災害支援制度を学ぶ一般講座で、親子向け企画や子どもの体験の記載なし。",
+          "date": "2027-01-24",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "こども郷土研究講座（国鉄浜松工場）",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/documents/177234/12-4_chuolibrary.pdf",
+          "reason": "12/12開催。11/14から定員20名の要申込。開催直前で、中央図書館公式告知から現在の空き・受付状態を確認できていない。",
+          "date": "2026-12-12",
+          "disposition": "hold"
+        },
+        {
+          "title": "こども建築士の断熱リフォーム大作戦",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/documents/177234/12-8_kentikusikai.pdf",
+          "reason": "現行市掲載チラシは締切1/15・無料、既存カードの市データは1/16。公式間の締切差について主催者確認待ち。",
+          "date": "2027-01-30",
+          "disposition": "hold"
+        },
+        {
+          "title": "冬休みわくわくイベントカレンダーの掲載企画",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/documents/177234/12-1_kodomokan.pdf",
+          "reason": "施設の現行イベント一覧URLおよびトップはHTTPSからHTTPへのリダイレクトで取得拒否。市配布版の告知と個別企画の最新受付・変更を照合できていない。",
+          "disposition": "hold"
+        },
+        {
+          "title": "のんびり自然あそび",
+          "event_id": "evt-w50d4-shizuoka-acd6b935c4",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/somu/r8-12gatukeisai.html",
+          "official_url": "https://www.city.hamamatsu.shizuoka.jp/documents/177234/12-2_syonennoie.pdf",
+          "date": "2027-01-30",
+          "disposition": "added"
+        },
+        {
+          "title": "令和8年度 冬のエネルギー体験ツアー",
+          "event_id": "evt-w50d4-shizuoka-83fdaf56e2",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2612/4info-06event.html",
+          "official_url": "https://www.city.hamamatsu.shizuoka.jp/shin-ene/enepa.html",
+          "date": "2026-12-25",
+          "disposition": "added"
+        },
+        {
+          "title": "アクト通りふれあいデイ",
+          "event_id": "evt-w45d4-shizuoka-72eb4f07fe",
+          "official_url": "https://www.city.hamamatsu.shizuoka.jp/machinaka/shinko/commerce/toshin/hureaiday.html",
+          "date": "2026-12-20",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "はままつ演劇フェスティバル2026 高校演劇選抜公演",
+          "event_id": "evt-w50d4-shizuoka-2c3dec58ac",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2612/4info-06event.html",
+          "official_url": "https://www.hcf.or.jp/shiminkyodo/gekitotsu/",
+          "date": "2026-12-26",
+          "disposition": "added"
+        },
+        {
+          "title": "演劇ユニットFOX WORKS「人情喜劇 清水湊三十四番街の奇蹟」",
+          "source_url": "https://www.hcf.or.jp/shiminkyodo/gekitotsu/",
+          "reason": "昼公演あり。年齢・親子向けの確認材料が不足し、同時掲載の文字列『U25 1,00円』も料金不明瞭。",
+          "date": "2026-12-13",
+          "disposition": "hold"
+        },
+        {
+          "title": "浜松市民向け婚活イベント",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2612/4info-06event.html",
+          "reason": "婚活行事で親子のおでかけ対象外。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "はままつインターカルチュラル・シティセミナー2026",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2612/4info-06event.html",
+          "reason": "12月15日まで申込開始前。",
+          "date": "2027-01-09",
+          "disposition": "hold"
+        },
+        {
+          "title": "家の中の安全を考えよう",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2612/4info-06event.html",
+          "reason": "12月21日まで申込開始前。",
+          "date": "2027-01-29",
+          "disposition": "hold"
+        },
+        {
+          "title": "新春茶会",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2612/4info-06event.html",
+          "reason": "12月15日まで申込開始前。",
+          "date": "2027-01-30",
+          "disposition": "hold"
+        },
+        {
+          "title": "天竜の歴史探訪ウォーキング",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/tn-machi/culture_art/matatsu/index.html",
+          "reason": "12月16日まで申込開始前。",
+          "date": "2027-01-30",
+          "disposition": "hold"
+        },
+        {
+          "title": "特別展「筏問屋 田代家と天竜川」",
+          "event_id": "evt-w45d4-shizuoka-ea81302952",
+          "official_url": "https://www.city.hamamatsu.shizuoka.jp/tn-machi/culture_art/matatsu/index.html",
+          "date": "2026-12-11",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "第58回　浜松市子どもの市展",
+          "event_id": "evt-w45d4-shizuoka-62a36b92d2",
+          "official_url": "https://www.city.hamamatsu.shizuoka.jp/hamakyo-c/en-gakkounotorikumi/kodomonoshiten.html",
+          "date": "2027-01-06",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬のキャンドルの会～ストーリーテリングのおはなし会～",
+          "event_id": "evt-w45d4-shizuoka-2314a3de0b",
+          "official_url": "https://www.lib-city-hamamatsu.jp/access/chuo/event/event_candle_2026winter.html",
+          "date": "2026-12-12",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬のキャンドルの会～ストーリーテリングのおはなし会～",
+          "event_id": "evt-w45d4-shizuoka-ec91dfdc59",
+          "official_url": "https://www.lib-city-hamamatsu.jp/access/chuo/event/event_candle_2026winter.html",
+          "date": "2026-12-19",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬のキャンドルの会～ストーリーテリングのおはなし会～",
+          "event_id": "evt-w45d4-shizuoka-43c22bc01d",
+          "official_url": "https://www.lib-city-hamamatsu.jp/access/chuo/event/event_candle_2026winter.html",
+          "date": "2026-12-20",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬のキャンドルの会～ストーリーテリングのおはなし会～",
+          "event_id": "evt-w45d4-shizuoka-5dab05f4ba",
+          "official_url": "https://www.lib-city-hamamatsu.jp/access/chuo/event/event_candle_2026winter.html",
+          "date": "2026-12-20",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬のキャンドルの会～ストーリーテリングのおはなし会～",
+          "event_id": "evt-w45d4-shizuoka-673004acee",
+          "official_url": "https://www.lib-city-hamamatsu.jp/access/chuo/event/event_candle_2026winter.html",
+          "date": "2026-12-21",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬のキャンドルの会～ストーリーテリングのおはなし会～",
+          "event_id": "evt-w45d4-shizuoka-dc77b76566",
+          "official_url": "https://www.lib-city-hamamatsu.jp/access/chuo/event/event_candle_2026winter.html",
+          "date": "2026-12-22",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬のキャンドルの会～ストーリーテリングのおはなし会～",
+          "event_id": "evt-w45d4-shizuoka-419be49e47",
+          "official_url": "https://www.lib-city-hamamatsu.jp/access/chuo/event/event_candle_2026winter.html",
+          "date": "2026-12-23",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬のキャンドルの会～ストーリーテリングのおはなし会～",
+          "event_id": "evt-w45d4-shizuoka-88546cfe01",
+          "official_url": "https://www.lib-city-hamamatsu.jp/access/chuo/event/event_candle_2026winter.html",
+          "date": "2026-12-25",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬のキャンドルの会～ストーリーテリングのおはなし会～",
+          "event_id": "evt-w45d4-shizuoka-08342cd695",
+          "official_url": "https://www.lib-city-hamamatsu.jp/access/chuo/event/event_candle_2026winter.html",
+          "date": "2026-12-25",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "企画展「イナサのはじまりー北岡大塚古墳から井通遺跡へー」",
+          "event_id": "evt-w45d4-shizuoka-0656f4d0ab",
+          "official_url": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2612/4info-06event.html",
+          "date": "2027-01-15",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "重要文化財指定記念テーマ展「木簡は語る―伊場遺跡群出土木簡にみる古代の浜松―」",
+          "event_id": "evt-w45d4-shizuoka-d29523dc28",
+          "official_url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/103tenji/theme/r8mokkanhakataru.html",
+          "date": "2026-11-14",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬休み体験館",
+          "event_id": "evt-w45d4-shizuoka-4e57106e9e",
+          "official_url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/26kikakutaikenn/taikennkoza.html",
+          "date": "2026-12-26",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬休み体験館 ミニしめ飾りづくり",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/26kikakutaikenn/taikennkoza.html",
+          "reason": "事前申込期限12月9日を過ぎた。冬休み体験館の他の当日参加企画は既存の総合カードで案内。",
+          "date": "2026-12-27",
+          "disposition": "hold"
+        },
+        {
+          "title": "未来の科学技術者フェスティバル",
+          "event_id": "evt-w45d4-shizuoka-1238712965",
+          "official_url": "https://navi.sist.ac.jp/event/miraifes2026/",
+          "reason": "大学の開催ページで事前予約枠の満枠と、約30ブースの当日参加可を確認。",
+          "updated": true,
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "冬の企画展「みんなで熱中！ものづくり2026 ～遠くへ飛ばそう！手づくりロケット～」",
+          "event_id": "evt-w45d4-shizuoka-d0eb8e82d3",
+          "official_url": "https://www.mirai-ra.jp/event/45271/",
+          "date": "2026-12-19",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "ワークショップ「宇宙センサリーボトル」",
+          "event_id": "evt-w45d4-shizuoka-cbdbe2d813",
+          "official_url": "https://www.mirai-ra.jp/event/43994/",
+          "date": "2026-12-08",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "触感ラボ:植物たちの「ひっつき」ナノ・テクノロジー",
+          "event_id": "evt-w45d4-shizuoka-897677746a",
+          "official_url": "https://www.mirai-ra.jp/event/45069/",
+          "date": "2026-12-19",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "ワークショップ「空気でふわふわパラシュート」",
+          "event_id": "evt-w45d4-shizuoka-33b85718c4",
+          "official_url": "https://www.mirai-ra.jp/event/45079/",
+          "date": "2026-12-22",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "ちょこっと体験「かさ袋ロケットをつくろう」",
+          "source_url": "https://www.mirai-ra.jp/event/44270/",
+          "reason": "公式の12月13日(土)・14日(日)が2026年の暦と不一致。既存カードと照合するには訂正確認が必要。",
+          "date": "2026-12-13",
+          "disposition": "hold"
+        },
+        {
+          "title": "（12月）1歳誕生日！親子で初めての工作",
+          "source_url": "https://www.mirai-ra.jp/event/45064/",
+          "reason": "申込期限12月1日経過。",
+          "date": "2026-12-15",
+          "disposition": "hold"
+        },
+        {
+          "title": "ロウソクゴケでクリスマスキャンドル作り",
+          "event_id": "evt-40-202612-f10-17",
+          "official_url": "https://www.mirai-ra.jp/event/44255/",
+          "reason": "浜松科学館が募集終了を明記。新規参加受付終了に伴い公開対象から除外。",
+          "updated": true,
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "（1月）1歳誕生日！親子で初めての工作",
+          "event_id": "evt-w50d4-shizuoka-2baa472d7e",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45067/",
+          "date": "2027-01-19",
+          "disposition": "added"
+        },
+        {
+          "title": "ちょこっと体験「クリスマスのソーマトロープをつくろう」",
+          "event_id": "evt-w50d4-shizuoka-200feb8972",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45331/",
+          "date": "2026-12-24",
+          "disposition": "added"
+        },
+        {
+          "title": "Mite Mite Day（ミテ ミテ デー）",
+          "event_id": "evt-w50d4-shizuoka-b28a05d14f",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45077/",
+          "date": "2026-12-27",
+          "disposition": "added"
+        },
+        {
+          "title": "ちょこっと体験「昔遊び広場」",
+          "event_id": "evt-w50d4-shizuoka-e88d5ec3e0",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45099/",
+          "date": "2027-01-04",
+          "disposition": "added"
+        },
+        {
+          "title": "LaQ（ラキュー）体験イベント",
+          "event_id": "evt-w50d4-shizuoka-223f7dd77a",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45264/",
+          "date": "2027-01-10",
+          "disposition": "added"
+        },
+        {
+          "title": "ワークショップ「化石探し体験！」",
+          "event_id": "evt-w50d4-shizuoka-dd98d36100",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45246/",
+          "date": "2027-01-13",
+          "disposition": "added"
+        },
+        {
+          "title": "Jam9 が科学館にやってくる！",
+          "event_id": "evt-w50d4-shizuoka-37725c308a",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45104/",
+          "date": "2027-01-16",
+          "disposition": "added"
+        },
+        {
+          "title": "ちょこっと体験「カプラ®であそぼう！」",
+          "event_id": "evt-w50d4-shizuoka-a1b8ac42d6",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45098/",
+          "date": "2027-01-16",
+          "disposition": "added"
+        },
+        {
+          "title": "ロボファイト in 浜松科学館2027",
+          "event_id": "evt-w50d4-shizuoka-6495244289",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45095/",
+          "date": "2027-01-16",
+          "disposition": "added"
+        },
+        {
+          "title": "パイプロボコン・ビッグコースチャレンジ＆トーナメント・ドローン操縦体験",
+          "event_id": "evt-w50d4-shizuoka-a552bfcc98",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45097/",
+          "date": "2027-01-16",
+          "disposition": "added"
+        },
+        {
+          "title": "ワークショップ「スパイラルウィンドチャイム」",
+          "event_id": "evt-w50d4-shizuoka-fdc3f893fc",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45256/",
+          "date": "2027-01-26",
+          "disposition": "added"
+        },
+        {
+          "title": "青色LEDを使った電子楽器 PBトーンを作って演奏しよう！",
+          "event_id": "evt-w50d4-shizuoka-8c9a936af3",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45273/",
+          "date": "2027-01-31",
+          "disposition": "added"
+        },
+        {
+          "title": "浜松サイエンスショーフェスティバル",
+          "event_id": "evt-w50d4-shizuoka-41eb6b0cc9",
+          "source_url": "https://www.mirai-ra.jp/event/",
+          "official_url": "https://www.mirai-ra.jp/event/45105/",
+          "date": "2027-02-07",
+          "disposition": "added"
+        },
+        {
+          "title": "特別展「森林鉄道展」",
+          "event_id": "evt-w50d4-shizuoka-2335d3a52d",
+          "source_url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/",
+          "official_url": "https://www.city.hamamatsu.shizuoka.jp/hamahaku/09annex/hakubut05.html",
+          "date": "2026-10-23",
+          "disposition": "added"
+        },
+        {
+          "title": "アトリエまぜまぜ【12月】",
+          "event_id": "evt-w50d4-shizuoka-1e71b0cde4",
+          "source_url": "https://kamoeartcenter.org/",
+          "official_url": "https://kamoeartcenter.org/events/20261219/",
+          "date": "2026-12-19",
+          "disposition": "added"
+        },
+        {
+          "title": "くるとしのはりこ【全2回】",
+          "source_url": "https://kamoeartcenter.org/events/20261206%e2%80%901213/",
+          "reason": "第1回は終了。両日参加が条件で現在受付終了。",
+          "date": "2026-12-13",
+          "disposition": "hold"
+        },
+        {
+          "title": "スーパー ラージ 小林正昭の写真とヨーゼフ・ボイスの肖像",
+          "event_id": "evt-w45d4-shizuoka-9245fc058a",
+          "source_url": "https://kamoeartcenter.org/",
+          "official_url": "https://kamoeartcenter.org/events/20270109/",
+          "date": "2027-01-09",
+          "disposition": "duplicate_or_already_present",
+          "reason": "同日・同会場・同展示の既存掲載。"
+        },
+        {
+          "title": "かもえのあさいち〈1月〉",
+          "event_id": "evt-w50d4-shizuoka-97d51ddcbd",
+          "source_url": "https://kamoeartcenter.org/",
+          "official_url": "https://kamoeartcenter.org/events/20270116-asaichi/",
+          "date": "2027-01-16",
+          "disposition": "added"
+        },
+        {
+          "title": "鈴木製茶のお茶ワークショップ ～お茶のいろ・利き茶会～",
+          "event_id": "evt-w50d4-shizuoka-8a801071ad",
+          "source_url": "https://kamoeartcenter.org/",
+          "official_url": "https://kamoeartcenter.org/events/20270116-asaichi-ws/",
+          "date": "2027-01-16",
+          "disposition": "added"
+        },
+        {
+          "title": "うるしを重ねる 金を蒔く",
+          "event_id": "evt-w50d4-shizuoka-9686408dd6",
+          "source_url": "https://kamoeartcenter.org/",
+          "official_url": "https://kamoeartcenter.org/events/20270124-0220/",
+          "date": "2027-01-24",
+          "disposition": "added"
+        },
+        {
+          "title": "うずらの卵のアルビューメン・プリント",
+          "source_url": "https://kamoeartcenter.org/events/20270219-harada/",
+          "reason": "申込は12月20日開始。開催は金曜夜で中学生以上。",
+          "date": "2027-02-19",
+          "disposition": "hold"
+        },
+        {
+          "title": "SHIZUOKA OUTDOOR FRIENDS 2026 in 駿府城公園",
+          "event_id": "evt-w44d2-shizuoka-ada4b4e974",
+          "official_url": "https://sunpu-jo.shizuoka-outdoor-friends.jp/",
+          "date": "2026-12-12",
+          "reason": "県掲載および実行委員会告知。既存県掲載カードも同開催。",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "海洋プラスチックごみ防止6R県民運動 海岸清掃",
+          "source_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/086/932/02_1202hai2.pdf",
+          "reason": "事前申込の12月9日締切経過。",
+          "date": "2026-12-12",
+          "disposition": "hold"
+        },
+        {
+          "title": "第10回ふじのくに子ども観光大使認定講座",
+          "source_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/086/932/05_1202kankou2.pdf",
+          "reason": "開催は12月5日で終了。",
+          "date": "2026-12-05",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "第11回ふじのくに子ども観光大使認定講座",
+          "source_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/086/932/05_1202kankou2.pdf",
+          "reason": "藤枝市と日付は公式予告にあるが、会場と参加方法の記載なし。",
+          "date": "2027-01-24",
+          "disposition": "hold"
+        },
+        {
+          "title": "第12回ふじのくに子ども観光大使認定講座",
+          "source_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/086/932/05_1202kankou2.pdf",
+          "reason": "沼津市と日付は公式予告にあるが、会場と参加方法の記載なし。",
+          "date": "2027-02-13",
+          "disposition": "hold"
+        },
+        {
+          "title": "どんぐりひろばを彩った 季節のリース展",
+          "event_id": "evt-w50d4-shizuoka-27bd712c3f",
+          "source_url": "https://www.pref.shizuoka.jp/kensei/pr/kishateikyoshiryo/1081427/1086932.html",
+          "official_url": "https://www.tosyokan.pref.shizuoka.jp/contents/info/2026/post_291.html",
+          "date": "2026-12-10",
+          "disposition": "added"
+        },
+        {
+          "title": "第4回子どもフェスティバル",
+          "event_id": "evt-w50d4-shizuoka-ca21f156dd",
+          "source_url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/index.html",
+          "official_url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059492/1075906.html",
+          "date": "2027-01-23",
+          "disposition": "added"
+        },
+        {
+          "title": "第2回わくわくホリデー",
+          "source_url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059493/1066509.html",
+          "reason": "現在受付終了。詳細の12月12日（日曜）と年間一覧の（土曜）も不一致。",
+          "date": "2026-12-12",
+          "disposition": "hold"
+        },
+        {
+          "title": "第2回ファミリーデー",
+          "source_url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059749/1059750.html",
+          "reason": "申込締切11月6日正午を経過。",
+          "date": "2026-12-19",
+          "disposition": "hold"
+        },
+        {
+          "title": "アウトドア教室",
+          "source_url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/index.html",
+          "reason": "年間一覧は日付のみ。現行の募集条件と会場の個別確認待ち。",
+          "date": "2027-01-09",
+          "disposition": "hold"
+        },
+        {
+          "title": "第2回観音山ハイキング",
+          "source_url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059495/1060435.html",
+          "reason": "同施設のシリーズ一覧は無料、当該回の募集は有料と記載。料金の正本が不一致。",
+          "date": "2027-01-30",
+          "disposition": "hold"
+        },
+        {
+          "title": "第3回わくわくホリデー",
+          "event_id": "evt-w50d4-shizuoka-edb063a67e",
+          "source_url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/index.html",
+          "official_url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058574/1059493/1059767.html",
+          "date": "2027-02-14",
+          "disposition": "added"
+        },
+        {
+          "title": "もりもりキャンプ（第1・2回）",
+          "source_url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/1058571/1059489/1059762.html",
+          "reason": "12月17日10時に募集開始。",
+          "date": "2027-02-20",
+          "disposition": "hold"
+        },
+        {
+          "title": "夜間ハイキング",
+          "source_url": "https://www.pref.shizuoka.jp/kodomokyoiku/shogaigakushu/kannonyama/1058570/index.html",
+          "reason": "年間表の令和9年3月13日『土曜』と実際の暦は一致するが、年度内の個別参加情報が未確認。",
+          "date": "2027-03-13",
+          "disposition": "hold"
+        },
+        {
+          "title": "熱海海上花火大会2026 冬季・2027年2月",
+          "event_id": "evt-shizuoka-atami-winter-20261206",
+          "official_url": "https://www.ataminews.gr.jp/event/8",
+          "date": "2026-12-06",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "花房さくら木彫ねこ展 ～香りの島からこんにちは！～",
+          "event_id": "evt-w45f1-8372-cats",
+          "official_url": "https://www.iwata-kaori.jp/",
+          "date": "2026-10-10",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "佐野美術館創立60周年・三島市制85周年 記念　 隙あらば猫　町田尚子絵本原画展",
+          "event_id": "evt-shizuoka-machida-cats-20261024",
+          "official_url": "https://sanobi.or.jp/exhibition/machida-naoko_2026/",
+          "date": "2026-10-24",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "開館45周年記念展 街角に息づく芹沢デザイン",
+          "event_id": "evt-shizuoka-w43-serizawa",
+          "official_url": "https://www.seribi.jp/exhibition.html",
+          "date": "2026-10-10",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "きかんしゃトーマス ファミリーミュージカル ソドー島の１ばんはだれだ",
+          "event_id": "evt-shizuoka-20261213-thomas",
+          "official_url": "https://www.tv-sdt.co.jp/event/?seq=827",
+          "date": "2026-12-13",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "虹の郷 イルミtheナイト2026・もみじライトアップ",
+          "event_id": "evt-47-w44-illumi",
+          "official_url": "https://nijinosato-illumination.com/",
+          "date": "2026-10-10",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "時之栖イルミネーション2026-2027「ひかりのすみか」",
+          "event_id": "evt-w45d2-shizuoka-tokinosumika",
+          "official_url": "https://www.tokinosumika.com/9964/",
+          "date": "2026-10-09",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "MANTEN 1059 ILLUMINATION",
+          "event_id": "evt-w45d2-shizuoka-manten",
+          "official_url": "https://www.jukkoku-cable.jp/manten1059/",
+          "date": "2026-11-07",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "こびとさがし＆ごしゅいんめぐり in 浜名湖パルパル",
+          "event_id": "evt-2-202610-f10-01",
+          "official_url": "https://pal2.co.jp/events/kobitos",
+          "date": "2026-10-23",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "タケダヒロキ展 ～いのちの鼓動～",
+          "event_id": "evt-w45d4-shizuoka-81ee4cd725",
+          "official_url": "https://www.sbs-bunkafukushi.com/event/Se-ojxWc",
+          "date": "2026-10-24",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "富士山花火 vs スピードウェイ2027",
+          "event_id": "evt-w45d4-shizuoka-49a617769e",
+          "official_url": "https://fujisanhanabi.com/fujimotorsportsforest/",
+          "date": "2027-04-03",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "伊豆高原グランイルミ ～12th SEASON～",
+          "event_id": "evt-w45d2-shizuoka-grandillumi",
+          "official_url": "https://granillumi.com/",
+          "date": "2026-11-06",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "駿河竹千筋細工展覧会 竹、光。",
+          "event_id": "evt-2042-202610-f15-bamboo-light-exhibition",
+          "official_url": "https://takumishuku.jp/news/take_hikari_exhibition/",
+          "date": "2026-12-11",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "島田LUMI LINK",
+          "event_id": "evt-w45d4-shizuoka-9c5f79f944",
+          "official_url": "https://shimada-lumilink.jp/",
+          "date": "2026-11-20",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "元祖カピバラの露天風呂",
+          "event_id": "evt-14-w38-capybara-bath",
+          "official_url": "https://izushaboten.com/animal/kapibara/kapiroten/",
+          "date": "2026-11-21",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "フラワー・イルミネーション",
+          "event_id": "evt-212-202611-f10-05",
+          "official_url": "https://e-flowerpark.com/news/event/45375/",
+          "date": "2026-11-21",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "ドリプライルミ2026 清水港 海と光の空間 Sea Light Harbor",
+          "event_id": "evt-w45d4-shizuoka-4bc40b1661",
+          "official_url": "https://www.dream-plaza.co.jp/events/5108/",
+          "date": "2026-11-28",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "グランシップ寄席 入船亭扇辰・柳家喬太郎・三増紋之助",
+          "event_id": "evt-d2-shizuoka-f24792dc",
+          "official_url": "https://www.granship.or.jp/visitors/event/detail.php?id=3638",
+          "date": "2026-12-11",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "所蔵品展　慈愛の心Ⅳ ～ 捨 ～",
+          "event_id": "evt-w45d4-shizuoka-a771ab1ebc",
+          "official_url": "https://www.akinofuku-museum.jp",
+          "date": "2026-12-01",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "SHIZUOKA OUTDOOR FRIENDS 2026 in 駿府城公園",
+          "event_id": "evt-w44d2-shizuoka-ada4b4e974",
+          "official_url": "https://sunpu-jo.shizuoka-outdoor-friends.jp/",
+          "date": "2026-12-12",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "まるっと定置網展",
+          "event_id": "evt-17-w38-fixed-net",
+          "official_url": "https://shimoda-aquarium.com/2026-event/",
+          "date": "2026-06-27",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "ちいかわレストラン静岡 ドリンクスタンド・グッズショップ",
+          "source_url": "https://cafe.parco.jp/event/chiikawarestaurant_drinkT_shizuoka?area=031750",
+          "reason": "会場公式の対象ページが504。既存カードで現行条件を確認できない。",
+          "date": "2026-11-06",
+          "disposition": "hold"
+        },
+        {
+          "title": "つま恋イルミネーション",
+          "source_url": "https://hmihotelgroup.com/sainosato/",
+          "reason": "案内先は施設トップ。現行の開催日程と休止日の個別告知の照合待ち。",
+          "date": "2026-10-30",
+          "disposition": "hold"
+        },
+        {
+          "title": "ホンジツ島のマジックアワー 明日への手紙",
+          "source_url": "https://minamiizu.magichour.studio/",
+          "reason": "正確な会場住所と集合場所は申込後に連絡される。掲載要件の会場を公開一次情報で決められない。",
+          "date": "2027-01-22",
+          "disposition": "hold"
+        },
+        {
+          "title": "アイススケートリンクinドリプラ",
+          "source_url": "https://www.dream-plaza.co.jp/events/2737/",
+          "reason": "製氷状況で開場延期可能。公式は12月11日の開場可否発表待ち。同日を『土曜日』と記載しており暦とも不一致。",
+          "date": "2026-12-12",
+          "disposition": "hold"
+        },
+        {
+          "title": "遠州三山もみじめぐり",
+          "source_url": "https://loco.kufu.jp/shizuoka/events/3021",
+          "reason": "開催日付きの特別プログラムと会場の公式詳細の照合待ち。紅葉の見頃情報だけでは採用しない。",
+          "date": "2026-11-21",
+          "disposition": "hold"
+        },
+        {
+          "title": "電動モビリティレンタルサービス「はまモビ！」",
+          "source_url": "https://loco.kufu.jp/shizuoka/events/3014",
+          "reason": "通常のレンタルサービスの案内。家族が参加する日付付き催事の告知はない。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "隣県限定ちょい旅キャンペーン",
+          "source_url": "https://loco.kufu.jp/shizuoka/events/3079",
+          "reason": "入場料金販促案内。会場での子ども向け催事・参加プログラムがない。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "リトル・ママフェスタ 浜松2026Dec.",
+          "event_id": "evt-w50d4-shizuoka-8715d63b01",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://event.l-ma.co.jp/festas/chubu/hamamatsu2026dec/",
+          "date": "2026-12-12",
+          "disposition": "added"
+        },
+        {
+          "title": "グランシップ登録アーティスト ロビーコンサート【2026年12月】",
+          "event_id": "evt-w50d4-shizuoka-500fc1c7ea",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.granship.or.jp/visitors/event/detail.php?id=3734",
+          "date": "2026-12-13",
+          "disposition": "added"
+        },
+        {
+          "title": "エス・ウェル・フェス2026",
+          "event_id": "evt-w50d4-shizuoka-434da5dee0",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.izugateway.com/kn_event/6824/",
+          "date": "2026-12-12",
+          "disposition": "added"
+        },
+        {
+          "title": "創造館が贈る コドモもオトナも Merry Christmas",
+          "event_id": "evt-w50d4-shizuoka-d06384a3a3",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.iwata-souzoukan.jp/christmas2026/",
+          "date": "2026-12-12",
+          "disposition": "added"
+        },
+        {
+          "title": "匠宿 五感手帳",
+          "event_id": "evt-w50d4-shizuoka-562816f236",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://takumishuku.jp/news/takumishuku_gokantecho/",
+          "date": "2027-01-09",
+          "disposition": "added"
+        },
+        {
+          "title": "榛原―はいばら―の藝術とデザイン",
+          "event_id": "evt-d2-shizuoka-0e4cf31c",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://sanobi.or.jp/exhibition/haibara_2026/",
+          "date": "2027-01-08",
+          "disposition": "duplicate_or_already_present",
+          "reason": "佐野美術館の同会期・同企画の既存掲載。"
+        },
+        {
+          "title": "特別展 京の百景",
+          "event_id": "evt-w50d4-shizuoka-a19b91e230",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.akinofuku-museum.jp/exhibition/%E4%BA%AC%E3%81%AE%E7%99%BE%E6%99%AF/",
+          "date": "2027-01-23",
+          "disposition": "added"
+        },
+        {
+          "title": "博物館企画展「田中城と藤枝宿の中近世史」",
+          "event_id": "evt-w50d4-shizuoka-54a80ab194",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.city.fujieda.shizuoka.jp/kyodomuse/1/802/17471.html",
+          "date": "2026-12-11",
+          "disposition": "added"
+        },
+        {
+          "title": "博物館特別展「刀剣が語る駿河・遠江の戦国」",
+          "event_id": "evt-w50d4-shizuoka-46142cd552",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.city.fujieda.shizuoka.jp/kyodomuse/1/802/22210.html",
+          "date": "2026-12-11",
+          "disposition": "added"
+        },
+        {
+          "title": "収蔵品展「海野光弘 聴こえる木版画 風・水・光を描く」",
+          "event_id": "evt-w50d4-shizuoka-9900e7f97b",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.city.shimada.shizuoka.jp/shimahaku/docs/920038771.html",
+          "date": "2026-12-12",
+          "disposition": "added"
+        },
+        {
+          "title": "マンガライブペインター SHINN UCHIDAの世界",
+          "event_id": "evt-w50d4-shizuoka-89fca3a557",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.city.shimada.shizuoka.jp/shimahaku/docs/925524572.html",
+          "date": "2027-01-09",
+          "disposition": "added"
+        },
+        {
+          "title": "Christmas Forest 2026",
+          "event_id": "evt-w50d4-shizuoka-2929e9f168",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://christmasforest2026-shizuoka.swoony-kite-3256.chatgpt.site/",
+          "date": "2026-12-20",
+          "disposition": "added"
+        },
+        {
+          "title": "下田海中水族館のクリスマス 光と色の祝祭",
+          "event_id": "evt-w50d4-shizuoka-f8dc100a84",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://shimoda-aquarium.com/2026-event/",
+          "date": "2026-11-14",
+          "disposition": "added"
+        },
+        {
+          "title": "富士山ゆかりの歌人たち―山辺赤人と在原業平―",
+          "event_id": "evt-w50d4-shizuoka-9ef8e7f10f",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://mtfuji-whc.jp/exhibition-r8-4-2/",
+          "date": "2026-12-12",
+          "disposition": "added"
+        },
+        {
+          "title": "桃チャレ ダッチオーブンでクリスマス！",
+          "event_id": "evt-w50d4-shizuoka-98465b5dfd",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.momozawa.fun/wp/news/8709/",
+          "date": "2026-12-20",
+          "disposition": "added"
+        },
+        {
+          "title": "蓮華寺池公園 花回廊イルミネーション",
+          "event_id": "evt-w50d4-shizuoka-316b39473c",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.city.fujieda.shizuoka.jp/soshiki/toshikensetsu/hanatomidori/event/1479185152263.html",
+          "date": "2026-11-19",
+          "disposition": "added"
+        },
+        {
+          "title": "Wonderful Christmas in 静岡 クリスマスマーケット",
+          "event_id": "evt-w50d4-shizuoka-a0302f7c43",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://xmas-shizuoka.jp/",
+          "date": "2026-12-18",
+          "disposition": "added"
+        },
+        {
+          "title": "静岡クリスマスマーケット2026",
+          "event_id": "evt-w50d4-shizuoka-55d2aedbef",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://shizuoka-christmas.com/",
+          "date": "2026-12-01",
+          "disposition": "added"
+        },
+        {
+          "title": "まんが日本昔ばなし ポップアップストア in 静岡",
+          "event_id": "evt-w50d4-shizuoka-e4effb40c0",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.parche.co.jp/topics/756",
+          "date": "2026-11-20",
+          "disposition": "added"
+        },
+        {
+          "title": "ぬくもりの森のクリスマス サンタが森にやって来る",
+          "event_id": "evt-w50d4-shizuoka-8e4d4994b4",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://www.nukumori.jp/event/3624",
+          "date": "2026-12-24",
+          "disposition": "added"
+        },
+        {
+          "title": "夜匠宿でプチクリスマス",
+          "event_id": "evt-w50d4-shizuoka-81f8117891",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://takumishuku.jp/news/yorutakumishuku_christmas2026/",
+          "date": "2026-12-12",
+          "disposition": "added"
+        },
+        {
+          "title": "LIFE NEW&OLD MARKET 2026年12月",
+          "event_id": "evt-w50d4-shizuoka-b519bdc3e2",
+          "source_url": "https://hellonavi.jp/event",
+          "official_url": "https://life-newold.jugem.jp/?eid=23",
+          "date": "2026-12-26",
+          "disposition": "added"
+        },
+        {
+          "title": "ウィンターマーケット",
+          "event_id": "evt-w45d4-shizuoka-fb09a03c00",
+          "official_url": "https://www.tokinosumika.com/10116/",
+          "date": "2026-11-21",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "網代温泉ひもの祭り（大縄公園）",
+          "event_id": "evt-w45d2-shizuoka-ajiro-onawa",
+          "official_url": "https://ajirospa.com/",
+          "date": "2026-11-14",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "網代温泉ひもの祭り（長浜海浜公園）",
+          "event_id": "evt-w45d2-shizuoka-ajiro-nagahama",
+          "official_url": "https://ajirospa.com/",
+          "date": "2027-02-13",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "早朝サーキットウォーク 2027年1月",
+          "source_url": "https://fswh.jp/activities/circuitwalk/",
+          "reason": "施設の一般案内に集合・料金はあるが、1月の実施日と空きの確定ができない。",
+          "disposition": "hold"
+        },
+        {
+          "title": "土肥桜まつり 2027",
+          "source_url": "https://toi-annai.com/",
+          "reason": "次回の対象会場とイベント詳細を施設・主催者の現行個別告知で確認待ち。",
+          "disposition": "hold"
+        },
+        {
+          "title": "バブルミネーション×静岡クリスマスマーケット",
+          "source_url": "https://shizuoka-christmas.com/",
+          "reason": "通常のクリスマスマーケットと別の演出。実施は特定日だけで連携一覧の期間表示を各回開催日として扱えない。",
+          "disposition": "hold"
+        },
+        {
+          "title": "わんこと乗れるレンタサイクル",
+          "source_url": "https://hamamatsu-daisuki.net/wanko/5145/",
+          "reason": "期間限定の貸出サービス。催事の参加ではない。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "GO!FUJIEDA!デジタルスタンプラリー",
+          "source_url": "https://www.syncmap.jp/go-fujieda-rally",
+          "reason": "買い物・利用の販促キャンペーン。対象店舗への来店以外に該当する家族催事を確認できない。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "海湖館 牡蠣小屋",
+          "source_url": "https://hamanako-kosai.jp/news-event/13388/",
+          "reason": "季節営業の飲食案内。日付付きの家族催事の告知なし。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "いわたおんぱく 遠州の地に語り継がれる不思議 紙芝居",
+          "event_id": "evt-w50d4-shizuoka-5a19263e00",
+          "source_url": "https://iwata-onpaku.jp/",
+          "official_url": "https://iwata-onpaku.jp/program/program-1937/",
+          "date": "2026-12-19",
+          "disposition": "added"
+        },
+        {
+          "title": "抹茶とローカカオの手づくり時間",
+          "source_url": "https://iwata-onpaku.jp/program/program-2011/",
+          "reason": "残る12/12・13回とも開催4日前の受付締切を過ぎている。",
+          "date": "2026-12-12",
+          "disposition": "hold"
+        },
+        {
+          "title": "いわたおんぱく 自分だけのしめ縄作りと鎌田神明宮",
+          "event_id": "evt-w45d2-shizuoka-shimenawa",
+          "official_url": "https://iwata-onpaku.jp/program/program-2055/",
+          "date": "2026-12-21",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "永安寺 法話と坐禅体験",
+          "source_url": "https://iwata-onpaku.jp/2026/12/post-3048/",
+          "reason": "12/4の空席通知に締切『11月5日（土）』とあり、開催月・曜日の関係から受付状態が確定しない。",
+          "date": "2026-12-12",
+          "disposition": "hold"
+        },
+        {
+          "title": "冬のよさこいソーズラ祭り・とっておき冬花火大会",
+          "source_url": "https://itospa.com/event/detail_10025.html",
+          "reason": "公式日付は2026年12月19日とあるが、同じ案内に令和7年度の開催概要と残っている。最新の当年日程・会場との照合待ち。",
+          "date": "2026-12-19",
+          "disposition": "hold"
+        },
+        {
+          "title": "伊東温泉 竹あかり",
+          "source_url": "https://itospa.com/event/detail_54051.html",
+          "reason": "市公式の期間表記は『現在開催中』のみ。連携一覧の起止日が公式詳細で裏づけられない。",
+          "disposition": "hold"
+        },
+        {
+          "title": "第34回ハママツ・ジャズ・ウィーク",
+          "source_url": "https://hamamatsujazzweek.com/",
+          "reason": "公式の2026年日程は終了。次回の日時・会場は今回の一覧に未掲出。",
+          "date": "2026-10-17",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "静岡県アニメモデル地スタンプラリー",
+          "event_id": "evt-w50d4-shizuoka-6a141749c7",
+          "source_url": "https://hellonavi.jp/news",
+          "official_url": "https://shizuoka-anime.com/stamprally2026/",
+          "date": "2026-11-06",
+          "disposition": "added"
+        },
+        {
+          "title": "富士山世界遺産写真コンテスト",
+          "source_url": "https://hellonavi.jp/news/378",
+          "reason": "募集は11月30日で終了。会場参加型イベントでもない。",
+          "date": "2026-11-30",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "第5期 ゆがみ改善ストレッチ教室",
+          "source_url": "https://www.yuto-maisaka-sports.com/maisaka/event/%e7%ac%ac2%e6%9c%9f%e3%80%80%e3%82%86%e3%81%8c%e3%81%bf%e6%94%b9%e5%96%84%e3%82%b9%e3%83%88%e3%83%ac%e3%83%83%e3%83%81%e6%95%99%e5%ae%a4/",
+          "reason": "体育館の一般向け継続教室。家族参加を前提とする催事の案内なし。",
+          "date": "2027-01-18",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "静岡インバウンドガイド専門研修",
+          "source_url": "https://hellonavi.jp/news",
+          "reason": "ガイド研修生募集であり、家族が参加するおでかけ企画に該当しない。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "第61回 下田温泉水仙まつり",
+          "event_id": "evt-w50d4-shizuoka-61c1eae0d9",
+          "source_url": "https://www.shimoda-city.info/suisen",
+          "official_url": "https://www.city.shimoda.shizuoka.jp/category/100200event_ikou/110751.html",
+          "date": "2026-12-20",
+          "disposition": "added"
+        },
+        {
+          "title": "冬を彩る花めぐりスタンプラリー",
+          "source_url": "https://www.shimoda-city.info/post/%E5%86%AC%E3%82%92%E5%BD%A9%E3%82%8B%E8%8A%B1%E3%82%81%E3%81%90%E3%82%8A%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%97%E3%83%A9%E3%83%AA%E3%83%BC%E9%96%8B%E5%82%AC%E4%B8%AD%EF%BC%81",
+          "reason": "会場案内の一つに中止となったアロエ催事の期間表示が残る。アロエの里のスタンプ設置・会場代替を主催者に確認。",
+          "date": "2026-10-24",
+          "disposition": "hold"
+        },
+        {
+          "title": "アロエの花まつり",
+          "source_url": "https://www.izu-shirahama.jp/?page_id=274",
+          "reason": "観光協会公式が2026年度は生育不足のため中止と明記。現行Productに該当行なし。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "伊豆白浜 海の祭典 納涼花火大会",
+          "source_url": "https://www.izu-shirahama.jp/?page_id=274",
+          "reason": "2026年7月25日で終了。次年の公式日程未発表。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "高根まつり",
+          "source_url": "https://www.izu-shirahama.jp/?page_id=274",
+          "reason": "恒例日は1月24日だが、2027年の主催者告知と家族の参加経路は未確認。",
+          "date": "2027-01-24",
+          "disposition": "hold"
+        },
+        {
+          "title": "熱海海上花火大会2026 冬季・2027年2月",
+          "event_id": "evt-shizuoka-atami-winter-20261206",
+          "official_url": "https://www.ataminews.gr.jp/event/8",
+          "date": "2026-12-06",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "熱海海上花火大会2027年度",
+          "event_id": "evt-w45d2-shizuoka-atami-2027",
+          "official_url": "https://www.ataminews.gr.jp/event/8",
+          "date": "2027-04-18",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "大道芸ワールドカップin静岡2026",
+          "source_url": "https://daidogei.com/news/590/",
+          "reason": "主催者が閉幕を告知。翌年の公式日程と会場は未掲出。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "第61回水仙まつりの写真コンテスト",
+          "source_url": "https://www.shimoda-city.info/instaphotocon",
+          "reason": "写真のSNS応募企画。会場へ行く目的は水仙まつり本体のカードで案内。",
+          "disposition": "stale_false"
+        }
+      ],
+      "coverage_note": "浜松市の市公式広報・公開チラシを市公式イベント案内の代替として使用。市の検索画面は静的文書では本文が空のため候補判定に使用せず、施設・主催者の掲載と個別告知を確認。",
+      "prefecture_coverage_note": "県カレンダーのHTMLと旧CGIを取得。旧CGIは12月0件、現行HTMLは動的表示。県の現行公開記者資料と県立施設の年度内公式予定で56日先を越える日程を確認。",
+      "tourism_note": "Hello Naviの現行一覧が連携する公開イベント詳細を取得し、会場・主催の告知を照合。伊東市の観光協会一覧も確認。",
+      "syndicated_unjudged_leads": [
+        {
+          "title": "小沼ようすけ×中川英二郎　with Special Guests：小野リサ、沖仁...",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3049",
+          "date": "2026-12-12",
+          "end_date": "2026-12-12",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "秋葉の火まつり",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3069",
+          "date": "2026-12-15",
+          "end_date": "2026-12-15",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "SUGAR FARM クリスマスマルシェ",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3034",
+          "date": "2026-12-19",
+          "end_date": "2026-12-19",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "HITOYADO SUNDAY MARKET",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3078",
+          "date": "2026-12-20",
+          "end_date": "2026-12-20",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "お気に入りの時間マルシェat551ホール",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3056",
+          "date": "2026-12-20",
+          "end_date": "2026-12-20",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "くらぐら【2026年12月】",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3060",
+          "date": "2026-12-20",
+          "end_date": "2026-12-20",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "Christmas POP-UP STREET ver.0",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3076",
+          "date": "2026-12-25",
+          "end_date": "2026-12-25",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "グランシップ静岡能（観世流）",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3052",
+          "date": "2027-01-24",
+          "end_date": "2027-01-24",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "お座敷文化大学　秋期開講",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2658",
+          "date": "2026-09-18",
+          "end_date": "2026-12-13",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "修善寺 虹の郷　もみじライトアップ",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2871",
+          "date": "2026-11-07",
+          "end_date": "2026-12-13",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "GO OUT CAMP 冬 2026 / GO OUT JIMNY CAMP 2...",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2883",
+          "date": "2026-12-11",
+          "end_date": "2026-12-13",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "ぬまかるクラフト展2026 ～ふゆいろの出会い～",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2998",
+          "date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "伊豆高原わんわんマルシェ in 奏の森 ～わんことパン～",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3032",
+          "date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "日本のモノづくり展～冬を楽しむ、私らしい暮らしのかたち～",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3041",
+          "date": "2026-12-09",
+          "end_date": "2026-12-14",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "N'sマルシェ in カインズ修善寺店【2026年12月】",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3025",
+          "date": "2026-12-03",
+          "end_date": "2026-12-16",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "1日で複数の工芸をお得に体験｜工芸体験割引キャンペーン【2026年】",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2789",
+          "date": "2026-09-25",
+          "end_date": "2026-12-20",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "公募展2026入選者展覧会 佐貫絢郁個展「物たち、絵たち」",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2925",
+          "date": "2026-11-21",
+          "end_date": "2026-12-20",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "公募展2026入選者展覧会 渡辺忠典個展「RE-SHAPING TOOLS」",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2923",
+          "date": "2026-11-21",
+          "end_date": "2026-12-20",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "冬の貴婦人 クリスマスローズ展",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3051",
+          "date": "2026-12-18",
+          "end_date": "2026-12-20",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "Christmas Marche",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3009",
+          "date": "2026-12-19",
+          "end_date": "2026-12-20",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "ACAO FOREST CHRISTMAS 2026",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2973",
+          "date": "2026-11-06",
+          "end_date": "2026-12-25",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "かとうなおこ　パステル画展　insight　ギャラリーカフェ 寸座フランセ",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2981",
+          "date": "2026-12-02",
+          "end_date": "2026-12-26",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "ハマイチ2026",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2846",
+          "date": "2026-10-01",
+          "end_date": "2026-12-27",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "熱海芸妓 光映絵巻～芸妓見番プロジェクションマッピング～",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2892",
+          "date": "2026-10-10",
+          "end_date": "2026-12-27",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "N'sマルシェ in 富士中央公園",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3066",
+          "date": "2026-12-26",
+          "end_date": "2026-12-27",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "伊東温泉 竹あかり",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2945",
+          "date": "2026-01-01",
+          "end_date": "2026-12-31",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "10・11・12月の工芸体験｜匠宿の実りと香り",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2792",
+          "date": "2026-10-01",
+          "end_date": "2026-12-31",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "駿府の工房 匠宿の事始め 福箸",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2979",
+          "date": "2026-12-02",
+          "end_date": "2027-01-11",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "長浜イルミネーションファンタジー",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2976",
+          "date": "2026-12-19",
+          "end_date": "2027-01-16",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "伊東温泉　温州みかん狩り",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2748",
+          "date": "2026-10-01",
+          "end_date": "2027-01-31",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "Very Goodbye PARCO 第2弾",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3001",
+          "date": "2026-11-20",
+          "end_date": "2027-01-31",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "2027 新春展",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3042",
+          "date": "2026-12-05",
+          "end_date": "2027-01-31",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "下田温泉水仙まつり",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2926",
+          "date": "2026-12-20",
+          "end_date": "2027-01-31",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "Graphic Design in Shizuoka 2026",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3057",
+          "date": "2027-01-09",
+          "end_date": "2027-02-07",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "冬しず2026-2027 おまちハートファンタジー",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3030",
+          "date": "2026-11-20",
+          "end_date": "2027-02-14",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "御殿場プレミアム・アウトレット ウィンターイルミネーション",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2971",
+          "date": "2026-11-06",
+          "end_date": "2027-02-24",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "ぐるっと！はまエヴァ",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3055",
+          "date": "2026-10-04",
+          "end_date": "2027-02-28",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "大井川鐵道「星空列車」2026-27",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2771",
+          "date": "2026-10-10",
+          "end_date": "2027-02-28",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "するがヌーン茶",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2911",
+          "date": "2026-11-01",
+          "end_date": "2027-02-28",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "静岡県アニメモデル地スタンプラリー",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2992",
+          "date": "2026-11-06",
+          "end_date": "2027-02-28",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "冬の裾野市に泊まって特別な体験を！富士サファリパーク・遊園地ぐりんぱ特別入園チケ...",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3037",
+          "date": "2027-01-04",
+          "end_date": "2027-03-06",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "夜匠宿｜夜の延長営業（毎月第2土曜日）",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2791",
+          "date": "2026-10-10",
+          "end_date": "2027-03-13",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "1日で複数の工芸をお得に体験｜工芸体験割引キャンペーン【2027年】",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2790",
+          "date": "2027-01-13",
+          "end_date": "2027-03-19",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "Kaori展～手のひらに煌めく香水瓶の世界～",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3061",
+          "date": "2027-01-23",
+          "end_date": "2027-03-22",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "掛川まる得パスポート",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2317",
+          "date": "2026-03-20",
+          "end_date": "2027-03-31",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "たまごふわふわ×電動バイク 周遊キャンペーン",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/2868",
+          "date": "2026-10-10",
+          "end_date": "2027-03-31",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        },
+        {
+          "title": "1・2・3月の工芸体験｜匠宿の芽吹き",
+          "listing_url": "https://loco.kufu.jp/shizuoka/events/3038",
+          "date": "2027-01-01",
+          "end_date": "2027-03-31",
+          "reason": "Hello Navi連携の大規模二次一覧。公開判断に必要な公式条件の照合を次回へ繰り越し。"
+        }
+      ]
+    },
+    "tokushima": {
+      "sources_checked": [
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/event/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:25.662415+00:00",
+          "source_type": "municipal_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/event/calendar/list_calendar.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:34.840941+00:00",
+          "source_type": "municipal_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/event/kosodate/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:34.864784+00:00",
+          "source_type": "municipal_official",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-tokushima-55a93b6631 evt-w50d4-tokushima-9a677c7760"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/event/bunka/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:34.890006+00:00",
+          "source_type": "municipal_official",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-tokushima-10b2438222"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/shisei/machi_keikaku/townplanning/kawanoeki_kai/marche.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:34.897115+00:00",
+          "source_type": "municipal_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/shisei/machi_keikaku/townplanning/kawanoeki_kai/event_top.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:48.937554+00:00",
+          "source_type": "municipal_official",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-tokushima-ffc0b4c62d evt-w50d4-tokushima-c5a873559f"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/event/calendar/list_calendar202701.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:48.940768+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/event/calendar/list_calendar202702.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:57:15.727921+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/shisei/machi_keikaku/townplanning/kawanoeki_kai/tourism.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:57:15.724407+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/shisei/machi_keikaku/townplanning/kawanoeki_kai/shinmachi.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:57:15.708844+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/smph/shisei/machi_keikaku/townplanning/hyoutanjimanetwork/riverstation_santa.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:57:39.561937+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/chuo_ichiba/oshirase/shinreijidoubosyu.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:57:39.626235+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/toshokan/event/ippanmukeibento/ippan_20261213.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:49.501472+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/toshokan/event/ippanmukeibento/ippan_20261219.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:49.517657+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/toshokan/event/tenji/20261007_tennji.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:49.561416+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/kankou/bunkazai/awaai-rennkeiten1.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:49.664090+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://tokushima-marche.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:57:40.021136+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20261213.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:49.491278+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20261219.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:48.931241+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20261220_2.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:49.532225+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20261220.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:49.575069+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20261227.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:49.582847+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20270105.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:56:49.533887+00:00",
+          "source_type": "municipal_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.tokushima.lg.jp/event/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:58:27.957238+00:00",
+          "source_type": "prefecture_official",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-tokushima-6a74eb4475 evt-w50d4-tokushima-06888de64d"
+        },
+        {
+          "url": "https://www.pref.tokushima.lg.jp/event/category",
+          "status": 200,
+          "checked_at": "2026-12-10T14:58:55.062190+00:00",
+          "source_type": "prefecture_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.tokushima.lg.jp/event/area",
+          "status": 200,
+          "checked_at": "2026-12-10T14:58:54.728402+00:00",
+          "source_type": "prefecture_official",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.pref.tokushima.lg.jp/kenseijoho/tokei/7317826/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:58:54.586336+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/kanko/7318288/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:59:13.226629+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50d4-tokushima-bb6223033a evt-w50d4-tokushima-c052b361c4 evt-w50d4-tokushima-f34d134344 evt-w50d4-tokushima-32d6f8ceac evt-w50d4-tokushima-ebb5187235"
+        },
+        {
+          "url": "https://www.pref.tokushima.lg.jp/file/attachment/1095976.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T14:59:43.624977+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://art.bunmori.tokushima.jp/zukan/index.html",
+          "status": 200,
+          "checked_at": "2026-12-10T14:59:12.550333+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://21ccic.bunmori.tokushima.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:59:12.650888+00:00",
+          "source_type": "prefecture_official",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/event",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:20.197104+00:00",
+          "source_type": "tourism_board",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:20.085179+00:00",
+          "source_type": "tourism_board",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.awanavi.jp/event-calendar",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:20.118260+00:00",
+          "source_type": "tourism_board",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-tokushima-752c8f8ede evt-w50d4-tokushima-133d63b312 evt-w50d4-tokushima-de66a1e04f evt-w50d4-tokushima-a5303bee22 evt-w50d4-tokushima-0db3903bd1"
+        },
+        {
+          "url": "https://www.awaodori-kaikan.jp/event",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:19.765849+00:00",
+          "source_type": "tourism_board",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-tokushima-c77076e243 evt-w50d4-tokushima-e4c465954c"
+        },
+        {
+          "url": "https://www.awanavi.jp/event-calendar/page/2",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:48.469850+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50d4-tokushima-baf0dbfd43"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/page/2",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:48.831751+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/event?event-yearmonth%5B%5D=2027_01",
+          "status": 200,
+          "checked_at": "2026-12-10T15:04:46.098590+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50d4-tokushima-6640ff7c22"
+        },
+        {
+          "url": "https://www.awanavi.jp/event?event-yearmonth%5B%5D=2027_02",
+          "status": 200,
+          "checked_at": "2026-12-10T15:04:46.152862+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50d4-tokushima-abfc9751eb"
+        },
+        {
+          "url": "https://awaikedacci.com/event/1555/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:04:45.954492+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://naruto-retreat.jp/info/news/847/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:04:45.800522+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.anan-kankou.jp/entityblog.php?id=123&entity=6",
+          "status": 200,
+          "checked_at": "2026-12-10T15:04:45.563052+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.komatsushima.lg.jp/docs/6457661.html",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:11.428359+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.uzunomichi.jp/event/20164/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:06:21.918127+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bighinamaturi.jp/39th-bighinamatsuri/p=768",
+          "status": 200,
+          "checked_at": "2026-12-10T15:06:20.491110+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/2285",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:11.680274+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://matsushigate.or.jp/2026/12/07/marche202601213/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:49.586708+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://matsushigate.or.jp/2026/12/09/%e3%82%ab%e3%83%ac%e3%83%bc%e6%95%99%e5%ae%a4%e3%82%92%e9%96%8b%e5%82%ac%e3%81%97%e3%81%be%e3%81%99-2/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:48.991097+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/69221",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:48.818057+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/75593",
+          "status": 200,
+          "checked_at": "2026-12-10T15:04:45.662647+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/1818",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:49.085118+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/75305",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:49.018182+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/1250",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:11.727039+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://matsushigate.or.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:12.621225+00:00",
+          "source_type": "tourism_board",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50d4-tokushima-f0358a4415 evt-w50d4-tokushima-7525f2aa9b"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/category/news",
+          "status": 200,
+          "checked_at": "2026-12-10T15:09:42.679043+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.awanavi.jp/topics",
+          "status": 200,
+          "checked_at": "2026-12-10T15:09:43.216404+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event",
+          "status": 200,
+          "checked_at": "2026-12-10T15:09:42.418028+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/topics/64132",
+          "status": 200,
+          "checked_at": "2026-12-10T15:10:05.419089+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d4-tokushima-867027c45c"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/category/news/page/2",
+          "status": 200,
+          "checked_at": "2026-12-10T15:10:05.433987+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.bunri-u.ac.jp/info/2026112400024/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:10:21.466965+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://miyoshi-tourism.jp/news/25992/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:10:54.712449+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://miyoshi-tourism.jp/news/26012/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:10:54.724248+00:00",
+          "source_type": "seasonal_new_arrival",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/event?event-yearmonth%5B%5D=2026_12&event-cat%5B%5D=festival&event-cat%5B%5D=fireworks_festival",
+          "status": 200,
+          "checked_at": "2026-12-10T15:11:36.614586+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.awanavi.jp/event?event-yearmonth%5B%5D=2027_01&event-cat%5B%5D=festival&event-cat%5B%5D=fireworks_festival",
+          "status": 200,
+          "checked_at": "2026-12-10T15:11:36.264495+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.awanavi.jp/event?event-yearmonth%5B%5D=2027_02&event-cat%5B%5D=festival&event-cat%5B%5D=fireworks_festival",
+          "status": 200,
+          "checked_at": "2026-12-10T15:11:36.566293+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/topics/71176",
+          "status": 200,
+          "checked_at": "2026-12-10T15:11:36.271957+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/1660",
+          "status": 200,
+          "checked_at": "2026-12-10T15:11:36.452329+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://prtimes.jp/main/html/rd/p/000000004.000192608.html",
+          "status": 200,
+          "checked_at": "2026-12-10T15:12:30.883161+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.komatsushima.lg.jp/docs/6457661.html",
+          "status": 200,
+          "checked_at": "2026-12-10T15:12:06.796185+00:00",
+          "source_type": "festival_fireworks",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/kanko/7318446/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:58:54.673168+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.tokushima.lg.jp/ippannokata/kendozukuri/doro/7318427/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:58:54.633264+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.tokushima.lg.jp/ippannokata/kurashi/jinken/7317660/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:58:54.736245+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.tokushima.lg.jp/hattatsu/5012229/7318319/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:58:54.611864+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/bunka/7317654/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:59:13.227226+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/sports/7314980/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:59:13.144159+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://archive.bunmori.tokushima.jp/detail.php?mid=472&mver=0",
+          "status": 200,
+          "checked_at": "2026-12-10T14:59:12.596017+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://library.bunmori.tokushima.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T14:59:12.536393+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/69927",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:48.630570+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/1667",
+          "status": 200,
+          "checked_at": "2026-12-10T15:04:45.673199+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.town.kamiyama.lg.jp/office/sangyouenjoy/",
+          "status": 404,
+          "checked_at": "2026-12-10T15:05:11.468363+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.town.kamiyama.lg.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:48.854174+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/72205",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:49.001450+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/64225",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:48.808690+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/69305",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:48.808497+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kamikatsuawabanchakyokai.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:04:45.742328+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/64463",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:49.089787+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://matsushigate.or.jp/wp-content/uploads/2026/12/event-calendar-202612.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:48.768560+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/2291",
+          "status": 200,
+          "checked_at": "2026-12-10T15:03:49.096911+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/1829",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:11.913586+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/1794",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:11.718725+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/64361",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:11.727498+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/event/72502",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:12.000243+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://nissin-shurui.co.jp/matsuri202612.html",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:49.429273+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.uzunomichi.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:49.694505+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bighinamaturi.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:05:48.881751+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bighinamaturi.jp/event",
+          "status": 200,
+          "checked_at": "2026-12-10T15:06:20.498927+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awaodori-kaikan.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:06:20.690191+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/topics/63456",
+          "status": 200,
+          "checked_at": "2026-12-10T15:10:05.576517+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://katsuura-tourism.jp/2504",
+          "status": 200,
+          "checked_at": "2026-12-10T15:10:22.091840+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/topics/74529",
+          "status": 200,
+          "checked_at": "2026-12-10T15:10:05.465797+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.awanavi.jp/archives/75669",
+          "status": 200,
+          "checked_at": "2026-12-10T15:10:55.475265+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://hiwasahachiman.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T15:12:07.124076+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "candidates_found": 84,
+      "added": 25,
+      "duplicate_or_already_present": 33,
+      "hold": 12,
+      "stale_false": 14,
+      "candidate_dispositions": [
+        {
+          "title": "中高生向けトークイベント「石川直樹さんと一緒に語ろう！」",
+          "event_id": "evt-w50d4-tokushima-55a93b6631",
+          "source_url": "https://www.city.tokushima.tokushima.jp/event/kosodate/index.html",
+          "official_url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20261213.html",
+          "date": "2026-12-13",
+          "disposition": "added"
+        },
+        {
+          "title": "石川直樹さんと徳島のまちの写真を撮ろう！",
+          "event_id": "evt-w50d4-tokushima-10b2438222",
+          "source_url": "https://www.city.tokushima.tokushima.jp/event/bunka/index.html",
+          "official_url": "https://www.city.tokushima.tokushima.jp/toshokan/event/ippanmukeibento/ippan_20261213.html",
+          "date": "2026-12-13",
+          "disposition": "added"
+        },
+        {
+          "title": "新春書き初め大会",
+          "event_id": "evt-w50d4-tokushima-9a677c7760",
+          "source_url": "https://www.city.tokushima.tokushima.jp/event/kosodate/index.html",
+          "official_url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20270105.html",
+          "date": "2027-01-05",
+          "disposition": "added"
+        },
+        {
+          "title": "川の駅にサンタがやってくる！",
+          "event_id": "evt-w50d4-tokushima-ffc0b4c62d",
+          "source_url": "https://www.city.tokushima.tokushima.jp/shisei/machi_keikaku/townplanning/kawanoeki_kai/event_top.html",
+          "official_url": "https://www.city.tokushima.tokushima.jp/smph/shisei/machi_keikaku/townplanning/hyoutanjimanetwork/riverstation_santa.html",
+          "date": "2026-12-24",
+          "disposition": "added"
+        },
+        {
+          "title": "徳島市中央卸売市場 初市行事の児童参加",
+          "event_id": "evt-w50d4-tokushima-c5a873559f",
+          "source_url": "https://www.city.tokushima.tokushima.jp/shisei/machi_keikaku/townplanning/kawanoeki_kai/event_top.html",
+          "official_url": "https://www.city.tokushima.tokushima.jp/chuo_ichiba/oshirase/shinreijidoubosyu.html",
+          "date": "2027-01-05",
+          "disposition": "added"
+        },
+        {
+          "title": "第42回貴重図書特別展示「蜂須賀家 ―家祖・正勝生誕500年―」",
+          "event_id": "evt-hold-b1-417",
+          "official_url": "https://www.city.tokushima.tokushima.jp/toshokan/event/tenji/20261007_tennji.html",
+          "date": "2026-10-07",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "民族衣装でGO！クリスマスワールドツアー",
+          "event_id": "evt-w45d2-tokushima-worldxmas",
+          "official_url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20261219.html",
+          "date": "2026-12-19",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "クリスマスのおはなし会",
+          "event_id": "evt-w45d2-tokushima-xmasstory",
+          "official_url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20261220_2.html",
+          "date": "2026-12-20",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "ブックトーク「世界の民話」",
+          "event_id": "evt-w45d2-tokushima-worldbook",
+          "official_url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20261220.html",
+          "date": "2026-12-20",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "こどもえいが会「映画すみっコぐらし ツギハギ工場のふしぎなコ」",
+          "event_id": "evt-w45d2-tokushima-sumikko",
+          "official_url": "https://www.city.tokushima.tokushima.jp/toshokan/event/kodomomukeibento/kodomo_20261227.html",
+          "date": "2026-12-27",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "とくしまマルシェ「味噌＆芋フェア」",
+          "event_id": "evt-w45d2-tokushima-marche12",
+          "official_url": "https://www.city.tokushima.tokushima.jp/shisei/machi_keikaku/townplanning/kawanoeki_kai/marche.html",
+          "date": "2026-12-27",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "PONT NEUF MARKET",
+          "source_url": "https://www.city.tokushima.tokushima.jp/shisei/machi_keikaku/townplanning/kawanoeki_kai/event_top.html",
+          "reason": "市の日時は確認。個別主催確認先がInstagramのみで、公開資料として会場と子どもの参加条件の確認が残る。",
+          "date": "2026-12-27",
+          "disposition": "hold"
+        },
+        {
+          "title": "イブニング上映会 秒速5センチメートル",
+          "source_url": "https://www.city.tokushima.tokushima.jp/toshokan/event/ippanmukeibento/ippan_20261219.html",
+          "reason": "中学生以上の一般向け夕方上映。子ども・親子向け回なし。",
+          "date": "2026-12-19",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "日本遺産連携展示 藍にまつわる祀り・祈り",
+          "source_url": "https://www.city.tokushima.tokushima.jp/kankou/bunkazai/awaai-rennkeiten1.html",
+          "reason": "掲載は令和7年の終了済み展示。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "水際コンサート",
+          "source_url": "https://www.city.tokushima.tokushima.jp/shisei/machi_keikaku/townplanning/kawanoeki_kai/shinmachi.html",
+          "reason": "開催日と場所は確認。18時以降の一般向け公演で家族参加を示す企画の記載なし。",
+          "date": "2026-12-25",
+          "disposition": "hold"
+        },
+        {
+          "title": "ひょうたん島周遊船",
+          "source_url": "https://www.city.tokushima.tokushima.jp/shisei/machi_keikaku/townplanning/kawanoeki_kai/event_top.html",
+          "reason": "定期便案内。日付付きのサンタ企画は別途判定済み。",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "徳島県統計グラフコンクール 入賞作品展（徳島県庁）",
+          "event_id": "evt-w50d4-tokushima-6a74eb4475",
+          "source_url": "https://www.pref.tokushima.lg.jp/event/",
+          "official_url": "https://www.pref.tokushima.lg.jp/kenseijoho/tokei/7317826/",
+          "date": "2026-12-22",
+          "disposition": "added"
+        },
+        {
+          "title": "徳島県統計グラフコンクール 入賞作品展（板野町）",
+          "event_id": "evt-w50d4-tokushima-06888de64d",
+          "source_url": "https://www.pref.tokushima.lg.jp/event/",
+          "official_url": "https://www.pref.tokushima.lg.jp/kenseijoho/tokei/7317826/",
+          "date": "2027-02-10",
+          "disposition": "added"
+        },
+        {
+          "title": "ベビーカーおさんぽツアー",
+          "event_id": "evt-w50d4-tokushima-bb6223033a",
+          "source_url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/kanko/7318288/",
+          "official_url": "https://art.bunmori.tokushima.jp/zukan/index.html",
+          "date": "2026-12-17",
+          "disposition": "added"
+        },
+        {
+          "title": "こども鑑賞クラブ＋「びじゅつかんでクリスマス」",
+          "event_id": "evt-6832-20261219-kids",
+          "source_url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/kanko/7318288/",
+          "official_url": "https://art.bunmori.tokushima.jp/zukan/index.html",
+          "date": "2026-12-19",
+          "disposition": "duplicate_or_already_present",
+          "reason": "既存の同日・同会場・同プログラムと一致"
+        },
+        {
+          "title": "子連れde美術館デビュー",
+          "event_id": "evt-w50d4-tokushima-c052b361c4",
+          "source_url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/kanko/7318288/",
+          "official_url": "https://art.bunmori.tokushima.jp/zukan/index.html",
+          "date": "2026-12-27",
+          "disposition": "added"
+        },
+        {
+          "title": "文化の森 えびす祭り",
+          "event_id": "evt-w50d4-tokushima-f34d134344",
+          "source_url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/kanko/7318288/",
+          "official_url": "https://21ccic.bunmori.tokushima.jp/",
+          "date": "2027-01-10",
+          "disposition": "added"
+        },
+        {
+          "title": "世界の哺乳類・鳥類展〜重村コレクションより〜",
+          "event_id": "evt-w50d4-tokushima-32d6f8ceac",
+          "source_url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/kanko/7318288/",
+          "official_url": "https://www.pref.tokushima.lg.jp/file/attachment/1095976.pdf",
+          "date": "2027-01-30",
+          "disposition": "added"
+        },
+        {
+          "title": "木とあそぼう",
+          "event_id": "evt-w50d4-tokushima-ebb5187235",
+          "source_url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/kanko/7318288/",
+          "official_url": "https://www.pref.tokushima.lg.jp/file/attachment/1095976.pdf",
+          "date": "2027-01-24",
+          "disposition": "added"
+        },
+        {
+          "title": "考古資料から見る阿波の馬～乗る、祈る、愛でる～",
+          "event_id": "evt-w45d2-tokushima-horse",
+          "official_url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/bunka/7317654/",
+          "date": "2026-12-01",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "企画展「とくしま昭和写真館」",
+          "event_id": "evt-6844-20261027-77144",
+          "official_url": "https://archive.bunmori.tokushima.jp/detail.php?mid=472&mver=0",
+          "date": "2026-10-27",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "ユニバーサル美術館WEEK アートの楽しみ大図鑑",
+          "event_id": "evt-6832-20261212-art",
+          "official_url": "https://art.bunmori.tokushima.jp/zukan/index.html",
+          "date": "2026-12-12",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "受け継がれる伝統芸能",
+          "event_id": "evt-6844-20261212-77307",
+          "official_url": "https://21ccic.bunmori.tokushima.jp/",
+          "date": "2026-12-12",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "統計グラフ入賞作品展 ゆめタウン徳島会場",
+          "source_url": "https://www.pref.tokushima.lg.jp/kenseijoho/tokei/7317826/",
+          "reason": "3月開催予定のみで開催日程未確定",
+          "date": "2027-03",
+          "disposition": "hold"
+        },
+        {
+          "title": "企画展「雑誌の歴史と雑誌で見る歴史」",
+          "source_url": "https://www.pref.tokushima.lg.jp/file/attachment/1095976.pdf",
+          "reason": "公式日程で会期末は確定したが開始日の記載は開催中のみ",
+          "disposition": "hold"
+        },
+        {
+          "title": "インクルーシブ芸術祭 Slowly Live 2026",
+          "source_url": "https://www.pref.tokushima.lg.jp/file/attachment/1095976.pdf",
+          "reason": "開催日は確定したが来場可能なプログラムと会場別時間帯の照合が必要",
+          "date": "2027-01-22",
+          "disposition": "hold"
+        },
+        {
+          "title": "第26回 幼児画展",
+          "source_url": "https://www.pref.tokushima.lg.jp/file/attachment/1095976.pdf",
+          "reason": "公式PDFの同列に別企画の日時もあり会期の割当を確認できず",
+          "date": "2027-01-09",
+          "disposition": "hold"
+        },
+        {
+          "title": "顕微鏡でのぞこう！ミクロな化石の世界",
+          "source_url": "https://www.pref.tokushima.lg.jp/file/attachment/1095976.pdf",
+          "reason": "公式PDFの段組で開催日の対応と申込受付状況が確定できず",
+          "disposition": "hold"
+        },
+        {
+          "title": "バス運転体験会",
+          "source_url": "https://www.pref.tokushima.lg.jp/ippannokata/kendozukuri/doro/7318427/",
+          "reason": "大型車の運転体験は免許条件があり、親子参加の公開企画を確認できず",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "人権啓発推進事業",
+          "source_url": "https://www.pref.tokushima.lg.jp/ippannokata/kurashi/jinken/7317660/",
+          "reason": "事業募集・成人研修",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "発達障がい理解促進講座",
+          "source_url": "https://www.pref.tokushima.lg.jp/hattatsu/5012229/7318319/",
+          "reason": "主に支援者向けの講座",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "Tリーグ徳島開催",
+          "source_url": "https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/sports/7314980/",
+          "reason": "9月実施済み",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "へそっこルミエール 夢灯イルミネーション",
+          "event_id": "evt-w50d4-tokushima-752c8f8ede",
+          "source_url": "https://www.awanavi.jp/event-calendar",
+          "official_url": "https://awaikedacci.com/event/1555/",
+          "date": "2026-10-10",
+          "disposition": "added"
+        },
+        {
+          "title": "あなん冬まつり2026・ANANウィンターイルミネーション",
+          "event_id": "evt-w50d4-tokushima-133d63b312",
+          "source_url": "https://www.awanavi.jp/event-calendar",
+          "official_url": "https://www.anan-kankou.jp/entityblog.php?id=123&entity=6",
+          "date": "2026-12-12",
+          "disposition": "added"
+        },
+        {
+          "title": "ANANウィンターイルミネーション",
+          "event_id": "evt-w50d4-tokushima-133d63b312",
+          "source_url": "https://www.awanavi.jp/event-calendar",
+          "official_url": "https://www.anan-kankou.jp/entityblog.php?id=123&entity=6",
+          "date": "2026-12-12",
+          "disposition": "duplicate_or_already_present",
+          "reason": "同一公式告知・同一会場の祭りの継続イルミネーションを1掲載に統合。"
+        },
+        {
+          "title": "こまつしま大晦日花火フェス",
+          "event_id": "evt-w50d4-tokushima-baf0dbfd43",
+          "source_url": "https://www.awanavi.jp/event-calendar/page/2",
+          "official_url": "https://www.city.komatsushima.lg.jp/docs/6457661.html",
+          "date": "2026-12-31",
+          "disposition": "added"
+        },
+        {
+          "title": "初日の出 in 渦の道",
+          "event_id": "evt-w50d4-tokushima-6640ff7c22",
+          "source_url": "https://www.awanavi.jp/event?event-yearmonth%5B%5D=2027_01",
+          "official_url": "https://www.uzunomichi.jp/event/20164/",
+          "date": "2027-01-01",
+          "disposition": "added"
+        },
+        {
+          "title": "第39回 阿波勝浦 元祖ビッグひな祭り",
+          "event_id": "evt-w50d4-tokushima-abfc9751eb",
+          "source_url": "https://www.awanavi.jp/event?event-yearmonth%5B%5D=2027_02",
+          "official_url": "https://bighinamaturi.jp/39th-bighinamatsuri/p=768",
+          "date": "2027-02-20",
+          "disposition": "added"
+        },
+        {
+          "title": "阿波おどり会館 ガラスのクリスマスツリー製作体験",
+          "event_id": "evt-w50d4-tokushima-c77076e243",
+          "source_url": "https://www.awaodori-kaikan.jp/event",
+          "official_url": "https://www.awaodori-kaikan.jp/event",
+          "date": "2026-12-24",
+          "disposition": "added"
+        },
+        {
+          "title": "阿波おどり会館 冬の特別公演",
+          "event_id": "evt-w50d4-tokushima-e4c465954c",
+          "source_url": "https://www.awaodori-kaikan.jp/event",
+          "official_url": "https://www.awaodori-kaikan.jp/event",
+          "date": "2026-12-26",
+          "disposition": "added"
+        },
+        {
+          "title": "マツシゲートマルシェ（12月）",
+          "event_id": "evt-w50d4-tokushima-f0358a4415",
+          "source_url": "https://matsushigate.or.jp/",
+          "official_url": "https://matsushigate.or.jp/2026/12/07/marche202601213/",
+          "date": "2026-12-13",
+          "disposition": "added"
+        },
+        {
+          "title": "マツシゲート カレー教室",
+          "event_id": "evt-w50d4-tokushima-7525f2aa9b",
+          "source_url": "https://matsushigate.or.jp/",
+          "official_url": "https://matsushigate.or.jp/2026/12/09/%e3%82%ab%e3%83%ac%e3%83%bc%e6%95%99%e5%ae%a4%e3%82%92%e9%96%8b%e5%82%ac%e3%81%97%e3%81%be%e3%81%99-2/",
+          "date": "2027-01-29",
+          "disposition": "added"
+        },
+        {
+          "title": "なるとアクティビティフェス2026 渦ヨガ",
+          "event_id": "evt-w50d4-tokushima-de66a1e04f",
+          "source_url": "https://www.awanavi.jp/event-calendar",
+          "official_url": "https://naruto-retreat.jp/info/news/847/",
+          "date": "2027-01-09",
+          "disposition": "added"
+        },
+        {
+          "title": "なるとアクティビティフェス2026 渦ヨガ",
+          "event_id": "evt-w50d4-tokushima-a5303bee22",
+          "source_url": "https://www.awanavi.jp/event-calendar",
+          "official_url": "https://naruto-retreat.jp/info/news/847/",
+          "date": "2027-02-13",
+          "disposition": "added"
+        },
+        {
+          "title": "なるとアクティビティフェス2026 渦ヨガ",
+          "event_id": "evt-w50d4-tokushima-0db3903bd1",
+          "source_url": "https://www.awanavi.jp/event-calendar",
+          "official_url": "https://naruto-retreat.jp/info/news/847/",
+          "date": "2027-03-06",
+          "disposition": "added"
+        },
+        {
+          "title": "大塚国際美術館 ロマンチック クリスマス2026",
+          "event_id": "evt-w45d2-tokushima-romantic",
+          "official_url": "https://www.awanavi.jp/event-calendar",
+          "date": "2026-11-21",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "石井ウインターイルミネーション",
+          "event_id": "evt-w45d2-tokushima-ishii",
+          "official_url": "https://www.awanavi.jp/event-calendar",
+          "date": "2026-11-29",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "夢ナリエ城内メモリアル2026",
+          "event_id": "evt-w45d2-tokushima-yumenarie",
+          "official_url": "https://www.awanavi.jp/event-calendar",
+          "date": "2026-12-01",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "Happy Xmas 2026 iQué emoción ! ~Bloom~",
+          "event_id": "evt-w45d2-tokushima-asutamu-15932",
+          "official_url": "https://www.awanavi.jp/event-calendar",
+          "date": "2026-12-01",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "ユニバーサル美術館WEEK アートの楽しみ大図鑑",
+          "event_id": "evt-6832-20261212-art",
+          "official_url": "https://www.awanavi.jp/event-calendar",
+          "date": "2026-12-12",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "海陽町元気になる「和」とれとれ市×DMVフェス",
+          "event_id": "evt-w45d2-tokushima-toretore",
+          "official_url": "https://www.awanavi.jp/event-calendar",
+          "date": "2026-12-13",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "川の駅にサンタがやってくる！",
+          "event_id": "evt-w50d4-tokushima-ffc0b4c62d",
+          "official_url": "https://www.awanavi.jp/event-calendar",
+          "date": "2026-12-24",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "クリスマスナイトクルーズ",
+          "event_id": "evt-w45d2-tokushima-nightcruise",
+          "official_url": "https://www.awanavi.jp/event-calendar/page/2",
+          "date": "2026-12-24",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "とくしまマルシェ「味噌＆芋フェア」",
+          "event_id": "evt-w45d2-tokushima-marche12",
+          "official_url": "https://www.awanavi.jp/event-calendar/page/2",
+          "date": "2026-12-27",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "日和佐冬まつり",
+          "event_id": "evt-w45d2-tokushima-winterhiwasa",
+          "official_url": "https://www.awanavi.jp/event?event-yearmonth%5B%5D=2027_01",
+          "date": "2027-01-01",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "新春特別企画「風車の丘から初日の出を見よう！」",
+          "event_id": "evt-w45d2-tokushima-asutamu-19183",
+          "official_url": "https://www.awanavi.jp/event?event-yearmonth%5B%5D=2027_01",
+          "date": "2027-01-01",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "祖谷のかずら橋 架け替え見学会",
+          "event_id": "evt-6861-20270116-renewal",
+          "official_url": "https://www.awanavi.jp/archives/event/64361",
+          "date": "2027-01-16",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "鬼籠野 灯りのオブジェ",
+          "source_url": "https://www.awanavi.jp/archives/event/1667",
+          "reason": "観光一覧で日程と会場を確認したが公民館・町の該当公式文書に到達できず",
+          "date": "2026-12-24",
+          "disposition": "hold"
+        },
+        {
+          "title": "上勝町阿波晩茶祭り",
+          "source_url": "https://www.awanavi.jp/archives/event/69305",
+          "reason": "主催者サイトに2026年開催の告知がなく公式当年内容未確認",
+          "date": "2026-12-13",
+          "disposition": "hold"
+        },
+        {
+          "title": "マツシゲートライトアップ",
+          "source_url": "https://www.awanavi.jp/archives/event/64463",
+          "reason": "観光案内は前年チラシを掲載。施設の当年予定でライトアップの開催時間と内容を照合できず",
+          "date": "2026-12-19",
+          "disposition": "hold"
+        },
+        {
+          "title": "眉山ロープウェイ初日の出運転",
+          "source_url": "https://www.awanavi.jp/archives/event/1829",
+          "reason": "施設公式は年末年始の営業を別途案内と記載。2027年運転告知を照合できず",
+          "date": "2027-01-01",
+          "disposition": "hold"
+        },
+        {
+          "title": "徳島ラーメン認定店デジタルスタンプラリー",
+          "source_url": "https://www.awanavi.jp/archives/event/69927",
+          "reason": "飲食店販促企画で独立した親子向け開催会場なし",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "ドイツ館クリスマスマーケット",
+          "source_url": "https://www.awanavi.jp/archives/event/72205",
+          "reason": "12月6日終了",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "美波町商工祭",
+          "source_url": "https://www.awanavi.jp/archives/event/64225",
+          "reason": "12月6日終了",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "第12回酒蔵まつり",
+          "source_url": "https://nissin-shurui.co.jp/matsuri202612.html",
+          "reason": "酒販・試飲主体。公式に20歳以上向けの案内",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "四国の新幹線フォーラム",
+          "source_url": "https://www.awanavi.jp/event-calendar",
+          "reason": "成人向け政策・交通フォーラム",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "徳島文理大学 イルミネーション 文理ナリエ",
+          "event_id": "evt-w50d4-tokushima-867027c45c",
+          "source_url": "https://www.awanavi.jp/archives/topics/64132",
+          "official_url": "https://www.bunri-u.ac.jp/info/2026112400024/",
+          "date": "2026-12-01",
+          "disposition": "added"
+        },
+        {
+          "title": "夢ナリエ城内メモリアル2026",
+          "event_id": "evt-w45d2-tokushima-yumenarie",
+          "official_url": "https://www.awanavi.jp/archives/topics/64132",
+          "date": "2026-12-01",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "川の駅にサンタがやってくる！",
+          "event_id": "evt-w50d4-tokushima-ffc0b4c62d",
+          "official_url": "https://www.awanavi.jp/archives/topics/64132",
+          "date": "2026-12-24",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "大塚国際美術館 ロマンチック クリスマス2026",
+          "event_id": "evt-w45d2-tokushima-romantic",
+          "official_url": "https://www.awanavi.jp/archives/topics/64132",
+          "date": "2026-11-21",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "Happy Xmas 2026 iQué emoción ! ~Bloom~",
+          "event_id": "evt-w45d2-tokushima-asutamu-15932",
+          "official_url": "https://www.awanavi.jp/archives/topics/64132",
+          "date": "2026-12-01",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "石井ウインターイルミネーション",
+          "event_id": "evt-w45d2-tokushima-ishii",
+          "official_url": "https://www.awanavi.jp/archives/topics/64132",
+          "date": "2026-11-29",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "クリスマスナイトクルーズ",
+          "event_id": "evt-w45d2-tokushima-nightcruise",
+          "official_url": "https://www.awanavi.jp/archives/topics/64132",
+          "date": "2026-12-24",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "祖谷のかずら橋 架け替え見学会",
+          "event_id": "evt-6861-20270116-renewal",
+          "official_url": "https://miyoshi-tourism.jp/news/25992/",
+          "date": "2027-01-16",
+          "reason": "通常渡橋・夜間ライトアップ休止中も公式に架け替え見学会を案内",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "勝浦町 みかん狩り",
+          "source_url": "https://katsuura-tourism.jp/2504",
+          "reason": "12月6日に終了",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "阿波ナビスタンプラリー",
+          "source_url": "https://www.awanavi.jp/archives/topics/74529",
+          "reason": "会員登録・クーポン主体で独立した催事会場なし",
+          "disposition": "stale_false"
+        },
+        {
+          "title": "鬼籠野 灯りのオブジェ",
+          "source_url": "https://www.awanavi.jp/archives/topics/64132",
+          "reason": "観光特集のリンク先は既確認の同じ告知。主催者・会場の当年告知の確認が必要",
+          "date": "2026-12-24",
+          "disposition": "hold"
+        },
+        {
+          "title": "こまつしま大晦日花火フェス",
+          "event_id": "evt-w50d4-tokushima-baf0dbfd43",
+          "official_url": "https://www.city.komatsushima.lg.jp/docs/6457661.html",
+          "date": "2026-12-31",
+          "disposition": "duplicate_or_already_present"
+        },
+        {
+          "title": "日和佐冬まつり",
+          "event_id": "evt-w45d2-tokushima-winterhiwasa",
+          "official_url": "https://prtimes.jp/main/html/rd/p/000000004.000192608.html",
+          "reason": "美波町の新しい公式発表でイベント会場と開始時刻を具体化",
+          "updated": true,
+          "disposition": "duplicate_or_already_present"
+        }
+      ],
+      "municipal_note": "最大都市の徳島市公式カレンダーを12月・1月・2月で取得。2月のカレンダーには候補の告知がまだないことを確認。市立図書館と川の駅の公式案内も確認。"
+    }
+  }
+}
