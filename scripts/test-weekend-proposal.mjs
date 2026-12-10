@@ -10,15 +10,15 @@ const modules = new Map();
 function load(file) {
   const path = resolve(file);
   if (modules.has(path)) return modules.get(path).exports;
-  const module = { exports: {} };
-  modules.set(path, module);
+  const compiled = { exports: {} };
+  modules.set(path, compiled);
   const { outputText } = ts.transpileModule(readFileSync(path, "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   });
   new Function("require", "module", "exports", outputText)((name) => {
     return load(name.startsWith("@/") ? `${name.slice(2)}.ts` : resolve(dirname(path), `${name}.ts`));
-  }, module, module.exports);
-  return module.exports;
+  }, compiled, compiled.exports);
+  return compiled.exports;
 }
 
 const { getWeekendDates } = load("lib/event-dates.ts");
@@ -72,6 +72,8 @@ test("age uses the selected weekend day's birth month comparison", () => {
 test("only whole, unambiguous labels establish age or school cohort fit", () => {
   assert.equal(participationForChild("３歳以上", young, saturday), true);
   assert.equal(participationForChild("4歳以上", young, saturday), false);
+  assert.equal(participationForChild("3歳以上", { ...young, birthMonth: 12 }, saturday), null);
+  assert.equal(participationForChild("3歳以上", { ...young, birthMonth: 12 }, "2026-12-31"), true);
   assert.equal(participationForChild("3〜8歳", older, saturday), true);
   assert.equal(participationForChild("年齢制限なし", young, saturday), true);
   assert.equal(participationForChild("小学生", young, saturday), false);
@@ -142,6 +144,8 @@ test("skip and save rows suppress the signup step; old accounts are excluded", (
   assert.equal(needsSignupArea(newAccount, { prefecture_ids: [] }), false);
   assert.equal(needsSignupArea(newAccount, { prefecture_ids: ["tokyo"] }), false);
   assert.equal(needsSignupArea("2026-12-09T23:59:59Z", null), false);
+  assert.equal(needsSignupArea("2026-12-10T02:09:59Z", null), false);
+  assert.equal(needsSignupArea("2026-12-10T02:10:00Z", null), true);
   assert.equal(needsSignupArea("invalid", null), false);
   assert.equal(signupAreaNext("/events?prefecture=tokyo#event-list-heading"), "/events?prefecture=tokyo#event-list-heading");
   assert.equal(signupAreaNext("//example.org"), "/mypage");

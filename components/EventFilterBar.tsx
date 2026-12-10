@@ -144,7 +144,7 @@ export default function EventFilterBar({
       const url = new URL(window.location.href);
       const requested = url.searchParams.getAll("prefecture");
       setExplicitUrl(["prefecture", "q", "event", "type"].some((key) => url.searchParams.has(key)));
-      setSelectedPrefectures(prefectureOptions.filter(({ id }) => requested.includes(id)).map(({ id }) => id));
+      setSelectedPrefectures(areaOptions.filter(({ id }) => requested.includes(id)).map(({ id }) => id));
       setKeyword(url.searchParams.get("q") ?? "");
       setFocusedEventId(url.searchParams.get("event"));
       if (url.searchParams.has("type")) {
@@ -160,7 +160,7 @@ export default function EventFilterBar({
     readUrlState();
     window.addEventListener("popstate", readUrlState);
     return () => window.removeEventListener("popstate", readUrlState);
-  }, [prefectureOptions]);
+  }, [areaOptions]);
 
   const availableRecommendedTags = useMemo(() => {
     const tags = new Set<RecommendedForTag>();

@@ -47,14 +47,21 @@ export function participationForChild(label: string | null, child: BirthMonth, d
   const rule = parseAgeLabel(label);
   if (!rule) return null;
   const age = weekendChildAge(child, date);
-  if (rule.age && age === null) return null;
-  if (rule.age && age !== null && !rule.age(age)) return false;
+  const [year, month, day] = date.split("-").map(Number);
+  if (rule.age) {
+    if (age === null) return null;
+    // The stored birth month is enough for display. On a birthday month,
+    // an age restriction can require the actual day, which we do not store.
+    const fits = rule.age(age);
+    const isLastOfMonth = new Date(Date.UTC(year, month, 0)).getUTCDate() === day;
+    if (month === child.birthMonth && age > 0 && !isLastOfMonth && rule.age(age - 1) !== fits) return null;
+    if (!fits) return false;
+  }
   if (!rule.grade) return true;
   if (age === null) return null;
 
   // Japanese school cohorts run from April 2 to the following April 1.
   // April birth dates straddling a school-stage boundary cannot be resolved from month alone.
-  const [year, month] = date.split("-").map(Number);
   const schoolYear = year - Number(month < 4);
   const grade = schoolYear - child.birthYear + Number(child.birthMonth < 4) - 6;
   const fits = rule.grade(grade);
