@@ -81,13 +81,15 @@ test("SEO P1b plain-link graph preserves zero inbound orphans", () => {
     (count) => count === 0,
   ).length;
 
-  assert.deepEqual(beforeOrphans, [
-    "facility-2053",
-    "facility-7508",
-    "facility-7509",
-    "facility-8085",
-    "facility-8381", // The operator announced permanent closure: https://www.nap-camp.com/shizuoka/14181/topics_dtl?campsite_topics_id=16946
-  ]);
+  const intentionallyExcluded = visibleFacilities
+    .filter(
+      (facility) =>
+        facility.closure_status === "permanently_closed" ||
+        facility.child_use_status === "restricted" ||
+        facility.child_use_status === "not_allowed",
+    )
+    .map((facility) => facility.slug);
+  assert.deepEqual(beforeOrphans.toSorted(), intentionallyExcluded.toSorted());
   assert.equal(afterOrphans, 0);
   console.log(
     JSON.stringify({

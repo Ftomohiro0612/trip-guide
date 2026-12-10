@@ -59,6 +59,7 @@ function collectMetrics(selectRelated, { assertSemanticContract = false } = {}) 
   let samePrefectureLinks = 0;
   let sameCategoryLinks = 0;
   let sharedRecommendationLinks = 0;
+  let linksFromTaggedFacilities = 0;
   let pagesWithTwoSemanticOrTreatmentLinks = 0;
   const samePrefectureDistances = [];
 
@@ -91,6 +92,7 @@ function collectMetrics(selectRelated, { assertSemanticContract = false } = {}) 
 
     for (const candidate of related) {
       totalLinks += 1;
+      if (facility.recommended_for_tags?.length) linksFromTaggedFacilities += 1;
       incomingLinks.set(candidate.id, incomingLinks.get(candidate.id) + 1);
 
       if (candidate.prefecture_id === facility.prefecture_id) {
@@ -133,6 +135,8 @@ function collectMetrics(selectRelated, { assertSemanticContract = false } = {}) 
     samePrefectureRate: samePrefectureLinks / totalLinks,
     sameCategoryRate: sameCategoryLinks / totalLinks,
     sharedRecommendationRate: sharedRecommendationLinks / totalLinks,
+    taggedSourceRecommendationRate:
+      sharedRecommendationLinks / linksFromTaggedFacilities,
     semanticOrTreatmentPageRate,
     distanceP50Km: percentile(samePrefectureDistances, 0.5),
     distanceP90Km: percentile(samePrefectureDistances, 0.9),
@@ -151,7 +155,9 @@ test("SEO P1B distributes related links while preserving relevance", () => {
   assert(proposed.maxIncoming <= 15);
   assert.equal(proposed.samePrefectureRate, 1);
   assert(proposed.sameCategoryRate >= 0.9);
-  assert(proposed.sharedRecommendationRate >= 0.94);
+  // A source without recommendation tags has no possible tag match. The
+  // same-category and semantic coverage checks still include those pages.
+  assert(proposed.taggedSourceRecommendationRate >= 0.94);
   assert(proposed.distanceP50Km < legacy.distanceP50Km);
   assert(proposed.distanceP90Km < legacy.distanceP90Km);
 
