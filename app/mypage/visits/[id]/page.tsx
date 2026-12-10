@@ -133,10 +133,19 @@ function SummaryChip({
 
 export default async function VisitDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ from?: string; p?: string }>;
 }) {
   const { id } = await params;
+  const query = await searchParams;
+  // アルバムから開いたときは、アルバムの同じページへ戻れるようにする
+  const albumPage = Number(query.p);
+  const backToAlbum =
+    query.from === "album"
+      ? `/mypage/album${Number.isInteger(albumPage) && albumPage > 0 && albumPage < 1000 ? `#p=${albumPage}` : ""}`
+      : null;
   const supabase = await createClient();
   const {
     data: { user },
@@ -325,12 +334,21 @@ export default async function VisitDetailPage({
       )}
 
       <div className="space-y-6 px-4 py-7">
-        <Link
-          href="/mypage/visits"
-          className="text-slate-400 hover:text-slate-600 transition-colors"
-        >
-          ← 履歴に戻る
-        </Link>
+        {backToAlbum ? (
+          <Link
+            href={backToAlbum}
+            className="inline-block rounded-full bg-amber-500 px-4 py-2 text-sm font-black text-white shadow-sm"
+          >
+            ← アルバムに戻る
+          </Link>
+        ) : (
+          <Link
+            href="/mypage/visits"
+            className="text-slate-400 hover:text-slate-600 transition-colors"
+          >
+            ← 履歴に戻る
+          </Link>
+        )}
 
         <header className="space-y-2">
           <p className="text-xs font-black tracking-[0.18em] text-amber-600">OUR FAMILY MEMORY</p>
