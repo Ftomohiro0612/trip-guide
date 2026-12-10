@@ -145,8 +145,8 @@ const SEASONS: { name: string; months: number[] }[] = [
 
 const MAX_SCENES = 12;
 const MONTH_PAGE_SIZE = 4;
-/** 特集に入らなかった写真のある日を、1日1ページで見せる上限 */
-const MAX_PHOTO_PAGES = 30;
+/** きょうだいの違いを書くときに使わない、中身の分からないタグ */
+const NON_SPECIFIC_TAGS = new Set(["その他"]);
 
 function cleanText(value: string | null | undefined): string | null {
   const trimmed = value?.trim();
@@ -240,7 +240,11 @@ function quoted(values: string[]): string {
 export function siblingContrast(
   visit: AlbumVisitInput,
 ): { nickname: string; tags: string[] }[] | null {
-  const tagged = visit.children.filter((child) => child.tags.length > 0);
+  const specificTags = (child: AlbumChildInput) =>
+    Array.from(new Set(child.tags.filter((tag) => !NON_SPECIFIC_TAGS.has(tag))));
+  const tagged = visit.children
+    .map((child) => ({ nickname: child.nickname, tags: specificTags(child) }))
+    .filter((child) => child.tags.length > 0);
   if (tagged.length < 2) return null;
   const rows = tagged.map((child) => {
     const others = new Set(
@@ -248,8 +252,8 @@ export function siblingContrast(
     );
     return {
       nickname: child.nickname,
-      tags: Array.from(new Set(child.tags)),
-      own: Array.from(new Set(child.tags)).filter((tag) => !others.has(tag)),
+      tags: child.tags,
+      own: child.tags.filter((tag) => !others.has(tag)),
     };
   });
   if (rows.filter((row) => row.own.length > 0).length < 2) return null;
@@ -354,7 +358,10 @@ export function buildFamilyAlbum({
 
   const used = new Set<string>();
   const scenes: AlbumScene[] = [];
+  // 1ページを使う場面は写真のある日だけ(写真のない日は月ごとの一覧へ)
+  const photoVisits = yearVisits.filter((visit) => visit.photoUrls.length > 0);
   const pick = (scene: AlbumScene) => {
+    if (scene.moment.photoUrls.length === 0) return false;
     if (scenes.length >= MAX_SCENES) return false;
     if (used.has(scene.moment.visitId)) return false;
     used.add(scene.moment.visitId);
@@ -366,13 +373,13 @@ export function buildFamilyAlbum({
 
   // 1. きょうだいが同じ場所で別々のものを楽しんだ日
   const siblingCandidates = byRichness(
-    yearVisits.filter((visit) => siblingContrast(visit) !== null),
+    photoVisits.filter((visit) => siblingContrast(visit) !== null),
   ).slice(0, 2);
   for (const visit of siblingCandidates) {
     const rows = siblingContrast(visit)!;
     pick({
       kind: "siblings",
-      title: "同じ場所で、それぞれの楽しみ",
+      title: rows.length === 2 ? "同じ場所で、ふたりの反応" : "同じ場所で、それぞれの反応",
       fact: rows
         .map((row) => `${row.nickname}は${quoted(row.tags.slice(0, 2))}`)
         .join("、"),
@@ -396,7 +403,9 @@ export function buildFamilyAlbum({
     )
     .slice(0, 2);
   for (const list of favorites) {
-    const hero = byRichness(list.filter((visit) => !used.has(visit.id)))[0];
+    const hero = byRichness(
+      list.filter((visit) => !used.has(visit.id) && visit.photoUrls.length > 0),
+    )[0];
     if (!hero) continue;
     const moment = toMoment(hero);
     // 同じ場所の写真をまとめて見せる(最大3枚)
@@ -414,7 +423,7 @@ export function buildFamilyAlbum({
 
   // 3. みんな「大満足」の日(写真のある日を優先。季節の最初の記録より先に採る)
   const lovedCandidates = byRichness(
-    yearVisits.filter(
+    photoVisits.filter(
       (visit) =>
         !used.has(visit.id) &&
         visit.children.length > 0 &&
@@ -454,7 +463,7 @@ export function buildFamilyAlbum({
     firstKeyBySlug.get(visit.facilitySlug)?.id === visit.id;
   const seasonScenes: AlbumScene[] = [];
   for (const season of SEASONS) {
-    const candidate = yearVisits.find((visit) => {
+    const candidate = photoVisits.find((visit) => {
       const month = visitDateParts(visit)?.month;
       return (
         month !== null &&
@@ -483,7 +492,7 @@ export function buildFamilyAlbum({
 
   // 5. 子どもの日記(原文のまま)
   const diaryCandidates = byRichness(
-    yearVisits.filter(
+    photoVisits.filter(
       (visit) => !used.has(visit.id) && visit.children.some((child) => cleanText(child.diary)),
     ),
   ).slice(0, 2);
@@ -500,7 +509,7 @@ export function buildFamilyAlbum({
 
   // 6. イベントに出かけた日
   const eventVisit = byRichness(
-    yearVisits.filter((visit) => !used.has(visit.id) && cleanText(visit.eventTitle)),
+    photoVisits.filter((visit) => !used.has(visit.id) && cleanText(visit.eventTitle)),
   )[0];
   if (eventVisit) {
     pick({
@@ -513,7 +522,7 @@ export function buildFamilyAlbum({
 
   // 7. 親のひとこと(原文のまま)
   const memoCandidates = byRichness(
-    yearVisits.filter((visit) => !used.has(visit.id) && cleanText(visit.parentMemo)),
+    photoVisits.filter((visit) => !used.has(visit.id) && cleanText(visit.parentMemo)),
   ).slice(0, 2);
   for (const visit of memoCandidates) {
     pick({
@@ -546,10 +555,8 @@ export function buildFamilyAlbum({
 
   const selectionOrder = [...scenes];
 
-  // 特集に入らなかった写真のある日は、1日1ページにする(一覧の小さな写真に埋もれさせない)
-  const photoDays = yearVisits
-    .filter((visit) => !used.has(visit.id) && visit.photoUrls.length > 0)
-    .slice(0, MAX_PHOTO_PAGES);
+  // 特集に入らなかった写真のある日も、年の前半・後半を問わず全部1日1ページにする
+  const photoDays = photoVisits.filter((visit) => !used.has(visit.id));
   for (const visit of photoDays) {
     const moment = toMoment(visit);
     used.add(visit.id);
@@ -567,7 +574,7 @@ export function buildFamilyAlbum({
       (visitOrder.get(a.moment.visitId) ?? 0) - (visitOrder.get(b.moment.visitId) ?? 0),
   );
 
-  // 残り(主に写真のない日)は、月ごとのページにまとめて全件載せる
+  // 残り(写真のない日)は、月ごとのページにまとめて全件載せる
   const rest = yearVisits.filter((visit) => !used.has(visit.id));
   const restByMonth = new Map<number, AlbumMoment[]>();
   for (const visit of rest) {

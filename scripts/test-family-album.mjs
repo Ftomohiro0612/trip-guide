@@ -39,13 +39,14 @@ test("no visits in the year produces no pages (caller shows an empty state)", ()
 test("a single photo-less visit still makes a short, complete album", () => {
   const album = buildFamilyAlbum({ year: 2026, visits: [visit({ visitedOn: "2026-04-10" })] });
   const kinds = album.pages.map((page) => page.kind);
-  assert.deepEqual(kinds, ["cover", "scene", "closing"]);
+  // 写真のない日は1ページを使わず、月の一覧に入る
+  assert.deepEqual(kinds, ["cover", "month", "closing"]);
   assert.equal(album.pages[0].coverPhotoUrl, null);
   assert.equal(album.stats.outings, 1);
   assert.equal(album.stats.photos, 0);
   // no empty feature pages
   assert.ok(!kinds.includes("likes"));
-  assert.ok(!kinds.includes("month"));
+  assert.ok(!kinds.includes("scene"));
 });
 
 test("every visit of the year appears exactly once", () => {
@@ -70,6 +71,7 @@ test("sibling scene appears only when each child recorded a different tag", () =
   });
   assert.equal(siblingContrast(same), null);
   const different = visit({
+    photoUrls: ["d.jpg"],
     children: [
       child("a", "ひなた", "loved", ["遊具", "砂場"]),
       child("b", "そうた", "enjoyed", ["遊具", "エサやり"]),
@@ -84,6 +86,27 @@ test("sibling scene appears only when each child recorded a different tag", () =
   const scene = album.pages.find((page) => page.kind === "scene" && page.scene.kind === "siblings");
   assert.ok(scene);
   assert.equal(scene.scene.fact, "ひなたは「砂場」「遊具」、そうたは「エサやり」「遊具」");
+  assert.equal(scene.scene.title, "同じ場所で、ふたりの反応");
+});
+
+test("sibling copy leaves out the non-specific tag その他", () => {
+  const withOther = visit({
+    photoUrls: ["o.jpg"],
+    children: [
+      child("a", "望", "loved", ["水遊び"]),
+      child("b", "彩", "neutral", ["その他", "怖がっていた"]),
+    ],
+  });
+  const album = buildFamilyAlbum({ year: 2026, visits: [withOther] });
+  const scene = album.pages.find((page) => page.kind === "scene" && page.scene.kind === "siblings");
+  assert.ok(scene);
+  assert.equal(scene.scene.fact, "望は「水遊び」、彩は「怖がっていた」");
+  assert.ok(!scene.scene.fact.includes("その他"));
+  // その他しか違いがないなら、きょうだいの場面にしない
+  const onlyOther = visit({
+    children: [child("a", "望", "loved", ["遊具"]), child("b", "彩", "loved", ["遊具", "その他"])],
+  });
+  assert.equal(siblingContrast(onlyOther), null);
 });
 
 test("favorite place counts only that year's records and lists the dates", () => {
@@ -106,8 +129,8 @@ test("favorite place counts only that year's records and lists the dates", () =>
 test("season first is not claimed when the place was recorded in an earlier year", () => {
   const visits = [
     visit({ facilitySlug: "old", visitedOn: "2025-05-01" }),
-    visit({ facilitySlug: "old", visitedOn: "2026-04-01" }),
-    visit({ facilitySlug: "new", visitedOn: "2026-04-20" }),
+    visit({ facilitySlug: "old", visitedOn: "2026-04-01", photoUrls: ["a.jpg"] }),
+    visit({ facilitySlug: "new", visitedOn: "2026-04-20", photoUrls: ["b.jpg"] }),
   ];
   const album = buildFamilyAlbum({ year: 2026, visits });
   const seasonScenes = album.pages.filter(
@@ -121,7 +144,7 @@ test("season first is not claimed when the place was recorded in an earlier year
 test("month-precision visits are included and labelled by month only", () => {
   const album = buildFamilyAlbum({
     year: 2026,
-    visits: [visit({ visitedOn: null, visitedYear: 2026, visitedMonth: 7 })],
+    visits: [visit({ visitedOn: null, visitedYear: 2026, visitedMonth: 7, photoUrls: ["m.jpg"] })],
   });
   const scene = album.pages.find((page) => page.kind === "scene");
   assert.equal(scene.scene.moment.dateLabel, "7月");
@@ -214,7 +237,10 @@ test("an all-loved day with photos becomes its own scene before season-first rec
 test("memo and diary scenes do not repeat a caption above the quote", () => {
   const album = buildFamilyAlbum({
     year: 2026,
-    visits: [visit({ parentMemo: "遊具が多い" }), visit({ children: [child("a", "ひなた", "enjoyed", [], "たのしい")] })],
+    visits: [
+      visit({ parentMemo: "遊具が多い", photoUrls: ["a.jpg"] }),
+      visit({ children: [child("a", "ひなた", "enjoyed", [], "たのしい")], photoUrls: ["b.jpg"] }),
+    ],
   });
   const scenes = album.pages.filter((page) => page.kind === "scene" && ["memo", "diary"].includes(page.scene.kind));
   assert.ok(scenes.length > 0);
@@ -237,4 +263,32 @@ test("every photo day gets its own page; the month list keeps photo-less days", 
     .filter((page) => page.kind === "month")
     .flatMap((page) => page.moments.map((moment) => moment.visitId));
   assert.ok(listed.every((id) => !id.startsWith("photo-")));
+});
+
+test("photo-less days never take a page of their own, even with a memo or all-loved", () => {
+  const visits = [
+    visit({ id: "memo-only", visitedOn: "2026-05-30", parentMemo: "遊具が多い",
+      children: [child("a", "望", "loved", ["遊具"]), child("b", "彩", "loved", ["遊具"])] }),
+    visit({ id: "with-photo", visitedOn: "2026-06-01", photoUrls: ["p.jpg"] }),
+  ];
+  const album = buildFamilyAlbum({ year: 2026, visits });
+  const sceneIds = album.pages.filter((page) => page.kind === "scene").map((page) => page.scene.moment.visitId);
+  assert.deepEqual(sceneIds, ["with-photo"]);
+  const listed = album.pages.filter((page) => page.kind === "month").flatMap((page) => page.moments.map((m) => m.visitId));
+  assert.deepEqual(listed, ["memo-only"]);
+});
+
+test("photo days in the second half of a busy year are not cut off", () => {
+  const visits = Array.from({ length: 60 }, (_, index) =>
+    visit({
+      id: `p-${index}`,
+      visitedOn: `2026-${String(Math.floor(index / 5) + 1).padStart(2, "0")}-${String((index % 5) + 1).padStart(2, "0")}`,
+      photoUrls: [`p${index}.jpg`],
+    }),
+  );
+  const album = buildFamilyAlbum({ year: 2026, visits });
+  const sceneIds = album.pages.filter((page) => page.kind === "scene").map((page) => page.scene.moment.visitId);
+  assert.equal(sceneIds.length, 60);
+  assert.ok(sceneIds.includes("p-59"));
+  assert.ok(!album.pages.some((page) => page.kind === "month"));
 });
