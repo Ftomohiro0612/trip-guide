@@ -56,6 +56,8 @@ function harness(steps = [], { user = { id: 'owner' } } = {}) {
       if (specifier === 'server-only') return {};
       if (specifier === 'next/cache') return { revalidatePath: (path) => invalidations.push(path) };
       if (specifier === '@/lib/supabase/server') return { createClient: async () => db };
+      if (specifier === '@/lib/facilities') return { getFacilityBySlug: (slug) => ({ slug, name: '施設', prefecture: '東京都', url: 'https://example.test', is_free: true }), isFacilityVisible: () => true };
+      if (specifier === '@/lib/events') return { getEventById: (eventId) => ({ id: eventId, title: 'イベント', status: 'scheduled', date_label: '12月13日', official_url: 'https://example.test' }), toEventView: (event) => ({ event, venueName: '会場', prefectureLabel: '東京都' }) };
       const relative = specifier.startsWith('@/') ? specifier.slice(2) : posix.join(posix.dirname(file), specifier);
       return load(`${relative}.ts`);
     }
@@ -178,4 +180,29 @@ test('owner replies must target an unverified response on the same candidate; so
     assert.equal(q.value.source, 'owner'); assert.equal(q.value.reply_to_id, responseId);
   } }]);
   assert.equal((await h.actions.addOwnerResponse(id, input)).ok, true); h.done();
+});
+
+test('weekend one-tap creates a new consultation with both picks and issues the share link', async () => {
+  let inserted;
+  const h = harness([
+    { table: 'consultations', operation: 'insert', data: { id, title: '12月の週末おでかけ' }, verify: (q) => assert.equal(q.value.user_id, 'owner') },
+    { table: 'consultation_candidates', data: [] },
+    { table: 'consultation_candidates', operation: 'insert', verify: (q) => { inserted = JSON.parse(JSON.stringify(q.value)); } },
+    { table: 'consultations', operation: 'update', data: { id } },
+    ownerStep(),
+    successPatch((q) => assert.equal(q.value.share_enabled, true)),
+  ]);
+  const result = await h.actions.startWeekendSoudan([{ kind: 'event', reference: 'evt-1' }, { kind: 'facility', reference: 'fixture' }]);
+  assert.equal(result.ok, true);
+  assert.equal(result.id, id);
+  assert.match(new URL(result.url).pathname, /^\/soudan\/[A-Za-z0-9_-]{32}$/);
+  assert.deepEqual(inserted.map((row) => [row.kind, row.sort_order]), [['event', 0], ['facility', 1]]);
+  h.done();
+});
+
+test('weekend one-tap does not issue a link when the picks cannot be added', async () => {
+  const h = harness([], { user: null });
+  const result = await h.actions.startWeekendSoudan([{ kind: 'event', reference: 'evt-1' }]);
+  assert.equal(result.ok, false);
+  assert.equal(h.calls.length, 0);
 });

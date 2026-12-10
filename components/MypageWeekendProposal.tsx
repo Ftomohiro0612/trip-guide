@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { addWeekendPicks } from "@/app/mypage/soudan/actions";
 import { listWeekendPlaces, reselectWeekend, type WeekendFamilyInput } from "@/app/mypage/weekend-actions";
-import SoudanAddButton from "@/components/SoudanAddButton";
+import WeekendSendButton from "@/components/WeekendSendButton";
 import {
   DEFAULT_WEEKEND_CONDITIONS, WEEKEND_RADII_KM, isDefaultWeekendConditions, parseWeekendConditions,
   type WeekendConditions,
@@ -25,6 +24,20 @@ function forget() {
 }
 
 type Prefecture = { id: string; name: string };
+type Pick = WeekendProposal["picks"][number];
+
+// 本命と予備を同じ順の行で並べ、値が違う行に色を付ける
+const ROWS = [["when", "いつ"], ["hours", "時間"], ["price", "いくら"], ["reservation", "予約"], ["kids", "子ども"]] as const;
+function rowValues({ kind, facts, dates, participation, reservation }: Pick, named: (text: string) => string): Record<(typeof ROWS)[number][0], string> {
+  return {
+    when: kind === "facility" ? "常設の施設（営業日は公式で確認）" : dates.map(weekendDay).join("・"),
+    hours: facts.hours ?? "",
+    price: facts.price ?? "公式で確認",
+    reservation: (facts.reservation?.startsWith(reservation) ? facts.reservation : [reservation, facts.reservation].filter(Boolean).join(" · ")) ?? "",
+    kids: [facts.age ? `公式の案内 · ${facts.age}` : "", ...participation.map(({ nickname, age, fits }) =>
+      `${named(nickname)}${age === null ? "" : `（${age}歳）`} · ${fits ? "年齢OK" : "公式で確認"}`)].filter(Boolean).join("\n"),
+  };
+}
 
 export default function MypageWeekendProposal({ hasArea, hasChildren, initial, family, nicknames = [], prefectures = [] }: {
   hasArea: boolean;
@@ -107,6 +120,8 @@ export default function MypageWeekendProposal({ hasArea, hasChildren, initial, f
   const custom = !isDefaultWeekendConditions(conditions);
   const refs = picks.map(({ kind, reference }) => ({ kind, reference }));
   const townNames = towns?.prefecture === draft.prefecture ? towns.names : null;
+  const rows = picks.map((pick) => rowValues(pick, named));
+  const differs = (key: (typeof ROWS)[number][0]) => rows.length > 1 && new Set(rows.map((row) => row[key])).size > 1;
 
   return (
     <section aria-labelledby="family-weekend-heading" data-mypage-section="weekend"
@@ -200,58 +215,48 @@ export default function MypageWeekendProposal({ hasArea, hasChildren, initial, f
               <>
                 <p className="text-sm text-slate-700">
                   条件に合う{proposal!.eligible}件から選びました。
-                  {picks.length === 2 ? "どちらのボタンからでも、2つの候補をまとめて相談に入れられます。" : "今週末の候補は1件です。"}
+                  {picks.length === 2 ? <><span className="rounded bg-amber-50 px-1">色の付いた行</span>が本命と予備で違うところです。</> : "今週末の候補は1件です。"}
                 </p>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {picks.map(({ kind, reference, facts, dates, participation, reservation, reasons, role }, index) => (
+                <div className={`grid gap-2 sm:gap-3 ${picks.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+                  {picks.map((pick, index) => {
+                    const { kind, reference, facts, reasons, role } = pick;
+                    const values = rows[index];
+                    return (
                     <article key={`${kind}:${reference}`} aria-labelledby={`family-weekend-pick-${index}`}
-                      className="flex min-w-0 flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sky-200">
+                      className="flex min-w-0 flex-col gap-2 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-sky-200 sm:p-4">
                       <div>
-                        <p className="text-sm font-bold text-sky-800">{index === 0 ? "本命" : "予備"}</p>
-                        <h3 id={`family-weekend-pick-${index}`} className="mt-1 break-words text-lg font-bold text-slate-950">{facts.title}</h3>
-                        <p className="text-sm text-slate-700">
+                        <p className={`inline-block rounded-full px-2 py-0.5 text-xs font-black ${index === 0 ? "bg-brand text-white" : "bg-sky-100 text-sky-800"}`}>{index === 0 ? "本命" : "予備"}</p>
+                        <h3 id={`family-weekend-pick-${index}`} className="mt-1.5 break-words text-base font-bold leading-snug text-slate-950">{facts.title}</h3>
+                        <p className="break-words text-xs text-slate-600">
                           {[facts.prefecture_label, kind === "event" ? facts.venue_name : null].filter(Boolean).join(" · ")}
                         </p>
                       </div>
                       {role && (
-                        <p data-weekend-role className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-bold text-amber-900 ring-1 ring-amber-200">
+                        <p data-weekend-role className="rounded-xl bg-amber-50 px-2 py-1.5 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
                           持っておく理由 · {role}
                         </p>
                       )}
                       {reasons.length > 0 && (
-                        <p data-weekend-reasons className="break-words text-sm font-bold leading-relaxed text-slate-900">
+                        <p data-weekend-reasons className="break-words text-xs font-bold leading-relaxed text-slate-900">
                           {reasons.map(named).join("・")}
                         </p>
                       )}
-                      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-sm text-slate-700">
-                        <dt className="font-bold">日程</dt>
-                        <dd>{kind === "facility" ? "常設の施設（営業日は公式で確認）" : dates.map(weekendDay).join("・")}</dd>
-                        {facts.hours && <><dt className="font-bold">時間</dt><dd className="break-words">{facts.hours}</dd></>}
-                        <dt className="font-bold">予約</dt>
-                        <dd>{facts.reservation?.startsWith(reservation) ? facts.reservation
-                          : [reservation, facts.reservation].filter(Boolean).join(" · ")}</dd>
-                        <dt className="font-bold">料金</dt>
-                        <dd>{facts.price ?? "公式で確認"}</dd>
+                      <dl className="space-y-1.5 text-xs leading-relaxed text-slate-700">
+                        {ROWS.map(([key, label]) => (key === "hours" && !rows.some((row) => row.hours)) ? null : (
+                          <div key={key} className={differs(key) ? "-mx-1 rounded-md bg-amber-50 px-1" : undefined}>
+                            <dt className="font-bold text-slate-900">{label}</dt>
+                            <dd className="whitespace-pre-line break-words">{values[key] || "—"}</dd>
+                          </div>
+                        ))}
                       </dl>
-                      <div className="border-t border-slate-200 pt-3 text-sm text-slate-700">
-                        <p className="font-bold">子どもごとの参加条件</p>
-                        {facts.age && <p className="mt-1 break-words">公式の案内 · {facts.age}</p>}
-                        <ul className="mt-2 space-y-1">
-                          {participation.map(({ nickname, age, fits }, childIndex) => (
-                            <li key={childIndex} className="break-words">
-                              <strong>{named(nickname)}{age === null ? "" : `（${age}歳）`}</strong> · {fits ? "年齢の条件に合っています" : "参加条件は公式で確認"}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="mt-auto flex flex-wrap items-start gap-x-3">
-                        <SoudanAddButton kind={kind} reference={reference} addWeekendAction={(destination) => addWeekendPicks(refs, destination)} comparePair={picks.length === 2} />
-                        {facts.official_url && <a href={facts.official_url} aria-label={`${facts.title}の公式サイト`}
-                          target="_blank" rel="noopener noreferrer" className={linkClass}>公式サイト ↗</a>}
-                      </div>
+                      {facts.official_url && <a href={facts.official_url} aria-label={`${facts.title}の公式サイト`}
+                        target="_blank" rel="noopener noreferrer" className="mt-auto text-xs font-bold text-brand underline">公式サイト ↗</a>}
                     </article>
-                  ))}
+                    );
+                  })}
                 </div>
+                {/* 選び直した後の本命と予備が、そのまま相談に入る */}
+                <WeekendSendButton picks={refs} />
               </>
             )}
 

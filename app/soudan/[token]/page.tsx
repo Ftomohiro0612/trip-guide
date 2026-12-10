@@ -58,13 +58,13 @@ export default async function SharedSoudanPage({ params }: { params: Promise<{ t
     </section>}
     <header><p className="mb-2 text-sm text-slate-500">{c.status === "decided" ? "検討の経緯" : "おでかけ相談"}</p>{c.status === "decided" ? <h2 className="break-words text-xl font-bold">{c.title}</h2> : <h1 className="break-words text-2xl font-bold">{c.title}</h1>}</header>
     <SharedParticipation lead={compared.length > 0 && <section aria-label="候補" className="space-y-2">
-        <p className="text-sm font-bold">{compared.length > 1 ? "候補を見比べて、ひと言返してください" : "候補を見て、ひと言返してください"}</p>
+        <p className="text-sm font-bold">{compared.length > 1 ? "見比べて、よいほうに「こっちがいい」を押してください" : "候補を見て、ひと言返してください"}</p>
         <CompareCards items={compared.map((candidate) => {
           const f = facts.get(candidate.id);
           const snapshot = f?.snapshot ?? {};
           return { id: candidate.id, kindLabel: { facility: "施設", event: "イベント", external: "外部サイト" }[candidate.kind], title: snapshot.title || candidate.title,
             facts: compareFacts(candidate.kind, snapshot, f?.doing ?? []), officialUrl: candidate.kind === "external" ? candidate.external_url : snapshot.official_url,
-            footer: <div className="space-y-2"><FamilyVoices responses={responses.filter((r) => r.candidate_id === candidate.id)} /><SharedResponseForm quick token={token} candidateId={candidate.id} /></div> };
+            footer: <div className="space-y-2"><FamilyVoices choose={compared.length > 1} responses={responses.filter((r) => r.candidate_id === candidate.id)} /><SharedResponseForm quick choose={compared.length > 1} token={token} candidateId={candidate.id} /></div> };
         })} />
       </section>}>
       <details className="mt-2 rounded-xl border border-slate-200 bg-white p-4" open={compared.length === 0}>
