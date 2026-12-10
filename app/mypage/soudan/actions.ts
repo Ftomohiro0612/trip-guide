@@ -51,6 +51,18 @@ export async function addWeekendPicks(picks: readonly Pick<SoudanCandidateReques
   return addWeekendSoudanCandidates(picks, destination);
 }
 
+/**
+ * マイページの週末提案から1回で家族に送れるようにする: 新しい相談に2件を入れ、
+ * 共有リンクを発行する(共有の範囲・仕組みは「家族に送る」と同じ)。
+ */
+export async function startWeekendSoudan(picks: readonly Pick<SoudanCandidateRequest, "kind" | "reference">[]): Promise<Result<{ id: string; title: string; url: string }>> {
+  const added = await addWeekendSoudanCandidates(picks, null);
+  if (!added.ok) return added;
+  const shared = await changeShare(added.id, "issue");
+  if (!shared.ok || !shared.url) return failed("相談は作りました。おでかけ相談の画面から家族に送ってください。");
+  return { ok: true, id: added.id, title: added.title, url: shared.url };
+}
+
 export async function saveCandidate(id: string, candidateId: string | null, input: unknown): Promise<Result> {
   const valid = validateCandidateInput(input);
   if (!valid.ok) return failed("候補の入力を確認してください。");

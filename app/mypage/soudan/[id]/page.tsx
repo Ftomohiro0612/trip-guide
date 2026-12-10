@@ -46,7 +46,7 @@ export default async function SoudanDetailPage({ params }: { params: Promise<{ i
       title: snapshot.title || candidate.title,
       facts: compareFacts(candidate.kind, snapshot, facts?.doing ?? []),
       officialUrl: candidate.kind === "external" ? candidate.external_url : snapshot.official_url,
-      footer: <FamilyVoices responses={responses.filter((r) => r.candidate_id === candidate.id)} />,
+      footer: <FamilyVoices choose={compared.length > 1} responses={responses.filter((r) => r.candidate_id === candidate.id)} />,
     };
   }));
 
