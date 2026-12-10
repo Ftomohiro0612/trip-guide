@@ -144,8 +144,8 @@ test("skip and save rows suppress the signup step; old accounts are excluded", (
   assert.equal(needsSignupArea(newAccount, { prefecture_ids: [] }), false);
   assert.equal(needsSignupArea(newAccount, { prefecture_ids: ["tokyo"] }), false);
   assert.equal(needsSignupArea("2026-12-09T23:59:59Z", null), false);
-  assert.equal(needsSignupArea("2026-12-10T02:09:59Z", null), false);
-  assert.equal(needsSignupArea("2026-12-10T02:10:00Z", null), true);
+  assert.equal(needsSignupArea("2026-12-10T02:44:59Z", null), false);
+  assert.equal(needsSignupArea("2026-12-10T02:45:00Z", null), true);
   assert.equal(needsSignupArea("invalid", null), false);
   assert.equal(signupAreaNext("/events?prefecture=tokyo#event-list-heading"), "/events?prefecture=tokyo#event-list-heading");
   assert.equal(signupAreaNext("//example.org"), "/mypage");

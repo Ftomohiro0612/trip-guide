@@ -3,7 +3,7 @@ import { FALLBACK_AUTH_DEST, sanitizeAuthRedirect } from "./auth-dest";
 export const SIGNUP_AREA_PATH = "/auth/area";
 // Fixed activation boundary for the first production release. Later deploys
 // must keep it so accounts made before the feature went live remain excluded.
-const RELEASE_AT = "2026-12-10T02:10:00Z";
+const RELEASE_AT = "2026-12-10T02:45:00Z";
 
 export function needsSignupArea(createdAt: string, settings: { prefecture_ids: unknown } | null): boolean {
   // The local production-build E2E runner can exercise the signup flow before

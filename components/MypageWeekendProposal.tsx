@@ -53,7 +53,8 @@ export default function MypageWeekendProposal({ hasArea, hasChildren, picks = []
                   <dt className="font-bold">日程</dt>
                   <dd>{kind === "facility" ? "常設の施設（営業日は公式で確認）" : dates.map(weekendDay).join("・")}</dd>
                   <dt className="font-bold">予約</dt>
-                  <dd>{reservation}{facts.reservation && facts.reservation !== reservation ? ` · ${facts.reservation}` : ""}</dd>
+                  <dd>{facts.reservation?.startsWith(reservation) ? facts.reservation
+                    : [reservation, facts.reservation].filter(Boolean).join(" · ")}</dd>
                   <dt className="font-bold">料金</dt>
                   <dd>{facts.price ?? "公式で確認"}</dd>
                 </dl>

@@ -235,9 +235,13 @@ export default function EventFilterBar({
     });
   }, [focusedEventId, today]);
 
-  function updateKeyword(nextKeyword: string) {
+  function startFilterChange() {
     setUserChoseFilters(true);
     setCurrentPage(1);
+  }
+
+  function updateKeyword(nextKeyword: string) {
+    startFilterChange();
     setKeyword(nextKeyword);
     const url = new URL(window.location.href);
     if (nextKeyword.trim()) url.searchParams.set("q", nextKeyword);
@@ -251,19 +255,20 @@ export default function EventFilterBar({
 
   function togglePrefecture(id: EventPrefecture) {
     const selected = toggleValue(selectedPrefectures, id);
-    setUserChoseFilters(true);
+    startFilterChange();
     setSelectedPrefectures(selected);
-    setCurrentPage(1);
     if (personalised) keepAreaInSession.current = true;
-    if (keepAreaInSession.current) return;
+    if (keepAreaInSession.current && selected.length > 0) return;
     const url = new URL(window.location.href);
     url.searchParams.delete("prefecture");
+    if (keepAreaInSession.current) url.searchParams.set("prefecture", "all");
+    keepAreaInSession.current = false;
     for (const area of selected) url.searchParams.append("prefecture", area);
     window.history.replaceState(null, "", url);
   }
 
   function clearFilters() {
-    setCurrentPage(1);
+    startFilterChange();
     setKeyword("");
     setSelectedDiscoveryTypes([]);
     setSelectedPrefectures([]);
@@ -276,7 +281,7 @@ export default function EventFilterBar({
     const url = new URL(window.location.href);
     url.searchParams.delete("q");
     url.searchParams.delete("prefecture");
-    if (personalised || keepAreaInSession.current) url.searchParams.set("prefecture", "all");
+    if (profileAreas.length > 0 || keepAreaInSession.current) url.searchParams.set("prefecture", "all");
     keepAreaInSession.current = false;
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }
@@ -310,11 +315,7 @@ export default function EventFilterBar({
       hidden={!showList}
       data-access-date={today ?? undefined}
     >
-      <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-        onChangeCapture={() => setUserChoseFilters(true)}
-        onClickCapture={(event) => {
-          if ((event.target as HTMLElement).closest("button")) setUserChoseFilters(true);
-        }}>
+      <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="flex items-end gap-3">
           <label className="min-w-0 flex-1 text-xs font-bold text-slate-600">
             キーワード
@@ -376,7 +377,7 @@ export default function EventFilterBar({
             <select
               value={selectedDiscoveryTypes[0] ?? ""}
               onChange={(event) => {
-                setCurrentPage(1);
+                startFilterChange();
                 setSelectedDiscoveryTypes(
                   event.target.value
                     ? [event.target.value as EventDiscoveryType]
@@ -403,7 +404,7 @@ export default function EventFilterBar({
               active={datePreset === preset}
               dataAttribute={`date-${preset}`}
               onClick={() => {
-                setCurrentPage(1);
+                startFilterChange();
                 setDateRange({ startDate: "", endDate: "" });
                 setDatePresetReferenceDate(
                   getDateOnlyInTimeZone(new Date(), "Asia/Tokyo"),
@@ -420,7 +421,7 @@ export default function EventFilterBar({
               active={selectedQuickFilters.includes(filter.key)}
               dataAttribute={`quick-${filter.key}`}
               onClick={() => {
-                setCurrentPage(1);
+                startFilterChange();
                 setSelectedQuickFilters((current) =>
                   toggleValue(current, filter.key),
                 );
@@ -441,11 +442,11 @@ export default function EventFilterBar({
               datePreset={datePreset}
               reservation={reservation}
               onDateRangeChange={(range) => {
-                setCurrentPage(1);
+                startFilterChange();
                 setDateRange(range);
               }}
               onDatePresetChange={(preset) => {
-                setCurrentPage(1);
+                startFilterChange();
                 if (preset) {
                   setDatePresetReferenceDate(
                     getDateOnlyInTimeZone(new Date(), "Asia/Tokyo"),
@@ -454,7 +455,7 @@ export default function EventFilterBar({
                 setDatePreset(preset);
               }}
               onReservationChange={(nextReservation) => {
-                setCurrentPage(1);
+                startFilterChange();
                 setReservation(nextReservation);
               }}
             />
@@ -470,7 +471,7 @@ export default function EventFilterBar({
                         active={selectedRecommendedTags.includes(tag)}
                         dataAttribute={`recommended-${tag}`}
                         onClick={() => {
-                          setCurrentPage(1);
+                          startFilterChange();
                           setSelectedRecommendedTags((current) =>
                             toggleValue(current, tag),
                           );

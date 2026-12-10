@@ -20,9 +20,9 @@ export default async function SignupAreaPage({ searchParams }: { searchParams: P
   if (error || !needsSignupArea(user.created_at, data)) redirect(next);
 
   return (
-    <main className="mx-auto max-w-xl px-4 py-6 sm:py-10">
+    <div className="mx-auto max-w-xl px-4 py-6 sm:py-10">
       <RecommendationPrefectureForm options={prefectures.map(({ id, name }) => ({ id, name }))}
         initialPrefectureIds={[]} signupNext={next} />
-    </main>
+    </div>
   );
 }
