@@ -215,15 +215,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             return RecordedInfo(existing.id, name, alreadyExisted = true)
         }
 
-        val manual = place is Place.Manual
+        // The photo position stays on the device, also for a hand-typed place.
         val visitId = api.insertVisit(
             session = session,
             facilitySlug = slug,
             facilityName = name,
             visitedOn = visitedOn,
             today = LocalDate.now(zone).toString(),
-            placeLat = if (manual) outing.lat else null,
-            placeLng = if (manual) outing.lng else null,
         )
         // From here the visit exists: remember it first so a photo failure cannot duplicate it.
         remember(outing, visitId, name)

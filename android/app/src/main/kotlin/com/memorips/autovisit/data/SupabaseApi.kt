@@ -122,18 +122,19 @@ class SupabaseApi(private val store: LocalStore) {
         }
     }
 
-    /** Same payload shape as the web app's "写真から記録" flow. */
+    /**
+     * Same payload shape as the web app's "写真から記録" flow, except that no coordinates are
+     * ever sent: a visit carries only the place name, the date and GPS-stripped photos.
+     */
     fun insertVisit(
         session: Session,
         facilitySlug: String,
         facilityName: String,
         visitedOn: String,
         today: String,
-        placeLat: Double?,
-        placeLng: Double?,
     ): String {
         val (year, month) = visitedOn.split("-").let { it[0].toInt() to it[1].toInt() }
-        fun payload(withCoordinates: Boolean) = JSONObject()
+        val payload = JSONObject()
             .put("user_id", session.userId)
             .put("facility_slug", facilitySlug)
             .put("facility_name", facilityName)
@@ -146,27 +147,10 @@ class SupabaseApi(private val store: LocalStore) {
             .put("family_revisit", JSONObject.NULL)
             .put("parent_fatigue", JSONObject.NULL)
             .put("parent_memo", JSONObject.NULL)
-            .apply {
-                if (withCoordinates) {
-                    put("place_latitude", placeLat)
-                    put("place_longitude", placeLng)
-                }
-            }
-
-        val wantsCoordinates = placeLat != null && placeLng != null
-        val json = try {
-            request(
-                "POST", "/rest/v1/visits?select=id", payload(wantsCoordinates).toString(),
-                session.accessToken, prefer = "return=representation",
-            )
-        } catch (error: ApiException) {
-            // Older databases may lack the optional coordinate columns (same fallback as web).
-            if (!wantsCoordinates || !error.message.orEmpty().contains("place_l")) throw error
-            request(
-                "POST", "/rest/v1/visits?select=id", payload(false).toString(),
-                session.accessToken, prefer = "return=representation",
-            )
-        }
+        val json = request(
+            "POST", "/rest/v1/visits?select=id", payload.toString(),
+            session.accessToken, prefer = "return=representation",
+        )
         return JSONArray(json).getJSONObject(0).getString("id")
     }
 
