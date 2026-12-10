@@ -390,5 +390,10 @@ test("conditions are parsed strictly and stay out of URLs and analytics", () => 
     const source = readFileSync(file, "utf8");
     assert.doesNotMatch(source, /searchParams|URLSearchParams|router\.|location\.|history\.|gtag|dataLayer|track[A-Z(]|console\./u, file);
   }
+  // "予約なし" leaves facilities out; the card says so instead of dropping them silently.
+  assert.match(readFileSync("components/MypageWeekendProposal.tsx", "utf8"), /conditions\.noReservation && \([\s\S]{0,160}常設の施設は予約の情報がないため/u);
+  // A required-reservation event that is already closed or full is never offered, whatever the ranking.
+  assert.deepEqual(choose([event("full", { reservation: "required", recommended_for_tags: ["space"], reservation_label: "満席" }),
+    event("late", { reservation: "required", recommended_for_tags: ["space"], reservation_label: "12/9(水)締切" }), event("walk-in")]).map(({ reference }) => reference), ["walk-in"]);
   assert.match(readFileSync("app/mypage/weekend-actions.ts", "utf8"), /nickname: `\{\{c\$\{index\}\}\}`/u);
 });

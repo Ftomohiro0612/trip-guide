@@ -273,6 +273,11 @@ export default function MypageWeekendProposal({ hasArea, hasChildren, initial, f
                 </ul>
               </div>
             )}
+            {conditions.noReservation && (
+              <p data-weekend-facility-note className="text-xs text-slate-600">
+                常設の施設は予約の情報がないため、「予約なし」の条件では出していません。
+              </p>
+            )}
             {place && place.radiusKm !== null && proposal && proposal.unlocated > 0 && (
               <p className="text-xs text-slate-600">
                 {prefectureName(place.prefecture)}の催しのうち、会場の位置をデータで確かめられない{proposal.unlocated}件は、「近く」の候補に入れていません。「県全体から」を選ぶと対象になります。
