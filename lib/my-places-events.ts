@@ -5,14 +5,18 @@ import {
   type EventItem,
 } from "@/lib/events";
 import { getFacilityBySlug } from "@/lib/facilities";
+import { formatEventCardTime, formatUpcomingEventDates } from "@/lib/event-dates";
 
 export type MyPlacesEventOrigin = "wishlist" | "visited";
 
 export type MyPlacesEvent = {
   event: Pick<
     EventItem,
-    "id" | "title" | "date_label" | "official_url" | "end_date"
+    "id" | "title" | "official_url" | "end_date" | "time_label" |
+    "price_label" | "is_free" | "age_label" | "reservation" |
+    "reservation_label" | "is_indoor" | "summary"
   >;
+  dateLabel: string;
   facility: {
     id: number;
     name: string;
@@ -44,10 +48,8 @@ export function getMyPlacesEvents({
   if (targetFacilityIds.size === 0) return [];
 
   const seenEventIds = new Set<string>();
-  const visibleEvents = getVisibleEvents(
-    getBuildDateString(),
-    EVENT_PAGE_MAX_AGE_DAYS,
-  );
+  const today = getBuildDateString();
+  const visibleEvents = getVisibleEvents(today, EVENT_PAGE_MAX_AGE_DAYS);
 
   const candidates: MyPlacesEvent[] = visibleEvents.flatMap((event) => {
     if (
@@ -58,7 +60,8 @@ export function getMyPlacesEvents({
       return [];
     }
     const facility = facilityById.get(event.facility_id);
-    if (!facility) return [];
+    const dateLabel = formatUpcomingEventDates(event, today);
+    if (!facility || !dateLabel) return [];
 
     seenEventIds.add(event.id);
     const origin: MyPlacesEventOrigin = wishlistFacilityIds.has(
@@ -72,10 +75,18 @@ export function getMyPlacesEvents({
         event: {
           id: event.id,
           title: event.title,
-          date_label: event.date_label,
           official_url: event.official_url,
           end_date: event.end_date,
+          time_label: formatEventCardTime(event),
+          price_label: event.price_label,
+          is_free: event.is_free,
+          age_label: event.age_label,
+          reservation: event.reservation,
+          reservation_label: event.reservation_label,
+          is_indoor: event.is_indoor,
+          summary: event.summary,
         },
+        dateLabel,
         facility,
         origin,
       },

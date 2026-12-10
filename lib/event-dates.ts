@@ -17,6 +17,45 @@ export interface DateAwareEventView<TEvent extends EventDateFields = EventDateFi
 
 const DAY_MS = 86_400_000;
 const VISIBLE_EVENT_STATUSES = new Set(["scheduled", "ongoing"]);
+const WEEKDAYS_JA = "日月火水木金土";
+
+function formatEventDay(date: string): string {
+  const day = new Date(date);
+  return String(day.getUTCMonth() + 1) + "/" + day.getUTCDate() +
+    "(" + WEEKDAYS_JA[day.getUTCDay()] + ")";
+}
+
+export function formatUpcomingEventDates(
+  event: Pick<EventDateFields, "start_date" | "end_date" | "occurrence_dates">,
+  today: string | Date = new Date(),
+): string | null {
+  const todayString = normalizeDateInput(today);
+  if (event.occurrence_dates?.length) {
+    const dates = upcomingOccurrenceDates(event.occurrence_dates, todayString);
+    if (!dates.length) return null;
+    const shown = dates.slice(0, 3).map(formatEventDay).join("・");
+    return dates.length > 3 ? shown + " ほか " + (dates.length - 3) + "日" : shown;
+  }
+  if (!getNextEventDate(event, todayString) || !isDateOnly(event.start_date)) return null;
+  const start = formatEventDay(event.start_date);
+  return isDateOnly(event.end_date) && event.end_date !== event.start_date
+    ? start + "〜" + formatEventDay(event.end_date)
+    : start;
+}
+
+export function formatEventCardTime(
+  event: Pick<EventDateFields, "start_date" | "end_date" | "occurrence_dates"> & { time_label: string | null },
+): string | null {
+  const time = event.time_label?.trim();
+  if (!time || (event.end_date && event.end_date !== event.start_date) ||
+    (event.occurrence_dates && event.occurrence_dates.length > 1)) return time ?? null;
+
+  const datePrefix = /^(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:[（(][日月火水木金土祝]+[）)]\s*)?(?=[0-9０-９]{1,2}\s*[:：])/u.exec(time);
+  if (!datePrefix) return time;
+  const publishedDate = [datePrefix[1], datePrefix[2].padStart(2, "0"), datePrefix[3].padStart(2, "0")].join("-");
+  const onlyOccurrence = event.occurrence_dates?.[0] ?? event.start_date;
+  return publishedDate === onlyOccurrence ? time.slice(datePrefix[0].length) : time;
+}
 
 export function getTokyoDateString(date = new Date()): string {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -106,16 +145,16 @@ export function getNextEventDate(
 ): string | null {
   const todayString = normalizeDateInput(today);
   if (event.occurrence_dates && event.occurrence_dates.length > 0) {
-    return (
-      event.occurrence_dates
-        .filter((date) => isDateOnly(date) && date >= todayString)
-        .sort((a, b) => a.localeCompare(b))[0] ?? null
-    );
+    return upcomingOccurrenceDates(event.occurrence_dates, todayString)[0] ?? null;
   }
   if (!isDateOnly(event.start_date)) return null;
   const endDate = isDateOnly(event.end_date) ? event.end_date : event.start_date;
   if (endDate < todayString) return null;
   return event.start_date <= todayString ? todayString : event.start_date;
+}
+
+function upcomingOccurrenceDates(dates: readonly string[], today: string): string[] {
+  return [...new Set(dates.filter((date) => isDateOnly(date) && date >= today))].sort();
 }
 
 type ListEvent = Pick<EventDateFields, "start_date" | "end_date" | "occurrence_dates"> & {
