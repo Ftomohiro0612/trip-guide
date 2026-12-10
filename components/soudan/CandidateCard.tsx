@@ -28,6 +28,10 @@ export default function CandidateCard({ candidate: c, consultation, responses, i
       {c.kind === "event" && <Link href={`/events?event=${encodeURIComponent(c.event_id ?? "")}`} className="text-xs text-brand underline">イベントを見る →</Link>}
       {c.external_url && isHttpUrl(c.external_url) && <a href={c.external_url} target="_blank" rel="noopener noreferrer nofollow" className="text-xs text-brand underline">外部サイトを見る ↗</a>}
     </div>
+    <div className="flex flex-wrap items-center gap-2"><button className={buttonClass} type="button" aria-label={`${c.title}を上へ`} disabled={pending || index === 0} onClick={() => move(-1)}>↑ 上へ</button><button className={buttonClass} type="button" aria-label={`${c.title}を下へ`} disabled={pending || index === total - 1} onClick={() => move(1)}>↓ 下へ</button><DecideButton id={consultation.id} candidateId={c.id} title={c.title} dates={consultation.conditions.dates ?? []} disabled={pending || consultation.status === "archived" || consultation.decided_candidate_id === c.id} /></div>
+    <details className="rounded-lg border border-slate-100 p-3">
+      <summary className="cursor-pointer text-sm font-bold text-brand">分かっていること・メモ・書き込み（{responses.length}件）</summary>
+      <div className="mt-3 space-y-4">
     {c.kind !== "external" && <section className="space-y-2 rounded-lg bg-sky-50/60 p-3"><h3 className="text-sm font-bold">Memorips で分かっていること</h3><dl className="space-y-1 text-xs leading-relaxed">{Object.entries(snapshotFields).map(([key, label]) => {
       const value = snapshot[key as keyof typeof snapshotFields];
       const corrected = responses.some((r) => r.kind === "correction" && r.source === "link" && r.correction_field === key);
@@ -44,8 +48,9 @@ export default function CandidateCard({ candidate: c, consultation, responses, i
       {([["reason", "選んだ理由"], ["research_note", "調べたこと"], ["concern", "気になる点"], ...(status === "rejected" ? [["reject_reason", "見送り理由"]] : [])] as ["reason" | "research_note" | "concern" | "reject_reason", string][]).map(([name, label]) => <label key={name} className="block text-xs font-medium">{label}（任意）<input className={inputClass} name={name} defaultValue={c[name] ?? ""} maxLength={500} /></label>)}
       <button className={buttonClass} type="submit">候補のメモを保存</button>
     </fieldset></form>
-    <div className="flex flex-wrap items-center gap-2"><button className={buttonClass} type="button" aria-label={`${c.title}を上へ`} disabled={pending || index === 0} onClick={() => move(-1)}>↑ 上へ</button><button className={buttonClass} type="button" aria-label={`${c.title}を下へ`} disabled={pending || index === total - 1} onClick={() => move(1)}>↓ 下へ</button><DecideButton id={consultation.id} candidateId={c.id} title={c.title} dates={consultation.conditions.dates ?? []} disabled={pending || consultation.status === "archived" || consultation.decided_candidate_id === c.id} /></div>
-    <Notice>{message}</Notice>
     <Responses consultationId={consultation.id} candidateId={c.id} responses={responses} researchNote={c.research_note} />
+      </div>
+    </details>
+    <Notice>{message}</Notice>
   </article>;
 }
