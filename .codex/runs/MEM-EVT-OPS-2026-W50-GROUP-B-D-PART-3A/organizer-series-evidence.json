@@ -1,0 +1,891 @@
+{
+  "mission_id": "MEM-EVT-OPS-2026-W50-GROUP-B-D-PART-3A",
+  "executed_in_this_mission": true,
+  "executed_at": "2026-12-10T12:01:19.792725+00:00",
+  "horizon_end_date": "2027-02-04",
+  "per_region": {
+    "osaka": {
+      "sources_checked": [
+        {
+          "url": "https://hikari-kyoen.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:20.501734+00:00",
+          "cadence_surface": true,
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋と中之島のコア会場および府内の複数エリア会場をまとめる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋と中之島のコア会場および府内の複数エリア会場をまとめる公式日程。",
+          "published_event_ids": "evt-w50d3a-osaka-kaiyukan-illumination"
+        },
+        {
+          "url": "https://www.osakafringe.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:21.484163+00:00",
+          "cadence_surface": true,
+          "organizer_name": "Osaka Fringe",
+          "multi_venue_basis": "大阪府内の複数劇場・公開会場の芸術プログラムを集約。",
+          "host_shared_with_registry_reason": "大阪府内の複数劇場・公開会場の芸術プログラムを集約。",
+          "published_event_ids": "evt-w50d3a-osaka-piano-liber"
+        },
+        {
+          "url": "https://osaka-ca-fes.jp/project/event/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:20.585475+00:00",
+          "cadence_surface": true,
+          "organizer_name": "大阪国際文化芸術プロジェクト",
+          "multi_venue_basis": "大阪各地の劇場や文化施設の催事を掲載する事業公式日程。",
+          "host_shared_with_registry_reason": "大阪各地の劇場や文化施設の催事を掲載する事業公式日程。",
+          "published_event_ids": "evt-w50d3a-osaka-art-international"
+        },
+        {
+          "url": "https://okosaramanchi.net/",
+          "status": "unreachable",
+          "checked_at": "2026-12-10T12:01:20.368263+00:00",
+          "cadence_surface": true,
+          "organizer_name": "おこさらまんち",
+          "multi_venue_basis": "複数の会場・公園で行われる親子向け企画の主催者案内。",
+          "host_shared_with_registry_reason": "複数の会場・公園で行われる親子向け企画の主催者案内。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:46.592923+00:00",
+          "requested_url": "https://hikari-kyoen.com/area",
+          "cadence_surface": true,
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/core/midosuji/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:46.102949+00:00",
+          "requested_url": "https://hikari-kyoen.com/core/midosuji",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/core/renaissance/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:46.145390+00:00",
+          "requested_url": "https://hikari-kyoen.com/core/renaissance",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/information/2026-11-27/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:46.142038+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://osaka-ca-fes.jp/project/event/hatsuharu-kabuki2026/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:46.097500+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪国際文化芸術プロジェクト",
+          "multi_venue_basis": "複数の芸術施設の共同日程で、各事業詳細を掲載。",
+          "host_shared_with_registry_reason": "複数の芸術施設の共同日程で、各事業詳細を掲載。"
+        },
+        {
+          "url": "https://osaka-ca-fes.jp/project/event/oam2027/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:46.592806+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪国際文化芸術プロジェクト",
+          "multi_venue_basis": "複数の芸術施設の共同日程で、各事業詳細を掲載。",
+          "host_shared_with_registry_reason": "複数の芸術施設の共同日程で、各事業詳細を掲載。"
+        },
+        {
+          "url": "https://osaka-ca-fes.jp/project/event/osaka-engekisai2027/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:46.087913+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪国際文化芸術プロジェクト",
+          "multi_venue_basis": "複数の芸術施設の共同日程で、各事業詳細を掲載。",
+          "host_shared_with_registry_reason": "複数の芸術施設の共同日程で、各事業詳細を掲載。"
+        },
+        {
+          "url": "https://osaka-ca-fes.jp/project/event/oia2026/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:46.023491+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪国際文化芸術プロジェクト",
+          "multi_venue_basis": "複数の芸術施設の共同日程で、各事業詳細を掲載。",
+          "host_shared_with_registry_reason": "複数の芸術施設の共同日程で、各事業詳細を掲載。"
+        },
+        {
+          "url": "https://osaka-ca-fes.jp/project/event/harunoutakai2027/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:46.871133+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪国際文化芸術プロジェクト",
+          "multi_venue_basis": "複数の芸術施設の共同日程で、各事業詳細を掲載。",
+          "host_shared_with_registry_reason": "複数の芸術施設の共同日程で、各事業詳細を掲載。"
+        },
+        {
+          "url": "https://osaka-ca-fes.jp/project/event/itsuzo/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:46.870886+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪国際文化芸術プロジェクト",
+          "multi_venue_basis": "複数の芸術施設の共同日程で、各事業詳細を掲載。",
+          "host_shared_with_registry_reason": "複数の芸術施設の共同日程で、各事業詳細を掲載。"
+        },
+        {
+          "url": "https://osaka-ca-fes.jp/project/event/meikyoku-concert2027/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:47.950224+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪国際文化芸術プロジェクト",
+          "multi_venue_basis": "複数の芸術施設の共同日程で、各事業詳細を掲載。",
+          "host_shared_with_registry_reason": "複数の芸術施設の共同日程で、各事業詳細を掲載。"
+        },
+        {
+          "url": "https://osaka-ca-fes.jp/project/event/musicring2027/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:47.834923+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪国際文化芸術プロジェクト",
+          "multi_venue_basis": "複数の芸術施設の共同日程で、各事業詳細を掲載。",
+          "host_shared_with_registry_reason": "複数の芸術施設の共同日程で、各事業詳細を掲載。"
+        },
+        {
+          "url": "https://osaka-ca-fes.jp/project/event/takiginooh2027/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:46.933425+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪国際文化芸術プロジェクト",
+          "multi_venue_basis": "複数の芸術施設の共同日程で、各事業詳細を掲載。",
+          "host_shared_with_registry_reason": "複数の芸術施設の共同日程で、各事業詳細を掲載。"
+        },
+        {
+          "url": "https://okosaramanchi.net/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:47.465861+00:00",
+          "cadence_surface": true,
+          "organizer_name": "おこさらまんち",
+          "multi_venue_basis": "複数の公共会場で親子イベントを開催する主催者案内。",
+          "host_shared_with_registry_reason": "複数の公共会場で親子イベントを開催する主催者案内。",
+          "published_event_ids": "evt-w50d3a-osaka-okosaramanchi-ibaraki"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program01/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:47.306377+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program02/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:47.477991+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program03/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:47.455003+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program04/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:47.510565+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program05/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:47.934259+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program06/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:47.933994+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program07/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:48.041436+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program09/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:48.055822+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program26/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:48.184155+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program08/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:48.177397+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program10/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:48.575268+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program11/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:48.592460+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program12/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:48.617596+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program13/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:48.633104+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program14/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:48.896864+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program15/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:48.808413+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program16/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:49.018356+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program17/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:48.878977+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program18/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:49.275162+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program19/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:49.297947+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program20/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:49.292825+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program21/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:49.513197+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program22/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:49.477254+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program23/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:49.527298+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program25/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:49.571302+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://hikari-kyoen.com/area/program24/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:49.571662+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪・光の饗宴実行委員会",
+          "multi_venue_basis": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。",
+          "host_shared_with_registry_reason": "御堂筋・中之島および各市のエリアプログラムを束ねる公式日程。"
+        },
+        {
+          "url": "https://www.kaiyukan.com/press/261110_kaiyukan_illumination_2026.pdf",
+          "status": 200,
+          "checked_at": "2026-12-10T12:03:48.453944+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "築港・天保山ウィンターイルミネーション実行委員会",
+          "multi_venue_basis": "広域の日程では海遊館と大観覧車、花の海遊ロードを掲載。個別ページは海遊館開催分の公式確認。",
+          "host_shared_with_registry_reason": "広域の日程では海遊館と大観覧車、花の海遊ロードを掲載。個別ページは海遊館開催分の公式確認。"
+        },
+        {
+          "url": "https://hotel-liber.jp/event/2026_streetpianofestival/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:03:48.096984+00:00",
+          "cadence_role": "follow_through",
+          "organizer_name": "大阪ストリートピアノフェスティバル実行委員会",
+          "multi_venue_basis": "大阪ステーションシティ、京阪モール、リーベルホテル大阪など複数の設置会場がある。同会場の詳細。",
+          "host_shared_with_registry_reason": "大阪ステーションシティ、京阪モール、リーベルホテル大阪など複数の設置会場がある。同会場の詳細。"
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://osakastreetpiano.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:01:47.304333+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.suito-osaka.jp/business/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:02:42.126110+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.abeno-tennoji.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:02:41.701359+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://romachika.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:02:41.615314+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://sites.google.com/smart.jcci.or.jp/matsubara-city-illumi-event/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:02:42.028686+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.kashiwara.lg.jp/docs/2022102500033/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:02:41.678003+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.shinkabukiza.co.jp/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:02:41.524356+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://osaka-engekisai.com/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:02:41.648170+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://osakastationcity.com/twf2026/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:02:41.647618+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://keihan-mall.jp/event/keihanmall/20261109_20616/",
+          "status": 404,
+          "checked_at": "2026-12-10T12:02:42.492580+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://hotel-liber.jp/event/2026_streetpianofestival/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:02:42.501167+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kaiyukan.com/about/news/archives_2026.html",
+          "status": 200,
+          "checked_at": "2026-12-10T12:03:47.882259+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://hotel-liber.jp/event/",
+          "status": 200,
+          "checked_at": "2026-12-10T12:03:48.085023+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "dispositions": [
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "OSAKA INTERNATIONAL ART 2027",
+          "disposition": "added",
+          "official_url": "https://osaka-ca-fes.jp/project/event/oia2026/",
+          "listing_url": "https://osaka-ca-fes.jp/project/event/",
+          "reason": "公式で開催日・会場・参加経路を確認。",
+          "event_id": "evt-w50d3a-osaka-art-international"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "大阪ストリートピアノフェスティバル リーベルホテル大阪会場",
+          "disposition": "added",
+          "official_url": "https://hotel-liber.jp/event/2026_streetpianofestival/",
+          "listing_url": "https://www.osakafringe.com/",
+          "reason": "公式で開催日・会場・参加経路を確認。",
+          "event_id": "evt-w50d3a-osaka-piano-liber"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "おこさらまんち 茨木会場",
+          "disposition": "added",
+          "official_url": "https://okosaramanchi.net/",
+          "listing_url": "https://okosaramanchi.net/",
+          "reason": "公式で開催日・会場・参加経路を確認。",
+          "event_id": "evt-w50d3a-osaka-okosaramanchi-ibaraki"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "海遊館イルミネーション2026",
+          "disposition": "added",
+          "official_url": "https://www.kaiyukan.com/press/261110_kaiyukan_illumination_2026.pdf",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "公式で開催日・会場・参加経路を確認。",
+          "event_id": "evt-w50d3a-osaka-kaiyukan-illumination"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "御堂筋イルミネーション2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "掲載済み。期間と場所に変更なし。",
+          "official_url": "https://hikari-kyoen.com/core/midosuji/",
+          "event_id": "evt-d5-osaka-midosuji-20261103"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "OSAKA光のルネサンス2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "掲載済み。会期は12月11〜25日。",
+          "official_url": "https://hikari-kyoen.com/core/renaissance/",
+          "event_id": "evt-d5-osaka-renaissance-20261211"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "OSAKA ART MARKET 2027",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://osaka-ca-fes.jp/project/event/",
+          "reason": "掲載済み。1月13〜18日。",
+          "official_url": "https://osaka-ca-fes.jp/project/event/oam2027/",
+          "event_id": "evt-w45d2-osaka-art-market-2027"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "おこさらまんち 豊中会場",
+          "disposition": "hold",
+          "listing_url": "https://okosaramanchi.net/",
+          "reason": "12月11日まで。直前のLINE事前予約の空きが公開文書で確認できない。",
+          "official_url": "https://okosaramanchi.net/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "OSAKA MUSIC RING Vol.2",
+          "disposition": "hold",
+          "listing_url": "https://osaka-ca-fes.jp/project/event/",
+          "reason": "未就学児入場不可。子ども向け公演の設定なし。",
+          "official_url": "https://osaka-ca-fes.jp/project/event/musicring2027/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "名曲コンサート in 大阪",
+          "disposition": "hold",
+          "listing_url": "https://osaka-ca-fes.jp/project/event/",
+          "reason": "未就学児入場不可。子ども向け公演の設定なし。",
+          "official_url": "https://osaka-ca-fes.jp/project/event/meikyoku-concert2027/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "春の謡会2027",
+          "disposition": "hold",
+          "listing_url": "https://osaka-ca-fes.jp/project/event/",
+          "reason": "未就学児入場不可。初心者・家族向け枠を確認できない。",
+          "official_url": "https://osaka-ca-fes.jp/project/event/harunoutakai2027/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "大阪演劇祭2027",
+          "disposition": "hold",
+          "listing_url": "https://osaka-ca-fes.jp/project/event/",
+          "reason": "未就学児入場不可。演目ごとの家族適性を公式から確認できない。",
+          "official_url": "https://osaka-ca-fes.jp/project/event/osaka-engekisai2027/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "伝説の喜劇作家・板尾いつぞう",
+          "disposition": "hold",
+          "listing_url": "https://osaka-ca-fes.jp/project/event/",
+          "reason": "未就学児入場不可。家族向け枠を確認できない。",
+          "official_url": "https://osaka-ca-fes.jp/project/event/itsuzo/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "壽 初春歌舞伎特別公演",
+          "disposition": "hold",
+          "listing_url": "https://osaka-ca-fes.jp/project/event/",
+          "reason": "1月9日開幕。公式の一般販売開始前。",
+          "official_url": "https://osaka-ca-fes.jp/project/event/hatsuharu-kabuki2026/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "大阪城西の丸薪能2027",
+          "disposition": "hold",
+          "listing_url": "https://osaka-ca-fes.jp/project/event/",
+          "reason": "チケットは2027年4月発売予定。",
+          "official_url": "https://osaka-ca-fes.jp/project/event/takiginooh2027/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "チームラボ ボタニカルガーデン 大阪",
+          "disposition": "stale_false",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "常設展示。",
+          "official_url": "https://hikari-kyoen.com/area/program01/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "亀の瀬 光の旅路",
+          "disposition": "stale_false",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "通年企画。期間限定イベントとしては確認されない。",
+          "official_url": "https://hikari-kyoen.com/area/program20/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "ロマチカイルミネーション",
+          "disposition": "hold",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "開催期間が11月中旬〜1月15日頃。正確な開始日を確認できない。",
+          "official_url": "https://hikari-kyoen.com/area/program14/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "ミナミフェス2026",
+          "disposition": "stale_false",
+          "listing_url": "https://www.osakafringe.com/",
+          "reason": "10月31日・11月1日開催で終了。"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "にしくミライまつり2026",
+          "disposition": "stale_false",
+          "listing_url": "https://www.osakafringe.com/",
+          "reason": "10月10〜11日開催で終了。"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "京阪モール ストリートピアノ会場",
+          "disposition": "hold",
+          "listing_url": "https://www.osakafringe.com/",
+          "reason": "公式会場リンク404。大阪開催分の期日と参加条件を確認できない。",
+          "official_url": "https://keihan-mall.jp/event/keihanmall/20261109_20616/"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "UMEDA MEETS HEART 2026 イルミネーション",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program02/",
+          "event_id": "evt-w45d5-osaka-20261105-59d6acdb"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "UMEDA SKY BUILDING Christmas 2026 THE STARLIGHT TOWN",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program03/",
+          "event_id": "evt-w45d5-osaka-20261113-3d6b84f6"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "中之島ウエスト・スマイルアートステーション2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program04/",
+          "event_id": "evt-w45d5-osaka-20261211-7a4fb616"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "冬の水都大阪ウィーク 中之島EAST 水辺の散歩道",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program05/",
+          "event_id": "evt-w45d5-osaka-20261103-47e73727"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "大阪ミナミ光マッセ2026 光で愛（AI）の歌、作れまっせ！",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program06/",
+          "event_id": "evt-w45d5-osaka-20261113-053502c4"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "Welcoming あべてん ウィンタープレゼント2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program07/",
+          "event_id": "evt-w45d5-osaka-20261103-415a4d07"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "京橋公園ウインターイルミネーション2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program09/",
+          "event_id": "evt-w45d5-osaka-20261117-23af7e05"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "大阪府庁舎本館100周年記念 特別点灯 光の饗宴Ver.",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program26/",
+          "event_id": "evt-w45d5-osaka-20261218-d49dbb92"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "いばらきイルミフェスタ灯2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program10/",
+          "event_id": "evt-w45d5-osaka-20261127-655515ee"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "第28回島本町イルミネーション",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program11/",
+          "event_id": "evt-w45d5-osaka-20261201-94cddbc1"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "イルミナイト万博2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program12/",
+          "event_id": "evt-w45d5-osaka-20261122-64aca577"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "第7回エスコタウンイルミネーション",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program13/",
+          "event_id": "evt-w45d5-osaka-20261113-5248f8f2"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "大東市スマイルミネーション2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program15/",
+          "event_id": "evt-w45d5-osaka-20261128-ffeac975"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "堺イルミネーション2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program16/",
+          "event_id": "evt-w45d5-osaka-20261130-fbc5720b"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "瓢箪山イルミネーション2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program17/",
+          "event_id": "evt-w45d5-osaka-20261116-cf553e97"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "久宝寺緑地 花の道イルミネーション2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program18/",
+          "event_id": "evt-w45d5-osaka-20261205-9ed9804e"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "まつばらイルミ2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program19/",
+          "event_id": "evt-w45d5-osaka-20261101-660ebcc5"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "LICはびきのウインターイルミネーション2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program21/",
+          "event_id": "evt-w45d5-osaka-20261128-660d0485"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "金剛きらめきイルミネーション2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program22/",
+          "event_id": "evt-w45d5-osaka-20261122-0936b018"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "イズミネーション2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program23/",
+          "event_id": "evt-w45d5-osaka-20261106-c90a9e31"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "KUBOSO YORU no SEKAI 名宝、夜にめざめる",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program25/",
+          "event_id": "evt-w45d5-osaka-20261212-db12393f"
+        },
+        {
+          "source_type": "organizer_multi_venue",
+          "title": "りんくう光の饗宴2026",
+          "disposition": "duplicate_or_already_present",
+          "listing_url": "https://hikari-kyoen.com/",
+          "reason": "主催者の各会場詳細で会期を確認。掲載済み。",
+          "official_url": "https://hikari-kyoen.com/area/program24/",
+          "event_id": "evt-w45d5-osaka-20261106-6cec8bbc"
+        }
+      ],
+      "candidates_found": 43,
+      "added": 4,
+      "duplicate_or_already_present": 25,
+      "hold": 10,
+      "stale_false": 4
+    }
+  }
+}
