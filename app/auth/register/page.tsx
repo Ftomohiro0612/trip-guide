@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { sanitizeAuthRedirect } from "@/lib/auth-dest";
+import { signupAreaDestination } from "@/lib/signup-area";
 import { createClient } from "@/lib/supabase/client";
 import { SERVICE } from "@/lib/config";
 
@@ -31,7 +32,7 @@ export default function RegisterPage() {
     setLoading(true);
     setError(null);
     const supabase = createClient();
-    const { error: err } = await supabase.auth.signUp({
+    const { data, error: err } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -41,6 +42,10 @@ export default function RegisterPage() {
     if (err) {
       setError(err.message);
       setLoading(false);
+      return;
+    }
+    if (data.session) {
+      window.location.assign(signupAreaDestination(redirectTo));
       return;
     }
     setSent(true);

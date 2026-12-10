@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import OnboardingContent from "./onboarding/OnboardingContent";
 import CategoryBar from "@/components/CategoryBar";
 import ChildAvatar from "@/components/ChildAvatar";
 import ChildRecommendationSection from "@/components/ChildRecommendationSection";
 import MypageHero from "@/components/MypageHero";
+import MypageWeekendProposal from "@/components/MypageWeekendProposal";
+import { getVisibleEvents, toEventView } from "@/lib/events";
+import { discoverableFacilities } from "@/lib/facilities";
+import { getTokyoDateString, isThisWeekend } from "@/lib/event-dates";
+import { selectWeekendPicks } from "@/lib/weekend-proposal";
 import VisitIntentBanner from "@/components/VisitIntentBanner";
 import MonthlyBarChart, { type MonthData } from "@/components/MonthlyBarChart";
 import MonthlyDiffCard from "@/components/MonthlyDiffCard";
@@ -475,7 +480,7 @@ export default async function MypagePage() {
   });
   const visits = (visitStats ?? []).filter(isVisitStat);
   if (user && childRows.length === 0 && visits.length === 0) {
-    redirect("/mypage/onboarding");
+    return <OnboardingContent hasArea={selectedPrefectureIds.length > 0} />;
   }
 
   const avatarPaths = childRows
@@ -625,14 +630,15 @@ export default async function MypagePage() {
     visits,
     childVisits,
   );
-  const recommendations = buildMypageRecommendations({
-    children: childInsightSummaries.map((summary) => ({
+  const recommendationChildren = childInsightSummaries.map((summary) => ({
       id: summary.child.id,
       nickname: summary.child.nickname,
       birthYear: summary.child.birth_year,
       birthMonth: summary.child.birth_month,
       interests: summary.frequentInterests,
-    })),
+    }));
+  const recommendations = buildMypageRecommendations({
+    children: recommendationChildren,
     selectedPrefectureIds,
     visitedSlugs,
   });
@@ -674,6 +680,19 @@ export default async function MypagePage() {
     const prefecture = prefectures.find((item) => item.id === id);
     return prefecture ? [prefecture.name] : [];
   });
+  const today = getTokyoDateString(now);
+  const weekendPicks = user && selectedPrefectureIds.length > 0 && hasChildren
+    ? selectWeekendPicks({
+        children: recommendationChildren,
+        areas: selectedPrefectureIds,
+        events: getVisibleEvents(today)
+          .filter((event) => isThisWeekend(event, today))
+          .map((event) => toEventView(event, today)),
+        facilities: discoverableFacilities,
+        rankedFacilities: recommendations.facilities.map(({ facility }) => facility.id),
+        now,
+      })
+    : [];
 
   return (
     <div className="mx-auto max-w-lg space-y-6 px-4 py-5 lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-start lg:gap-x-8 lg:gap-y-8 lg:space-y-0 lg:py-8">
@@ -681,6 +700,7 @@ export default async function MypagePage() {
       <div data-mypage-section="hero" className="lg:col-span-2 lg:order-1">
         <MypageHero kids={heroChildren} stats={familyStats} />
       </div>
+      {user && <MypageWeekendProposal hasArea={selectedPrefectureIds.length > 0} hasChildren={hasChildren} picks={weekendPicks} />}
 
       <div
         data-mypage-section="memory-photos"
