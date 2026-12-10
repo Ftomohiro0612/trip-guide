@@ -68,12 +68,11 @@ async function runMiddlewareWhenNeeded(request, env, ctx, pathname) {
 }
 
 function requestNeedsRuntimeCanon(pathname) {
+  // Page routes render the root layout, which reads facility canon even when
+  // the page itself only reads the signed-in user's settings or profile.
   return !(
     pathname === "/api/soudan/respond" || pathname === "/api/soudan/destinations" ||
     pathname === "/auth/callback" ||
-    pathname === "/mypage/children" ||
-    pathname === "/mypage/onboarding" ||
-    pathname === "/mypage/settings" ||
     /^\/api\/children\/[^/]+\/avatar\/?$/.test(pathname)
   );
 }

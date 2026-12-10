@@ -2,36 +2,19 @@
 
 import { useEffect, useMemo, useState } from "react";
 import CompactEventCard from "@/components/CompactEventCard";
-import { useWishlist } from "@/components/WishlistProvider";
-import { createClient } from "@/lib/supabase/client";
 import { CURRENT_LOCATION_EVENT_NAME, readMapLocation, requestCurrentLocation } from "@/lib/current-location-session";
 import { nearestPrefecture, selectAreaEventPicks, type PrefectureCenter } from "@/lib/event-area-recommendations";
 import type { EventDisplayView } from "@/lib/event-view-payload";
 
-export default function AreaEventRecommendations({ views, today, centers }: {
+export default function AreaEventRecommendations({ views, today, centers, profileAreas }: {
   views: readonly EventDisplayView[];
   today: string;
   centers: readonly PrefectureCenter[];
+  profileAreas: readonly string[];
 }) {
-  const { userId, loadState } = useWishlist();
-  const [settings, setSettings] = useState<{ userId: string; areas: string[] } | null>(null);
   const [locationArea, setLocationArea] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
   const [notice, setNotice] = useState("");
-
-  useEffect(() => {
-    if (!userId || loadState !== "ready") return;
-    const controller = new AbortController();
-    async function loadAreas(id: string) {
-      const { data } = await createClient().from("mypage_recommendation_settings")
-        .select("prefecture_ids").eq("user_id", id).abortSignal(controller.signal).maybeSingle();
-      if (!controller.signal.aborted) {
-        setSettings({ userId: id, areas: Array.isArray(data?.prefecture_ids) ? data.prefecture_ids : [] });
-      }
-    }
-    void loadAreas(userId);
-    return () => controller.abort();
-  }, [userId, loadState]);
 
   useEffect(() => {
     function updateSharedArea() {
@@ -60,9 +43,8 @@ export default function AreaEventRecommendations({ views, today, centers }: {
   }
 
   const selection = useMemo(() => {
-    const profileAreas = loadState === "ready" && settings && settings.userId === userId ? settings.areas : [];
     return selectAreaEventPicks(views, today, locationArea ? [locationArea] : profileAreas);
-  }, [views, today, locationArea, settings, userId, loadState]);
+  }, [views, today, locationArea, profileAreas]);
 
   if (!selection.picks.length) return null;
   const label = selection.localCount === 0 ? "全国のおすすめ"

@@ -8,8 +8,8 @@ import { buildShareUrl } from "@/lib/soudan/share-link";
 import { candidateError, plannedDateRule, shareState } from "@/lib/soudan-owner";
 import type { Consultation, ConsultationCandidate } from "@/lib/soudan/types";
 
-import { addSoudanCandidate as addCandidate, listSoudanDestinations as listDestinations, failed, idValid, session, refresh } from "@/lib/soudan-owner-server";
-import type { Result } from "@/lib/soudan-owner-server";
+import { addSoudanCandidate as addCandidate, addWeekendSoudanCandidates, listSoudanDestinations as listDestinations, failed, idValid, session, refresh } from "@/lib/soudan-owner-server";
+import type { Result, SoudanCandidateRequest } from "@/lib/soudan-owner-server";
 
 async function owned(id: string) {
   const { db, user } = await session();
@@ -45,6 +45,10 @@ export async function listSoudanDestinations() {
 
 export async function addSoudanCandidate(input: { kind: "facility" | "event"; reference: string }, destination: string | null) {
   return addCandidate(input, destination);
+}
+
+export async function addWeekendPicks(picks: readonly Pick<SoudanCandidateRequest, "kind" | "reference">[], destination: string | null) {
+  return addWeekendSoudanCandidates(picks, destination);
 }
 
 export async function saveCandidate(id: string, candidateId: string | null, input: unknown): Promise<Result> {

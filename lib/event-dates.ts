@@ -123,14 +123,14 @@ type ListEvent = Pick<EventDateFields, "start_date" | "end_date" | "occurrence_d
   display_priority: number;
 };
 
-function periodDays(event: ListEvent): number {
+export function eventPeriodDays(event: Pick<ListEvent, "start_date" | "end_date">): number {
   if (!event.end_date) return 1;
   if (!event.start_date) return Infinity;
   return (daysBetween(event.start_date, event.end_date) ?? Infinity) + 1;
 }
 
 export function compareEventListOrder(a: ListEvent, b: ListEvent, today: string): number {
-  const periodOrder = periodDays(a) - periodDays(b);
+  const periodOrder = eventPeriodDays(a) - eventPeriodDays(b);
   if (periodOrder) return periodOrder;
   const nextA = getNextEventDate(a, today) ?? "9999-99-99";
   const nextB = getNextEventDate(b, today) ?? "9999-99-99";
@@ -142,13 +142,29 @@ export function isThisWeekend(
   event: Pick<EventDateFields, "end_date" | "occurrence_dates" | "start_date">,
   today: string | Date = getTokyoDateString(),
 ): boolean {
+  const weekend = weekendStartMs(today);
+  return weekend !== null && eventDateRangeIntersects(event, weekend, weekend + DAY_MS);
+}
+
+function weekendStartMs(today: string | Date): number | null {
   const todayMs = parseDateOnly(normalizeDateInput(today));
-  if (todayMs === null) return false;
+  if (todayMs === null) return null;
   const day = new Date(todayMs).getUTCDay();
-  const daysUntilSaturday = day === 0 ? -1 : 6 - day;
-  const saturday = todayMs + daysUntilSaturday * DAY_MS;
-  const sunday = saturday + DAY_MS;
-  return eventDateRangeIntersects(event, saturday, sunday);
+  return todayMs + (day === 0 ? -1 : 6 - day) * DAY_MS;
+}
+
+export function getWeekendDates(today: string | Date = new Date()): string[] {
+  const saturday = weekendStartMs(today);
+  if (saturday === null) return [];
+  return [saturday, saturday + DAY_MS].map((day) => new Date(day).toISOString().slice(0, 10));
+}
+
+export function isEventOnDay(
+  event: Pick<EventDateFields, "end_date" | "occurrence_dates" | "start_date">,
+  date: string,
+): boolean {
+  const day = parseDateOnly(date);
+  return day !== null && eventDateRangeIntersects(event, day, day);
 }
 
 export function isThisMonth(

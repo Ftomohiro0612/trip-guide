@@ -9,6 +9,8 @@ import type { PrefectureCenter } from "@/lib/event-area-recommendations";
 import EventCard from "@/components/EventCard";
 import EventDateReservationFilters from "@/components/EventDateReservationFilters";
 import { useTokyoToday } from "@/components/useTokyoToday";
+import { useWishlist } from "@/components/WishlistProvider";
+import { createClient } from "@/lib/supabase/client";
 import { compareEventListOrder, refreshEventViewsForDate } from "@/lib/event-dates";
 import {
   EVENT_DISCOVERY_TYPE_LABELS,
@@ -55,6 +57,7 @@ const DISCOVERY_TYPES = Object.entries(EVENT_DISCOVERY_TYPE_LABELS) as [
 ][];
 
 const EMPTY_OPTIONS: PrefectureOption[] = [];
+const EMPTY_AREAS: string[] = [];
 
 export default function EventFilterBar({
   views: inputViews,
@@ -68,6 +71,11 @@ export default function EventFilterBar({
 }: EventFilterBarProps) {
   const views = useEventViews(inputViews);
   const today = useTokyoToday();
+  const { userId, loadState } = useWishlist();
+  const [areaSettings, setAreaSettings] = useState<{ userId: string; areas: string[] } | null>(null);
+  const [explicitUrl, setExplicitUrl] = useState<boolean | null>(null);
+  const [userChoseFilters, setUserChoseFilters] = useState(false);
+  const keepAreaInSession = useRef(false);
   const eventListHeadingRef = useRef<HTMLHeadingElement>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [keyword, setKeyword] = useState("");
@@ -75,7 +83,7 @@ export default function EventFilterBar({
   const [selectedDiscoveryTypes, setSelectedDiscoveryTypes] = useState<
     EventDiscoveryType[]
   >([]);
-  const [selectedPrefectures, setSelectedPrefectures] = useState<
+  const [manualPrefectures, setSelectedPrefectures] = useState<
     EventPrefecture[]
   >([]);
   const [selectedQuickFilters, setSelectedQuickFilters] = useState<
@@ -105,10 +113,38 @@ export default function EventFilterBar({
   }, [currentViews, prefectureOptions]);
 
   useEffect(() => {
+    if (!recommendationCenters || !userId || loadState !== "ready") return;
+    const controller = new AbortController();
+    async function loadAreas(id: string) {
+      const { data } = await createClient().from("mypage_recommendation_settings")
+        .select("prefecture_ids").eq("user_id", id).abortSignal(controller.signal).maybeSingle();
+      if (!controller.signal.aborted) {
+        setAreaSettings({ userId: id, areas: Array.isArray(data?.prefecture_ids) ? data.prefecture_ids : [] });
+      }
+    }
+    void loadAreas(userId);
+    return () => controller.abort();
+  }, [recommendationCenters, userId, loadState]);
+
+  const accountAreas = loadState === "ready" && areaSettings?.userId === userId ? areaSettings : null;
+  const profileAreas = accountAreas?.areas ?? EMPTY_AREAS;
+  const defaultPrefectures = useMemo(() => {
+    if (!showPrefectureFilter || explicitUrl !== false || userChoseFilters) return [];
+    return prefectureOptions.filter(({ id }) => profileAreas.includes(id)).map(({ id }) => id);
+  }, [showPrefectureFilter, explicitUrl, userChoseFilters, prefectureOptions, profileAreas]);
+  const personalised = defaultPrefectures.length > 0;
+  const selectedPrefectures = personalised ? defaultPrefectures : manualPrefectures;
+  // The released list is hidden until client date hydration. Resolve the initial
+  // area before revealing it so a national result list never flashes and reflows.
+  const showList = Boolean(today) && (!recommendationCenters ||
+    (explicitUrl !== null && (explicitUrl || userChoseFilters || loadState === "guest" || accountAreas !== null)));
+
+  useEffect(() => {
     function readUrlState() {
       const url = new URL(window.location.href);
       const requested = url.searchParams.getAll("prefecture");
-      setSelectedPrefectures(areaOptions.filter(({ id }) => requested.includes(id)).map(({ id }) => id));
+      setExplicitUrl(["prefecture", "q", "event", "type"].some((key) => url.searchParams.has(key)));
+      setSelectedPrefectures(prefectureOptions.filter(({ id }) => requested.includes(id)).map(({ id }) => id));
       setKeyword(url.searchParams.get("q") ?? "");
       setFocusedEventId(url.searchParams.get("event"));
       if (url.searchParams.has("type")) {
@@ -124,7 +160,7 @@ export default function EventFilterBar({
     readUrlState();
     window.addEventListener("popstate", readUrlState);
     return () => window.removeEventListener("popstate", readUrlState);
-  }, [areaOptions]);
+  }, [prefectureOptions]);
 
   const availableRecommendedTags = useMemo(() => {
     const tags = new Set<RecommendedForTag>();
@@ -200,6 +236,7 @@ export default function EventFilterBar({
   }, [focusedEventId, today]);
 
   function updateKeyword(nextKeyword: string) {
+    setUserChoseFilters(true);
     setCurrentPage(1);
     setKeyword(nextKeyword);
     const url = new URL(window.location.href);
@@ -214,8 +251,11 @@ export default function EventFilterBar({
 
   function togglePrefecture(id: EventPrefecture) {
     const selected = toggleValue(selectedPrefectures, id);
+    setUserChoseFilters(true);
     setSelectedPrefectures(selected);
     setCurrentPage(1);
+    if (personalised) keepAreaInSession.current = true;
+    if (keepAreaInSession.current) return;
     const url = new URL(window.location.href);
     url.searchParams.delete("prefecture");
     for (const area of selected) url.searchParams.append("prefecture", area);
@@ -236,6 +276,8 @@ export default function EventFilterBar({
     const url = new URL(window.location.href);
     url.searchParams.delete("q");
     url.searchParams.delete("prefecture");
+    if (personalised || keepAreaInSession.current) url.searchParams.set("prefecture", "all");
+    keepAreaInSession.current = false;
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }
 
@@ -264,11 +306,15 @@ export default function EventFilterBar({
   const eventList = (
     <section
       aria-labelledby="event-list-heading"
-      aria-hidden={today ? undefined : true}
-      hidden={!today}
+      aria-hidden={showList ? undefined : true}
+      hidden={!showList}
       data-access-date={today ?? undefined}
     >
-      <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+        onChangeCapture={() => setUserChoseFilters(true)}
+        onClickCapture={(event) => {
+          if ((event.target as HTMLElement).closest("button")) setUserChoseFilters(true);
+        }}>
         <div className="flex items-end gap-3">
           <label className="min-w-0 flex-1 text-xs font-bold text-slate-600">
             キーワード
@@ -288,7 +334,7 @@ export default function EventFilterBar({
             data-filter-clear
             className="min-h-11 shrink-0 rounded-md border border-slate-200 px-3 text-sm font-bold text-slate-600 hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
           >
-            全解除
+            {personalised ? "全国に戻す" : "全解除"}
           </button>
         </div>
 
@@ -304,7 +350,7 @@ export default function EventFilterBar({
                 </summary>
                 <fieldset className="mt-1 max-h-64 overflow-y-auto rounded-md border border-slate-200 p-1">
                   <legend className="sr-only">エリア</legend>
-                  {areaOptions.map(({ id, name }) => (
+                  {(personalised ? prefectureOptions : areaOptions).map(({ id, name }) => (
                     <label key={id} className="flex min-h-11 cursor-pointer items-center gap-2 px-2">
                       <input type="checkbox" value={id} checked={selectedPrefectures.includes(id)}
                         onChange={() => togglePrefecture(id)} />
@@ -314,7 +360,7 @@ export default function EventFilterBar({
                 </fieldset>
               </details>
               <div className="flex flex-wrap gap-1">
-                {areaOptions.filter(({ id }) => selectedPrefectures.includes(id)).map(({ id, name }) => (
+                {!personalised && areaOptions.filter(({ id }) => selectedPrefectures.includes(id)).map(({ id, name }) => (
                   <button key={id} type="button" aria-label={`${name}を解除`}
                     className="mt-1 min-h-9 rounded-full bg-sky-50 px-2 text-brand focus-visible:outline-brand"
                     onClick={() => togglePrefecture(id)}>
@@ -524,6 +570,7 @@ export default function EventFilterBar({
           views={currentViews}
           today={today ?? referenceDate}
           centers={recommendationCenters}
+          profileAreas={profileAreas}
         />
       )}
       {eventList}
