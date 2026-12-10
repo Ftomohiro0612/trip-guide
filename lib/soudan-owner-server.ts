@@ -107,12 +107,13 @@ async function addSoudanCandidates(inputs: readonly CandidateReference[], destin
     let error;
     for (let attempt = 0; attempt < 2; attempt += 1) {
       const existing = await db.from("consultation_candidates").select("event_id,facility_slug,sort_order")
-        .eq("consultation_id", parent.id).order("sort_order", { ascending: false });
+        .eq("consultation_id", parent.id).order("sort_order", { ascending: true });
       if (existing.error) { error = existing.error; break; }
       const missing = candidates.filter((candidate) => !existing.data.some((row) =>
         candidate.event_id ? row.event_id === candidate.event_id : row.facility_slug === candidate.facility_slug));
       if (missing.length === 0) { error = null; break; }
-      const start = (existing.data[0]?.sort_order ?? -1) + 1;
+      // 週末の2件は先頭に入れる(相談を開くと、まずこの2件を見比べられる)
+      const start = (existing.data[0]?.sort_order ?? missing.length) - missing.length;
       ({ error } = await db.from("consultation_candidates").insert(missing.map((candidate, index) => ({
         ...candidate, sort_order: start + index, consultation_id: parent.id,
       }))));

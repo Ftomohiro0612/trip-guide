@@ -19,7 +19,8 @@ function track(event: SharedEvent) {
   } catch { /* Measurement does not affect participation. */ }
 }
 
-export function SharedParticipation({ children }: { children: React.ReactNode }) {
+/** lead: 名前欄より先に見せるもの(候補の見比べと返信欄) */
+export function SharedParticipation({ children, lead }: { children: React.ReactNode; lead?: React.ReactNode }) {
   const [author, setAuthor] = useState("家族");
   const viewed = useRef(false);
   const router = useRouter();
@@ -42,21 +43,23 @@ export function SharedParticipation({ children }: { children: React.ReactNode })
     return () => { window.clearTimeout(timer); window.clearTimeout(analyticsTimer); };
   }, []);
   return <Author.Provider value={author}>
-    <div className="mb-6 space-y-3 rounded-xl bg-sky-50 p-4">
-      <label className="block text-sm font-bold">書き込むときの名前
+    {lead}
+    <div className="my-4 flex flex-wrap items-end gap-2 rounded-xl bg-sky-50 p-3">
+      <label className="min-w-0 flex-1 text-xs font-bold">返事に添える名前
         <input className={inputClass} value={author} maxLength={20} placeholder="パパ、ばあば など" onChange={(e) => {
           setAuthor(e.target.value);
           try { localStorage.setItem("memorips-soudan-author", e.target.value); } catch { /* Storage is optional. */ }
         }} />
       </label>
-      <p className="text-xs text-slate-600">名前はこの端末に覚えます。種類を選び、1行書くだけで参加できます。</p>
-      <button type="button" disabled={refreshing} className={buttonClass} onClick={() => refresh(() => router.refresh())}>最新の内容に更新</button>
+      <button type="button" disabled={refreshing} className={buttonClass} onClick={() => refresh(() => router.refresh())}>最新にする</button>
+      <p className="w-full text-xs text-slate-600">名前はこの端末に覚えます。</p>
     </div>
     {children}
   </Author.Provider>;
 }
 
-export function SharedResponseForm({ token, candidateId, replyTo, onSaved }: { token: string; candidateId: string | null; replyTo?: string; onSaved?: () => void }) {
+/** quick: 候補の下に置く「いいね・気になる・ひと言」だけの返信欄 */
+export function SharedResponseForm({ token, candidateId, replyTo, onSaved, quick = false }: { token: string; candidateId: string | null; replyTo?: string; onSaved?: () => void; quick?: boolean }) {
   const author = useContext(Author);
   const router = useRouter();
   const [kind, setKind] = useState<ResponseKind>(replyTo ? "finding" : "comment");
@@ -77,6 +80,14 @@ export function SharedResponseForm({ token, candidateId, replyTo, onSaved }: { t
     } catch { setMessage("通信できませんでした。もう一度お試しください。"); }
     finally { running.current = false; setPending(false); }
   }
+  if (quick) return <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); void send(e.currentTarget, null); }}>
+    <fieldset disabled={pending} className="space-y-2">
+      <div className="flex flex-wrap gap-1.5">{(["like", "concern"] as const).map((reaction) => <button key={reaction} type="button" className={`${buttonClass} min-h-10 px-2.5 text-xs`} onClick={(e) => void send(e.currentTarget.form!, reaction)}>{reaction === "like" ? "いいね" : "気になる"}</button>)}</div>
+      <label className="block text-xs font-bold">ひと言<input name="body" required maxLength={500} className={inputClass} placeholder="例: ここ行きたい！" /></label>
+      <button type="submit" className={`${buttonClass} w-full`}>{pending ? "送信中…" : "返す"}</button>
+    </fieldset>
+    <Notice>{message}</Notice>
+  </form>;
   return <form className="space-y-3 rounded-xl bg-slate-50 p-3" onSubmit={(e) => { e.preventDefault(); void send(e.currentTarget, null); }}>
     <fieldset disabled={pending} className="space-y-3">
       {!replyTo && candidateId && <div className="flex gap-2">{(["like", "concern"] as const).map((reaction) => <button key={reaction} type="button" className={buttonClass} onClick={(e) => void send(e.currentTarget.form!, reaction)}>{reaction === "like" ? "いいね" : "気になる"}</button>)}</div>}

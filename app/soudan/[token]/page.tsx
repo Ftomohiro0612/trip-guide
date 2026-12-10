@@ -7,7 +7,9 @@ import { UNAVAILABLE_LINK } from "@/lib/soudan-respond";
 import { getSharedFacts } from "@/lib/soudan-shared-facts";
 import type { SharedConsultation } from "@/lib/soudan/types";
 import SharedFacts, { ExternalLink } from "@/components/soudan/SharedFacts";
-import { SharedParticipation, SharedResponses } from "@/components/soudan/SharedParticipation";
+import { SharedParticipation, SharedResponseForm, SharedResponses } from "@/components/soudan/SharedParticipation";
+import CompareCards, { FamilyVoices } from "@/components/soudan/CompareCards";
+import { compareFacts } from "@/lib/soudan/compare";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -35,11 +37,13 @@ export default async function SharedSoudanPage({ params }: { params: Promise<{ t
   const chosenFacts = chosen ? facts.get(chosen.id) : undefined;
   const pending = responses.filter((r) => r.kind === "unverified" && r.status === "open" && (!r.candidate_id || r.candidate_id === chosen?.id));
   const conditions = c.conditions;
+  // 見送りを除いた候補を、並び順のまま見比べる
+  const compared = candidates.filter((candidate) => candidate.status !== "rejected");
   const conditionsList = [
     ["日にち候補", conditions.dates?.join("、")], ["エリア", conditions.areas?.join("、")], ["予算感", conditions.budget], ["移動時間", conditions.travelTime], ["年齢帯", conditions.ageBands?.join("、")], ["雨の日", conditions.rainOk === true ? "雨でも可" : conditions.rainOk === false ? "晴れの日に" : null], ["一言", conditions.note],
   ];
   return <div className="mx-auto max-w-2xl space-y-6 px-4 py-6 text-slate-800">
-    <aside className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed"><p className="font-bold">{SOUDAN_COPY.visibility}</p><p>{SOUDAN_COPY.forwarding}</p><p>{SOUDAN_COPY.search}</p></aside>
+    <aside className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed"><p className="font-bold">{SOUDAN_COPY.visibility}</p><details><summary className="cursor-pointer text-slate-600">くわしく</summary><p className="mt-1">{SOUDAN_COPY.forwarding}</p><p>{SOUDAN_COPY.search}</p></details></aside>
     {c.status === "decided" && chosen && <section className="space-y-4 rounded-2xl border-2 border-sky-300 bg-sky-50 p-4 sm:p-6" aria-label="当日カード">
       <p className="text-sm font-bold text-brand">当日カード</p><h1 className="break-words text-2xl font-bold">{chosenFacts?.snapshot.title || chosen.title}</h1>
       <p className="font-bold">{c.decided_date || "日付は未定"}</p>
@@ -53,8 +57,20 @@ export default async function SharedSoudanPage({ params }: { params: Promise<{ t
       <Link href="/mypage/visits/new" prefetch={false} className="inline-block text-sm text-brand underline">Memorips に登録して記録する</Link>
     </section>}
     <header><p className="mb-2 text-sm text-slate-500">{c.status === "decided" ? "検討の経緯" : "おでかけ相談"}</p>{c.status === "decided" ? <h2 className="break-words text-xl font-bold">{c.title}</h2> : <h1 className="break-words text-2xl font-bold">{c.title}</h1>}</header>
+    <SharedParticipation lead={compared.length > 0 && <section aria-label="候補" className="space-y-2">
+        <p className="text-sm font-bold">{compared.length > 1 ? "候補を見比べて、ひと言返してください" : "候補を見て、ひと言返してください"}</p>
+        <CompareCards items={compared.map((candidate) => {
+          const f = facts.get(candidate.id);
+          const snapshot = f?.snapshot ?? {};
+          return { id: candidate.id, kindLabel: { facility: "施設", event: "イベント", external: "外部サイト" }[candidate.kind], title: snapshot.title || candidate.title,
+            facts: compareFacts(candidate.kind, snapshot, f?.doing ?? []), officialUrl: candidate.kind === "external" ? candidate.external_url : snapshot.official_url,
+            footer: <div className="space-y-2"><FamilyVoices responses={responses.filter((r) => r.candidate_id === candidate.id)} /><SharedResponseForm quick token={token} candidateId={candidate.id} /></div> };
+        })} />
+      </section>}>
+      <details className="mt-2 rounded-xl border border-slate-200 bg-white p-4" open={compared.length === 0}>
+        <summary className="cursor-pointer text-sm font-bold text-brand">くわしく見る（希望条件・調べたこと・みんなの書き込み）</summary>
+        <div className="mt-4 space-y-6">
     {conditionsList.some(([, value]) => value) && <section className="rounded-xl bg-white p-4"><h2 className="mb-3 font-bold">希望条件</h2><dl className="space-y-2 text-sm">{conditionsList.map(([label, value]) => value ? <div key={label}><dt className="text-xs font-bold text-slate-500">{label}</dt><dd className="whitespace-pre-wrap break-words">{value}</dd></div> : null)}</dl></section>}
-    <SharedParticipation>
       <div className="space-y-6">{candidates.map((candidate) => {
         const rows = responses.filter((r) => r.candidate_id === candidate.id);
         const open = (kind: string) => rows.filter((r) => r.kind === kind && r.status === "open").length;
@@ -69,7 +85,9 @@ export default async function SharedSoudanPage({ params }: { params: Promise<{ t
           <SharedResponses token={token} candidateId={candidate.id} responses={rows} researchNote={candidate.research_note} />
         </article>;
       })}</div>
-      <section className="mt-6 space-y-4 rounded-xl border border-slate-200 bg-white p-4"><h2 className="font-bold">相談全体への書き込み</h2><SharedResponses token={token} candidateId={null} responses={responses.filter((r) => r.candidate_id === null)} /></section>
+      <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-4"><h2 className="font-bold">相談全体への書き込み</h2><SharedResponses token={token} candidateId={null} responses={responses.filter((r) => r.candidate_id === null)} /></section>
+        </div>
+      </details>
     </SharedParticipation>
   </div>;
 }
