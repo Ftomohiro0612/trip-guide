@@ -1,0 +1,2156 @@
+{
+  "mission_id": "MEM-EVT-OPS-2026-W50-GROUP-B-F-PART-2",
+  "executed_in_this_mission": true,
+  "executed_at": "2026-12-11T10:25:24.369400+00:00",
+  "due_facility_ids": [
+    226,
+    22,
+    793,
+    79,
+    2179,
+    781,
+    832,
+    211,
+    697,
+    223,
+    514,
+    949
+  ],
+  "aggregate": {
+    "total": 12,
+    "no_current_or_future_event": 1,
+    "candidate_found_added": 11,
+    "candidate_found_duplicate": 0,
+    "candidate_found_hold": 0,
+    "source_unresolved": 0
+  },
+  "per_region": {
+    "chiba": {
+      "facility_ids": [
+        697
+      ],
+      "total": 1,
+      "no_current_or_future_event": 1,
+      "candidate_found_added": 0,
+      "candidate_found_duplicate": 0,
+      "candidate_found_hold": 0,
+      "source_unresolved": 0,
+      "sources_checked": [
+        {
+          "url": "https://www.aeromuseum.or.jp/event/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:14:33.973260+00:00",
+          "cadence_surface": true
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://www.aeromuseum.or.jp/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:14:47.711285+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.aeromuseum.or.jp/event/page/2/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:14:45.254705+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.aeromuseum.or.jp/event_category/event-category/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:14:46.392448+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.aeromuseum.or.jp/news/20261125/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:11.138841+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.aeromuseum.or.jp/news/2026121-20261231/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:10.057864+00:00",
+          "cadence_role": "follow_through"
+        }
+      ]
+    },
+    "kanagawa": {
+      "facility_ids": [
+        793,
+        781,
+        832
+      ],
+      "total": 3,
+      "no_current_or_future_event": 0,
+      "candidate_found_added": 3,
+      "candidate_found_duplicate": 0,
+      "candidate_found_hold": 0,
+      "source_unresolved": 0,
+      "sources_checked": [
+        {
+          "url": "https://www.nature-kawasaki.jp/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:00:06.272445+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-793-winter-planetarium"
+        },
+        {
+          "url": "https://www.nature-kawasaki.jp/aurora2026",
+          "status": 200,
+          "checked_at": "2026-12-11T10:00:28.052361+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.nature-kawasaki.jp/class.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:00:05.633758+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-793-aurora-film evt-w50bf2-793-aurora-photo evt-w50bf2-793-workshop-dec evt-w50bf2-793-wind evt-w50bf2-793-eraser evt-w50bf2-793-rings"
+        },
+        {
+          "url": "https://www.nature-kawasaki.jp/planetarium.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:00:30.298067+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.nature-kawasaki.jp/planetarium_winter2026",
+          "status": 200,
+          "checked_at": "2026-12-11T10:00:29.431932+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.nature-kawasaki.jp/wp/wp-content/uploads/2026/11/202612sws.pdf",
+          "status": 200,
+          "checked_at": "2026-12-11T10:00:28.662015+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://form.run/@2612planetariumlive",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:04.860068+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/application.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:05:05.748762+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-781-1219ironam evt-w50bf2-781-1219wedotansa evt-w50bf2-781-1219paperjet evt-w50bf2-781-1219oeg10 evt-w50bf2-781-1220illumiseesawam evt-w50bf2-781-1220microbit evt-w50bf2-781-1220matataam"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/event.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:05:05.089485+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/event/",
+          "status": 404,
+          "checked_at": "2026-12-11T10:04:45.557791+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/event/detail/1012/1791644400/",
+          "status": 404,
+          "checked_at": "2026-12-11T10:06:41.181565+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/event/detail/1013/1789743600/",
+          "status": 404,
+          "checked_at": "2026-12-11T10:06:40.655739+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/event/detail/1023/1793372400/",
+          "status": 404,
+          "checked_at": "2026-12-11T10:06:42.268810+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/event/detail/1025/1794582000/",
+          "status": 404,
+          "checked_at": "2026-12-11T10:06:42.817221+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/event/detail/973/1789484400/",
+          "status": 404,
+          "checked_at": "2026-12-11T10:06:39.453485+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/event/detail/974/1789484400/",
+          "status": 404,
+          "checked_at": "2026-12-11T10:06:40.076193+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/event/detail/999/1800025200/",
+          "status": 404,
+          "checked_at": "2026-12-11T10:06:41.778880+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/info.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:05:07.653966+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/planetarium.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:05:06.328491+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/winter_event2026.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:05:06.937332+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://form.run/@1219ironAM",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:02.206957+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://form.run/@1219wedotansa",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:02.805117+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://form.run/@1219paperjet",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:03.383407+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://form.run/@1219oeG10",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:04.155214+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://form.run/@1220illumiseesawAM",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:06.323360+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://form.run/@1220microbit",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:07.041724+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://form.run/@1220matataAM",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:08.544484+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://sagamigawa-fureai.com/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:09:21.110939+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-832-betta evt-w50bf2-832-loach evt-w50bf2-832-snow-dome evt-w50bf2-832-flip-craft"
+        },
+        {
+          "url": "https://sagamigawa-fureai.com/news/20261130-20236/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:09:34.622588+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://sagamigawa-fureai.com/news/20261130-20243/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:09:35.423801+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://sagamigawa-fureai.com/news/20261201-20083/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:09:33.748906+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://sagamigawa-fureai.com/news/20261206-20227/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:09:32.947315+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://sagamigawa-fureai.com/special/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:09:20.083532+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-832-winter-animals"
+        },
+        {
+          "url": "https://sagamigawa-fureai.com/workshop/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:09:38.821869+00:00",
+          "cadence_surface": true
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://www.nature-kawasaki.jp/2026-2027-closed",
+          "status": 200,
+          "checked_at": "2026-12-11T10:00:26.562581+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.nature-kawasaki.jp/hanaiku-202612",
+          "status": 200,
+          "checked_at": "2026-12-11T10:00:25.769647+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.nature-kawasaki.jp/tegata-art202612",
+          "status": 200,
+          "checked_at": "2026-12-11T10:00:27.312652+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.nature-kawasaki.jp/wp/wp-content/uploads/2026/03/%E7%94%9F%E7%94%B0%E7%B7%91%E5%9C%B0%E8%A6%B3%E5%AF%9F%E4%BC%9A%E3%80%80%E9%96%8B%E5%82%AC%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB2026%E5%B9%B4%E5%BA%A6.pdf",
+          "status": 200,
+          "checked_at": "2026-12-11T10:00:30.853372+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://form.run/@1220hajimetescratch",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:05.582680+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://form.run/@1220kirakiraAM",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:07.781045+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://form.run/@1226sosuugame",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:09.256214+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:04:46.075118+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-781-winter evt-w50bf2-781-live-aurora"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/ph/scienceclub/schedule.pdf",
+          "status": 200,
+          "checked_at": "2026-12-11T10:06:01.470785+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.yokohama-kagakukan.jp/scienceclub_todayticket.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:05:08.164513+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://sagamigawa-fureai.com/news/20261005-20026/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:09:37.127291+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://sagamigawa-fureai.com/news/20261017-20063/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:09:37.948957+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://sagamigawa-fureai.com/news/20261130-20232/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:09:36.285613+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "candidate_holds": [
+        {
+          "facility_id": 793,
+          "title": "親子で楽しむ手形アート",
+          "reason": "12/16告知の申込リンクが一覧で11/18開催を表示。指定枠の受付を確認できない。",
+          "url": "https://www.nature-kawasaki.jp/tegata-art202612"
+        },
+        {
+          "facility_id": 793,
+          "title": "花育～クリスマスアレンジメント～",
+          "reason": "12/20告知の申込リンクが一覧で5/10母の日企画を表示。指定枠の受付を確認できない。",
+          "url": "https://www.nature-kawasaki.jp/hanaiku-202612"
+        },
+        {
+          "facility_id": 793,
+          "title": "日時計をつくろう",
+          "reason": "公式で募集期間終了。",
+          "url": "https://www.nature-kawasaki.jp/class.html"
+        },
+        {
+          "facility_id": 793,
+          "title": "子ども創意くふう教室「画用紙」",
+          "reason": "延長後も11月30日で募集終了。",
+          "url": "https://www.nature-kawasaki.jp/class.html"
+        },
+        {
+          "facility_id": 793,
+          "title": "プラネタリウムワークショップ",
+          "reason": "全9回参加必須。8月13日に受付終了。",
+          "url": "https://www.nature-kawasaki.jp/class.html"
+        },
+        {
+          "facility_id": 793,
+          "title": "天文サポーター研修会",
+          "reason": "18歳以上の研修。10月27日に受付終了。",
+          "url": "https://www.nature-kawasaki.jp/class.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "カラフルスライムを作ろう",
+          "reason": "表示本文は12月12日だが、公式一覧の表示終了設定は12月10日。現行の参加経路を確定できない。",
+          "url": "https://www.yokohama-kagakukan.jp/event.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "ゲームで素数を学ぼう！",
+          "reason": "年間PDFには12月11日締切、公式の事前申込一覧と申込ページは12月18日締切。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "ゲームをつくろう！はじめてのスクラッチ",
+          "reason": "年間PDFは12月4日締切、公式申込ページは12月11日23:59まで。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "キラキラのひみつを探そう！光のクリスマス",
+          "reason": "年間PDFは12月4日締切、公式申込ページは12月11日23:59まで。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "稲わら工作",
+          "reason": "12月4日で抽選受付終了。当日枠一覧に掲載なし。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "ナイスゴールキーパー",
+          "reason": "12月4日で抽選受付終了。当日枠一覧に掲載なし。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "ブロックで恐竜",
+          "reason": "12月4日で抽選受付終了。当日枠一覧に掲載なし。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "幼児ブロックプログラミング",
+          "reason": "12月4日で抽選受付終了。当日枠一覧に掲載なし。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "ソーラーLED",
+          "reason": "12月4日で抽選受付終了。当日枠一覧に掲載なし。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "伝統植物と門松",
+          "reason": "12月4日で抽選受付終了。当日枠一覧に掲載なし。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "フォトフレーム",
+          "reason": "12月4日で抽選受付終了。当日枠一覧に掲載なし。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "すみながし",
+          "reason": "12月4日で抽選受付終了。当日枠一覧に掲載なし。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "マタタボット 12/13",
+          "reason": "12月4日で抽選受付終了。当日枠一覧に掲載なし。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "光のふしぎストラップ",
+          "reason": "12月4日で抽選受付終了。当日枠一覧に掲載なし。",
+          "url": "https://www.yokohama-kagakukan.jp/application.html"
+        },
+        {
+          "facility_id": 781,
+          "title": "1・2月の洋光台サイエンスクラブ各教室",
+          "reason": "年間PDFに開催予告。該当教室の予約枠の開設を事前申込一覧で確認できない。",
+          "url": "https://www.yokohama-kagakukan.jp/ph/scienceclub/schedule.pdf"
+        },
+        {
+          "facility_id": 781,
+          "title": "臨時公式サイト 旧個別URL",
+          "reason": "旧イベント一覧と個別URLが404。既存のコナン・酸アルカリは臨時公式ページで日程を確認し関連ソースを追加。同日の別イベントと共有する暫定URLは重複ゲートに抵触するので既存の公式主リンクの完全復旧を保留。",
+          "url": "https://www.yokohama-kagakukan.jp/"
+        },
+        {
+          "facility_id": 781,
+          "title": "当日受付の別企画（くるりん宙がえり・むにむにスライム・そらとぶチカラ・光のはこ・だるまさんが）",
+          "reason": "開催条件は明示されているが暫定一覧の共有URLと既存イベントの日付が重なり、個別URLがなく重複検証に抵触。冬休み企画単位で掲載できるものは採用。",
+          "url": "https://www.yokohama-kagakukan.jp/event.html"
+        }
+      ]
+    },
+    "nagano": {
+      "facility_ids": [
+        79,
+        2179
+      ],
+      "total": 2,
+      "no_current_or_future_event": 0,
+      "candidate_found_added": 2,
+      "candidate_found_duplicate": 0,
+      "candidate_found_hold": 0,
+      "source_unresolved": 0,
+      "sources_checked": [
+        {
+          "url": "https://walk-uny.com/lake-walk/event/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:02:06.009583+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-79-45765 evt-w50bf2-79-46210 evt-w50bf2-79-46529 evt-w50bf2-79-46211 evt-w50bf2-79-46212"
+        },
+        {
+          "url": "https://walk-uny.com/lake-walk/event/entry-45765.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:02:21.623752+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://walk-uny.com/lake-walk/event/entry-46210.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:02:23.961214+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://walk-uny.com/lake-walk/event/entry-46211.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:02:26.231548+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://walk-uny.com/lake-walk/event/entry-46212.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:02:27.347910+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://walk-uny.com/lake-walk/event/entry-46529.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:02:25.099987+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://matsumoto-city-museum.jp/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:03:10.617406+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-2179-5628 evt-w50bf2-2179-5618 evt-w50bf2-2179-5600 evt-w50bf2-2179-5605"
+        },
+        {
+          "url": "https://matsumoto-city-museum.jp/events/post/5554",
+          "status": 200,
+          "checked_at": "2026-12-11T10:03:48.886453+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://matsumoto-city-museum.jp/events/post/5600",
+          "status": 200,
+          "checked_at": "2026-12-11T10:03:29.989247+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://matsumoto-city-museum.jp/events/post/5605",
+          "status": 200,
+          "checked_at": "2026-12-11T10:03:28.390708+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://matsumoto-city-museum.jp/events/post/5618",
+          "status": 200,
+          "checked_at": "2026-12-11T10:03:26.973843+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://matsumoto-city-museum.jp/events/post/5628",
+          "status": 200,
+          "checked_at": "2026-12-11T10:03:25.654527+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://walk-uny.com/lake-walk/event/2027/01/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:02:16.835490+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://walk-uny.com/lake-walk/event/calendar.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:02:20.448930+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://walk-uny.com/lake-walk/event/entry-45767.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:02:22.778734+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://matsumoto-city-museum.jp/events",
+          "status": 200,
+          "checked_at": "2026-12-11T10:03:23.935311+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-2179-5554"
+        },
+        {
+          "url": "https://matsumoto-city-museum.jp/events/post/5580",
+          "status": 200,
+          "checked_at": "2026-12-11T10:03:51.598116+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://matsumoto-city-museum.jp/events/post/5586",
+          "status": 200,
+          "checked_at": "2026-12-11T10:03:50.195068+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "candidate_holds": [
+        {
+          "facility_id": 2179,
+          "title": "香りで旅する北アルプス",
+          "reason": "公式告知で子どもの参加条件や親子向けの案内を確認できない。",
+          "url": "https://matsumoto-city-museum.jp/events/post/5586"
+        },
+        {
+          "facility_id": 2179,
+          "title": "夜間開館・ナイトミュージアムガイドツアー",
+          "reason": "17:00以降の夜間開館のみ、ツアーは18:00開始。",
+          "url": "https://matsumoto-city-museum.jp/events/post/5580"
+        }
+      ]
+    },
+    "saitama": {
+      "facility_ids": [
+        514,
+        949
+      ],
+      "total": 2,
+      "no_current_or_future_event": 0,
+      "candidate_found_added": 2,
+      "candidate_found_duplicate": 0,
+      "candidate_found_hold": 0,
+      "source_unresolved": 0,
+      "sources_checked": [
+        {
+          "url": "http://www.kawaguchi.science.museum/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:05.345166+00:00",
+          "resolved_url": "https://www.kawaguchi.science.museum/",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-514-kids-stars evt-w50bf2-514-christmas"
+        },
+        {
+          "url": "http://www.kawaguchi.science.museum/floor/event.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:04.594683+00:00",
+          "resolved_url": "https://www.kawaguchi.science.museum/floor/event.html",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/floor/archive_event/26monodukuri12-programming.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:33.866085+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/floor/archive_science/science202612.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:19:08.853714+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/floor/archive_science_show/science_show202612.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:19:09.492013+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/floor/archive_special/special2612-nounofushigi.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:27.365564+00:00",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50bf2-514-brain-workshop"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/floor/archive_work/work202612.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:19:10.118077+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/floor/upa.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:19:10.845109+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/planet/archive_special/special202612.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:30.150879+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/planet/kids.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:29.331605+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/schedule/index202612.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:25.629547+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-514-doki evt-w50bf2-514-work evt-w50bf2-514-show evt-w50bf2-514-feeding"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:20:42.963308+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-949-harvest"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/events/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:20:42.284731+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-949-christmas"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/events/christmas/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:11.847927+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/farm-info/20261212/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:15.360451+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/stage-shows/anpanman-202701/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:33.077564+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/stage-shows/precure-202701/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:33.659033+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://www.kawaguchi.science.museum/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:05.345166+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/astro/archive_special/special20270122.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:35.615885+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/astro/yakan.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:36.508175+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/floor/archive_event/26scienceclub06.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:34.677270+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/floor/event.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:04.594683+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/planet/archive_general/26ippanntouei-1.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:31.984795+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/planet/archive_general/26ippanntouei-2.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:31.145001+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/planet/archive_special/special20260621.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:32.909671+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/planet/archive_special/special202612-relaxation.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:28.361836+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kawaguchi.science.museum/schedule/index.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:18:26.577469+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/events/akipotato-jyagabutter/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:10.745738+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/events/autumnpotato/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:12.618566+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/events/gogotrain/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:14.238916+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/events/gururimori-imorin/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:13.708042+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/events/originalgururicardsouvenir/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:13.168896+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/events/potato-potechi/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:11.319021+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/events/tobuzoo-musashinomura-gururi20262027/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:09.936032+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/information/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:15.942688+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.musashinomura.co.jp/stage-shows/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:21:14.866103+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-949-anpanman evt-w50bf2-949-precure"
+        }
+      ],
+      "candidate_holds": [
+        {
+          "facility_id": 514,
+          "title": "サイエンスクラブ 第4回「ものの変化」",
+          "reason": "12月11日12:00で受付終了。",
+          "url": "https://www.kawaguchi.science.museum/floor/archive_event/26scienceclub06.html"
+        },
+        {
+          "facility_id": 514,
+          "title": "サイエンスクラブ 第5回・第6回",
+          "reason": "1月5日、2月9日の各回受付開始前。",
+          "url": "https://www.kawaguchi.science.museum/floor/archive_event/26scienceclub06.html"
+        },
+        {
+          "facility_id": 514,
+          "title": "今年最大の満月",
+          "reason": "12月22日9:30の申込開始前。",
+          "url": "https://www.kawaguchi.science.museum/astro/archive_special/special20270122.html"
+        },
+        {
+          "facility_id": 514,
+          "title": "12月12日夜間観測会",
+          "reason": "事前申込終了。",
+          "url": "https://www.kawaguchi.science.museum/astro/yakan.html"
+        },
+        {
+          "facility_id": 514,
+          "title": "12月26日夜間観測会",
+          "reason": "18:00以降の夜間のみ。",
+          "url": "https://www.kawaguchi.science.museum/astro/yakan.html"
+        },
+        {
+          "facility_id": 514,
+          "title": "星空リラクゼーション「クリスマスの星空」・12月19日特別投影",
+          "reason": "公式の一般・大人向け。20日の子ども向けは採用。",
+          "url": "https://www.kawaguchi.science.museum/planet/archive_special/special202612-relaxation.html"
+        },
+        {
+          "facility_id": 949,
+          "title": "じゃがいも掘り＆じゃがバター作り",
+          "reason": "キャンセル待ちのみ。",
+          "url": "https://www.musashinomura.co.jp/events/akipotato-jyagabutter/"
+        },
+        {
+          "facility_id": 949,
+          "title": "じゃがいも掘り＆ポテトチップス作り",
+          "reason": "申込・キャンセル待ちとも受付終了。",
+          "url": "https://www.musashinomura.co.jp/events/potato-potechi/"
+        },
+        {
+          "facility_id": 949,
+          "title": "秋じゃがいも作り体験",
+          "reason": "植え付け済みの予約者向けで新規受付終了。",
+          "url": "https://www.musashinomura.co.jp/events/autumnpotato/"
+        },
+        {
+          "facility_id": 949,
+          "title": "カード迷路 いもりんカード・Go!Go!トレイン 第5弾",
+          "reason": "公式「開催中」のみで開始日の確認ができない。",
+          "url": "https://www.musashinomura.co.jp/events/gururimori-imorin/"
+        }
+      ]
+    },
+    "shizuoka": {
+      "facility_ids": [
+        22,
+        211
+      ],
+      "total": 2,
+      "no_current_or_future_event": 0,
+      "candidate_found_added": 2,
+      "candidate_found_duplicate": 0,
+      "candidate_found_hold": 0,
+      "source_unresolved": 0,
+      "sources_checked": [
+        {
+          "url": "https://www.kodomo.or.jp/event/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:58:28.750233+00:00",
+          "resolved_url": "https://www.kodomo.or.jp/program/",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kodomo.or.jp/news/20261128_3897.php",
+          "status": 200,
+          "checked_at": "2026-12-11T09:59:10.201436+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kodomo.or.jp/news/20261202_3896.php",
+          "status": 200,
+          "checked_at": "2026-12-11T09:59:09.645322+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kodomo.or.jp/news/20261203_3902.php",
+          "status": 200,
+          "checked_at": "2026-12-11T09:59:09.070756+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kodomo.or.jp/news/20261207_3912.php",
+          "status": 200,
+          "checked_at": "2026-12-11T09:59:07.825180+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kodomo.or.jp/news/20261207_3913.php",
+          "status": 200,
+          "checked_at": "2026-12-11T09:59:08.420894+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kodomo.or.jp/program/field/snowhill/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:59:11.467599+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://kodomokan.entetsuassist-dms.com/event/",
+          "status": "refused",
+          "checked_at": "2026-12-11T10:10:39.0195443Z",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/documents/177234/12-1_kodomokan.pdf",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:03.669131+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2611/4info-05childcare.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:13:01.925343+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130873.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:52.142701+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130876.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:52.794518+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130880.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:53.332616+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130881.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:52.811557+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130886.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:53.371135+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130890.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:52.190284+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130891.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:52.242328+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130892.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:54.035470+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130893.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:54.045220+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138084.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:56.928390+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138085.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:55.054585+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138086.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:55.668581+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138087.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:57.503688+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138088.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:54.540868+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138089.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:54.615239+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138090.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:56.258542+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138091.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:56.877674+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138092.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:57.471974+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138093.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:56.288707+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138094.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:55.641303+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138095.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:55.788917+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138096.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:56.861701+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138097.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:56.929522+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138100.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:55.703826+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138103.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:55.166859+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138104.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:55.115687+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138105.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:56.347799+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138106.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:55.110273+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138107.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:57.525334+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138108.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:56.861835+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138533.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:58.106940+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138535.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:59.241664+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138536.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:58.681232+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138537.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:12:00.476834+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138538.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:58.047891+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138539.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:58.076718+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138540.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:57.555306+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138541.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:59.231501+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138542.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:12:00.426125+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138543.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:59.908511+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138544.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:58.642230+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138545.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:57.527246+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138546.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:59.225962+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138547.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:59.906810+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138548.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:58.110927+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138551.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:59.829258+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138554.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:58.145566+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138555.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:12:00.463850+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138556.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:58.716176+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138557.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:12:00.571961+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138558.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:58.751142+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138559.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:12:00.522258+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138560.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:12:01.291306+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138633.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:52.117167+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138634.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:52.157893+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138635.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:54.568347+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138636.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:52.786968+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138637.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:53.381986+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138638.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:53.443530+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138639.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:53.938353+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138640.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:53.966409+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138641.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:53.983778+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138642.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:54.488263+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://www.kodomo.or.jp/news/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:58:57.204286+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-22-new-year evt-w50bf2-22-winter-crafts evt-w50bf2-22-art-project evt-w50bf2-22-snow-photo"
+        },
+        {
+          "url": "https://www.kodomo.or.jp/news/20261111_3885.php",
+          "status": 200,
+          "checked_at": "2026-12-11T09:59:10.823729+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kodomo.or.jp/program/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:58:28.750233+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kodomo.or.jp/program/field/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:58:43.157123+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kodomo.or.jp/program/month/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:58:40.661036+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kodomo.or.jp/program/nature/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:58:41.883889+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kodomo.or.jp/program/schedule/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:58:41.277300+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kodomo.or.jp/program/town/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:58:42.583947+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kodomo.or.jp/program/water/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:58:43.819771+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kodomo.or.jp/program/water/dinosaur/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:59:12.088288+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://kodomokan.entetsuassist-dms.com/",
+          "status": "refused",
+          "checked_at": "2026-12-11T10:10:40.1975375Z",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://kodomokan.entetsuassist-dms.com/event/detail/2751",
+          "status": "refused",
+          "checked_at": "2026-12-11T10:11:06.4558179Z",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/odpf/event/v1.html?m=index&s=%E3%81%93%E3%81%9D%E3%81%A0%E3%81%A6&t=N&x=221309_hamamatsu_event&y=20230718656",
+          "status": 200,
+          "checked_at": "2026-12-11T10:12:17.371205+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.hamamatsu.shizuoka.jp/somu/r8-12gatukeisai.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:04.281721+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130884.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:53.342118+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130887.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:52.722635+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130895.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:52.737167+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138083.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:56.326936+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138098.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:56.279165+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138099.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:54.584288+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138101.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:55.739731+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138102.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:55.128958+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138534.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:59.844221+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138549.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:59.299917+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138550.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:58.646267+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138552.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:59.827352+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138553.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:59.211674+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/shisetsutokubetsuver/fa_kodomokan/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:05.127350+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-211-138636"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/shisetsutokubetsuver/fa_kodomokan/index.p2.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:31.387910+00:00",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50bf2-211-138639 evt-w50bf2-211-138640 evt-w50bf2-211-138641 evt-w50bf2-211-138642"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/shisetsutokubetsuver/fa_kodomokan/index.p3.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:32.036338+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/shisetsutokubetsuver/fa_kodomokan/index.p4.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:32.615304+00:00",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50bf2-211-138533 evt-w50bf2-211-138538 evt-w50bf2-211-138548 evt-w50bf2-211-138554"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/shisetsutokubetsuver/fa_kodomokan/index.p5.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:33.158562+00:00",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50bf2-211-138535 evt-w50bf2-211-138543 evt-w50bf2-211-138555"
+        },
+        {
+          "url": "https://www.hamamatsu-pippi.net/event/shisetsutokubetsuver/fa_kodomokan/index.p6.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:11:33.797529+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "candidate_holds": [
+        {
+          "facility_id": 22,
+          "title": "雪の丘ソリゲレンデ",
+          "reason": "暖冬で延期。ショートコースは12月24日予定、ロングコースは1月上旬予定、終了日は3月上旬予定で確定日未告知。",
+          "url": "https://www.kodomo.or.jp/program/field/snowhill/"
+        },
+        {
+          "facility_id": 22,
+          "title": "節分イベント・ゲームイベント・富士山の日イベント",
+          "reason": "公式「雪の丘」では予告のみ。開催日未告知。",
+          "url": "https://www.kodomo.or.jp/program/field/snowhill/"
+        },
+        {
+          "facility_id": 22,
+          "title": "親子リトミック教室",
+          "reason": "公式年間案内で日程調整中。",
+          "url": "https://www.kodomo.or.jp/program/schedule/"
+        },
+        {
+          "facility_id": 22,
+          "title": "何でも「感」察隊",
+          "reason": "公式自然観察案内で日程調整中。",
+          "url": "https://www.kodomo.or.jp/program/nature/"
+        },
+        {
+          "facility_id": 211,
+          "title": "響け歌声！ジュニアクワイア浜松",
+          "reason": "市の子育て情報サイトは12月13日14:00、広報はままつは12月6日14:00。12月13日は広報上、同時刻に「オーケストラを奏でよう」。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130895.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "12/17 親子でパン作り",
+          "reason": "12月3日で受付終了。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130884.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "12/13 パン作り～2色パン～",
+          "reason": "11月29日で受付終了。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130887.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "ヨーグルトカップケーキ",
+          "reason": "12月17日から受付。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138099.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "ウインナーピザ",
+          "reason": "12月25日から受付。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138102.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "1/20 親子でパン作り",
+          "reason": "1月4日から受付。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138098.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "プレーンパン",
+          "reason": "1月2日から受付。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138101.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "1/22 ここみのおしゃべりサロン",
+          "reason": "1月5日から受付。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138083.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "2/19 ここみのおしゃべりサロン",
+          "reason": "2月2日から受付。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138534.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "2/18 親子でパン作り",
+          "reason": "2月2日から受付。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138549.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "バナナスコーン",
+          "reason": "1月25日から受付。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138550.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "チーズ入りパン",
+          "reason": "2月5日から受付。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138552.html"
+        },
+        {
+          "facility_id": 211,
+          "title": "チョコスコーン",
+          "reason": "1月29日から受付。",
+          "url": "https://www.hamamatsu-pippi.net/event/eventinfo/138553.html"
+        }
+      ],
+      "existing_event_holds": [
+        {
+          "facility_id": 211,
+          "event_id": "evt-211-202612-f10-08",
+          "reason": "広報はままつは12月13日14:00の演目を「オーケストラを奏でよう」と記載。市の子育て情報サイトは同会場・同時刻に「響け歌声！ジュニアクワイア浜松」と掲載。公式館サイトはHTTPS降格を拒否され、両公演の関係・最新演目が確定できない。",
+          "sources_checked": [
+            {
+              "url": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2611/4info-05childcare.html",
+              "status": 200,
+              "checked_at": "2026-12-11T10:13:01.925343+00:00"
+            },
+            {
+              "url": "https://www.hamamatsu-pippi.net/event/eventinfo/130895.html",
+              "status": 200,
+              "checked_at": "2026-12-11T10:11:52.737167+00:00"
+            }
+          ]
+        }
+      ]
+    },
+    "tokyo": {
+      "facility_ids": [
+        226,
+        223
+      ],
+      "total": 2,
+      "no_current_or_future_event": 0,
+      "candidate_found_added": 2,
+      "candidate_found_duplicate": 0,
+      "candidate_found_hold": 0,
+      "source_unresolved": 0,
+      "sources_checked": [
+        {
+          "url": "https://www.kahaku.go.jp/albums/abm.php?d=1014&f=abm00024244.pdf&n=%E3%83%BBDT%E6%A6%82%E8%A6%81%E3%83%81%E3%83%A9%E3%82%B7_R9_1%E6%9C%88.pdf",
+          "status": 200,
+          "checked_at": "2026-12-11T09:57:03.717822+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/events/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:05.774862+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kahaku.go.jp/gakushu/event/d_talk.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:56:33.280766+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-226-talk-jan"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/tenji-event/nid00005823.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:56:35.086607+00:00",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50bf2-226-05823"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/tenji-event/nid00005891.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:56:33.902639+00:00",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50bf2-226-05891"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/tenji-event/nid00005894.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:56:34.498646+00:00",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50bf2-226-05894"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:27.545753+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf2-223-tamapare evt-w50bf2-223-rudoruhumaturi evt-w50bf2-223-ouran evt-w50bf2-223-kurobas_bac_akashi evt-w50bf2-223-akane"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20260515.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:48.426028+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20260930.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:50.960426+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20261001.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:50.463586+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20261118.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:47.789615+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20261130.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:47.300570+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/info/20261004.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:52.415221+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://event.bandainamco-am.co.jp/namja/haikyunekoma/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:16:20.112280+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://event.bandainamco-am.co.jp/namja/kurobas_bac_akashi/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:16:18.715377+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://event.bandainamco-am.co.jp/namja/ouran/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:16:19.648282+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://event.bandainamco-am.co.jp/namja/rudoruhumaturi/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:16:19.205814+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://art-ap.passes.jp/user/e/natura-1/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:57:04.362647+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://art-ap.passes.jp/user/e/natura-2/",
+          "status": 200,
+          "checked_at": "2026-12-11T09:57:04.971286+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.ikimono-sei.jp/outline.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:59.737724+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.ikimono-sei.jp/ticket.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:55:00.756002+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/albums/abm.php?d=1014&f=abm00023863.pdf&n=DT%E6%A6%82%E8%A6%81%E3%83%81%E3%83%A9%E3%82%B7_R8_12%E6%9C%88.pdf",
+          "status": 200,
+          "checked_at": "2026-12-11T09:57:03.160134+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/albums/abm.php?d=3285&f=abm00023962.pdf&n=web%E7%94%A8_kahakuevent2026_12-1%E6%9C%88%E5%8F%B7.pdf",
+          "status": 200,
+          "checked_at": "2026-12-11T09:57:26.411079+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005688.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:56:13.591205+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005763.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:31.086394+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005764.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:31.620920+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005765.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:32.121364+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005766.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:32.624620+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005767.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:33.117710+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005768.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:33.853519+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005769.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:34.735065+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005770.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:35.355945+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005771.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:35.913990+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005795.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:57:27.443380+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005819.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:57:28.105475+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005820.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:57:28.745994+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005845.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:56:36.214748+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005846.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:56:36.763258+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005942.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:56:35.653877+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/event/nid00005947.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:56:37.336724+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/events/calendar.html?venue_or=%E4%B8%8A%E9%87%8E%E6%9C%AC%E9%A4%A8&venue_or=%E6%97%A5%E6%9C%AC%E9%A4%A82%E9%9A%8E%20%E8%AC%9B%E5%A0%82&venue_or=%E6%97%A5%E6%9C%AC%E9%A4%A81%E9%9A%8E%20%E4%B8%AD%E5%A4%AE%E3%83%9B%E3%83%BC%E3%83%AB%E5%9C%B0%E7%90%83%E9%A4%A81%E9%9A%8E%E3%80%80%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9&venue_or=%E5%9C%B0%E7%90%83%E9%A4%A82%E9%9A%8E&venue_or=%E5%9C%B0%E7%90%83%E9%A4%A83%E9%9A%8E%20%E8%AC%9B%E7%BE%A9%E5%AE%A4&venue_or=%E5%9C%B0%E7%90%83%E9%A4%A83%E9%9A%8E%20%E5%AE%9F%E9%A8%93%E5%AE%9F%E7%BF%92%E5%AE%A4",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:58.637320+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kahaku.go.jp/json/calendar/calendar00000003.json",
+          "status": "refused",
+          "checked_at": "2026-12-11T09:56:13.0251524Z",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/tenji-event/nid00003997.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:54:30.546025+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.kahaku.go.jp/tenji/wagon.html",
+          "status": 200,
+          "checked_at": "2026-12-11T09:57:26.893289+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:46.769341+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20260917_2.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:50.005813+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20261022.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:49.480783+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20261026.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:48.962142+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/info/20260410_1.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:51.952360+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/info/20260410_3.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:51.453860+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/info/20260917.html",
+          "status": 200,
+          "checked_at": "2026-12-11T10:15:52.858377+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/tp/namja/story/",
+          "status": 200,
+          "checked_at": "2026-12-11T10:16:20.666062+00:00",
+          "cadence_surface": true
+        }
+      ],
+      "candidate_holds": [
+        {
+          "facility_id": 226,
+          "title": "かはくのモノ語りワゴン",
+          "reason": "公式案内は2027-01-17まで、公式12・1月広報紙は2027-01-11まで。終了日を確認できるまで保留。",
+          "url": "https://www.kahaku.go.jp/tenji/wagon.html"
+        },
+        {
+          "facility_id": 226,
+          "title": "NATURA研究所 大型スクリーン企画",
+          "reason": "先着販売の案内あり。公式指定の販売ページは取得文書に券枠を掲載しておらず、現時点の購入経路の有効性を確認できない。",
+          "url": "https://www.kahaku.go.jp/event/nid00005942.html"
+        },
+        {
+          "facility_id": 226,
+          "title": "NATURA研究所 古人骨ワークショップ",
+          "reason": "先着販売の案内あり。公式指定の販売ページは取得文書に券枠を掲載しておらず、現時点の購入経路の有効性を確認できない。",
+          "url": "https://www.kahaku.go.jp/event/nid00005947.html"
+        },
+        {
+          "facility_id": 226,
+          "title": "野口英世記念企画展 講演会",
+          "reason": "11月23日で抽選申込終了。参加券必須。",
+          "url": "https://www.kahaku.go.jp/event/nid00005688.html"
+        },
+        {
+          "facility_id": 226,
+          "title": "見比べて発見！植物化石のさまざまな姿",
+          "reason": "公式で受付終了。",
+          "url": "https://www.kahaku.go.jp/event/nid00005845.html"
+        },
+        {
+          "facility_id": 226,
+          "title": "身近な植物コケの秘密",
+          "reason": "公式で受付終了。",
+          "url": "https://www.kahaku.go.jp/event/nid00005846.html"
+        },
+        {
+          "facility_id": 226,
+          "title": "昆虫を知ろう",
+          "reason": "12月5日で事前申込終了。当日受付なし。",
+          "url": "https://www.kahaku.go.jp/event/nid00005795.html"
+        },
+        {
+          "facility_id": 226,
+          "title": "シカの仲間の角のお話",
+          "reason": "12月5日で事前申込終了。当日受付なし。",
+          "url": "https://www.kahaku.go.jp/event/nid00005819.html"
+        },
+        {
+          "facility_id": 226,
+          "title": "日本館ガイドツアー",
+          "reason": "対象18歳以上。事前申込も12月3日で終了。",
+          "url": "https://www.kahaku.go.jp/event/nid00005820.html"
+        },
+        {
+          "facility_id": 223,
+          "title": "ナンジャパーティー クリスマス版",
+          "reason": "公式本文に日付がなく、埋込予定表は識別子を含むため取得せず、公開本文から日程を確認できない。",
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/info/20260410_1.html"
+        },
+        {
+          "facility_id": 223,
+          "title": "おそろいコーデグリーティング",
+          "reason": "各月テーマは掲載されるが、実施日は公開本文に記載なし。埋込予定表は識別子を含むため取得せず。",
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/info/20260410_3.html"
+        },
+        {
+          "facility_id": 223,
+          "title": "闇街＆ナンジャ怨霊フェス2026",
+          "reason": "夜の貸切・恐怖を主題とする企画のため小さな子ども連れ向け対象外。",
+          "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20260917_2.html"
+        }
+      ]
+    }
+  }
+}
