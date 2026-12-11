@@ -165,11 +165,11 @@ function MemoryCard({ memory }: { memory: LoadedCompletion["memoryPreviews"][num
         {memory.photoUrls.map((url, photoIndex) => (
           <Link key={url} href={detailHref} prefetch={false}
             aria-label={`写真${photoIndex + 1}から${memory.facilityName}の記録を開く`}
-            className="grid h-[min(58dvh,28rem)] w-full shrink-0 snap-start place-items-center">
+            className="block h-[min(58dvh,28rem)] w-full shrink-0 snap-start overflow-hidden">
             {/* Signed private photos use the existing private delivery path. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={url} alt={`${memory.facilityName}の思い出 ${photoIndex + 1}`}
-              draggable={false} className="h-full w-full object-contain" />
+              draggable={false} className="block h-full w-full object-contain" />
           </Link>
         ))}
       </div>
