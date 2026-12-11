@@ -34,7 +34,7 @@
           "checked_at": "2026-12-11T11:53:54.372435+00:00",
           "status": 200,
           "cadence_surface": true,
-          "published_event_ids": "evt-w50bf3-679-museum-detectives evt-w50bf3-679-museum-talks-dec"
+          "published_event_ids": "evt-w50bf3-679-museum-detectives"
         },
         {
           "url": "https://www.chiba-muse.or.jp/NATURAL/event/calendar/",
@@ -294,8 +294,9 @@
             },
             {
               "title": "12月のミュージアムトーク",
-              "disposition": "added",
-              "event_id": "evt-w50bf3-679-museum-talks-dec"
+              "disposition": "duplicate",
+              "reason": "公式案内を今回再取得。現行Productに同じ会場・開始日・公式URLで既掲載。",
+              "existing_event_id": "evt-w50d2-chiba-museum-talk-dec"
             },
             {
               "title": "メタセコイア化石林の観察",
@@ -426,7 +427,7 @@
           "checked_at": "2026-12-11T11:45:41.955189+00:00",
           "status": 200,
           "cadence_surface": true,
-          "published_event_ids": "evt-w50bf3-1468-friends-exhibit evt-w50bf3-1468-itami-nature evt-w50bf3-1468-overwintering-insects evt-w50bf3-1468-bee-life evt-w50bf3-1468-beeswax evt-w50bf3-1468-insect-envelopes"
+          "published_event_ids": "evt-w50bf3-1468-friends-exhibit evt-w50bf3-1468-itami-nature evt-w50bf3-1468-overwintering-insects evt-w50bf3-1468-beeswax evt-w50bf3-1468-insect-envelopes"
         },
         {
           "url": "https://www.itakon.com/form",
@@ -450,8 +451,7 @@
           "url": "https://www.kobe-kagakukan.jp/",
           "checked_at": "2026-12-11T12:00:49.965072+00:00",
           "status": 200,
-          "cadence_surface": true,
-          "published_event_ids": "evt-w50bf3-1450-model-railways"
+          "cadence_surface": true
         },
         {
           "url": "https://www.kobe-kagakukan.jp/topics/archives/538",
@@ -488,7 +488,7 @@
           "checked_at": "2026-12-11T12:01:02.875951+00:00",
           "status": 200,
           "cadence_surface": true,
-          "published_event_ids": "evt-w50bf3-1450-showa-heisei evt-w50bf3-1450-baby-books evt-w50bf3-1450-industrial-robot evt-w50bf3-1450-spark-pod"
+          "published_event_ids": "evt-w50bf3-1450-spark-pod"
         },
         {
           "url": "https://www.kobe-kagakukan.jp/topics/archives/540",
@@ -500,8 +500,7 @@
           "url": "https://www.kobe-kagakukan.jp/planetarium/",
           "checked_at": "2026-12-11T12:01:26.168420+00:00",
           "status": 200,
-          "cadence_surface": true,
-          "published_event_ids": "evt-w50bf3-1450-hoshinii"
+          "cadence_surface": true
         },
         {
           "url": "https://www.kobe-kagakukan.jp/event/article/1999",
@@ -634,8 +633,9 @@
             },
             {
               "title": "講演会「知って楽しむハチ暮らし入門」",
-              "disposition": "added",
-              "event_id": "evt-w50bf3-1468-bee-life"
+              "disposition": "duplicate",
+              "reason": "同日・同会場の企画展関連企画として、蜜ろうハンドクリーム作りの案内に午前の講演情報を併記。",
+              "existing_event_id": "evt-w50bf3-1468-beeswax"
             },
             {
               "title": "蜜ろうハンドクリーム作り",
@@ -685,28 +685,33 @@
           "candidates": [
             {
               "title": "冬の企画展「昭和×平成 あの頃の未来展」",
-              "disposition": "added",
-              "event_id": "evt-w50bf3-1450-showa-heisei"
+              "disposition": "duplicate",
+              "reason": "公式案内を今回再取得。現行Productに同じ会場・開始日・公式URLで既掲載。",
+              "existing_event_id": "evt-w50d11-hyogo-science-1999"
             },
             {
               "title": "第29回 鉄道模型とあそぼう",
-              "disposition": "added",
-              "event_id": "evt-w50bf3-1450-model-railways"
+              "disposition": "duplicate",
+              "reason": "公式案内を今回再取得。現行Productに同じ会場・開始日・公式URLで既掲載。",
+              "existing_event_id": "evt-w50d11-hyogo-science-2009"
             },
             {
               "title": "絵本と、ベビーと、プラネタリウムと。",
-              "disposition": "added",
-              "event_id": "evt-w50bf3-1450-baby-books"
+              "disposition": "duplicate",
+              "reason": "公式案内を今回再取得。現行Productに同じ会場・開始日・公式URLで既掲載。",
+              "existing_event_id": "evt-w50d11-hyogo-science-2022"
             },
             {
               "title": "星兄プラネタリウムショー ～冬と春の星空～",
-              "disposition": "added",
-              "event_id": "evt-w50bf3-1450-hoshinii"
+              "disposition": "duplicate",
+              "reason": "公式案内を今回再取得。現行Productに同じ会場・開始日・公式URLで既掲載。",
+              "existing_event_id": "evt-w50d11-hyogo-science-2024"
             },
             {
               "title": "産業用ロボット操作体験ツアー",
-              "disposition": "added",
-              "event_id": "evt-w50bf3-1450-industrial-robot"
+              "disposition": "duplicate",
+              "reason": "公式案内を今回再取得。現行Productに同じ会場・開始日・公式URLで既掲載。",
+              "existing_event_id": "evt-w50d11-hyogo-science-1621"
             },
             {
               "title": "回って実験！スパークポッド体験",
@@ -1537,7 +1542,7 @@
           "checked_at": "2026-12-11T12:04:38.505855+00:00",
           "status": 200,
           "cadence_surface": true,
-          "published_event_ids": "evt-w50bf3-472-museum-new-year evt-w50bf3-472-fire-history evt-w50bf3-472-ancient-mirror evt-w50bf3-472-heian-costume"
+          "published_event_ids": "evt-w50bf3-472-fire-history evt-w50bf3-472-ancient-mirror evt-w50bf3-472-heian-costume"
         },
         {
           "url": "https://saitama-rekimin.spec.ed.jp/",
@@ -1720,8 +1725,9 @@
           "candidates": [
             {
               "title": "博物館でお正月",
-              "disposition": "added",
-              "event_id": "evt-w50bf3-472-museum-new-year"
+              "disposition": "duplicate",
+              "reason": "公式案内を今回再取得。現行Productに同じ会場・開始日・公式URLで既掲載。",
+              "existing_event_id": "evt-w50d10-saitama-rekimin-new-year"
             },
             {
               "title": "昔のくらしを知る 火おこし体験",
@@ -2479,7 +2485,7 @@
           "checked_at": "2026-12-11T11:52:43.654391+00:00",
           "status": 200,
           "cadence_surface": true,
-          "published_event_ids": "evt-w50bf3-3751-bamboo-lantern evt-w50bf3-3751-winter-village evt-w50bf3-3751-flower-ornaments evt-w50bf3-3751-shimenawa-flowers evt-w50bf3-3751-new-year-arrangement evt-w50bf3-3751-tokaichi"
+          "published_event_ids": "evt-w50bf3-3751-bamboo-lantern evt-w50bf3-3751-flower-ornaments evt-w50bf3-3751-shimenawa-flowers evt-w50bf3-3751-new-year-arrangement"
         },
         {
           "url": "https://fumotto.jp/event/202612_takeakari/",
@@ -2603,8 +2609,9 @@
             },
             {
               "title": "fumotto WINTER VILLAGE2026",
-              "disposition": "added",
-              "event_id": "evt-w50bf3-3751-winter-village"
+              "disposition": "duplicate",
+              "reason": "公式案内を今回再取得。現行Productに同じ会場・開始日・公式URLで既掲載。",
+              "existing_event_id": "evt-w50d8-yamanashi-fumotto-winter-village"
             },
             {
               "title": "プリザーブドフラワーの展示会",
@@ -2623,8 +2630,9 @@
             },
             {
               "title": "fumotto十日市2027",
-              "disposition": "added",
-              "event_id": "evt-w50bf3-3751-tokaichi"
+              "disposition": "duplicate",
+              "reason": "公式案内を今回再取得。現行Productに同じ会場・開始日・公式URLで既掲載。",
+              "existing_event_id": "evt-w50d8-yamanashi-fumotto-tokaichi-market"
             },
             {
               "title": "Merry クリスもっとの点灯式・サンタパスポート",
