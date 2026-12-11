@@ -29,6 +29,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body:has([data-visit-memory-screen]) [data-mobile-seasonal-navigation] {
+  display: none;
+}
+
 /* Seasonal navigation is fail-closed. The beforeInteractive guard enables it
    before first paint only while the shared JST interval is active. */
 [data-seasonal-hub="summer-2026"] {

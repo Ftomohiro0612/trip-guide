@@ -323,7 +323,7 @@ export default async function FacilityVisitHistoryPage({
           supabase
             .from("visit_children")
             .select(
-              "id, visit_id, child_id, child_age_at_visit, satisfaction, interest_other_note, behavior_other_note, child_diary, children(nickname, birth_year, birth_month, avatar_url), visit_child_tags(tag_id, reaction_tags(label))",
+              "id, visit_id, child_id, child_age_at_visit, satisfaction, interest_other_note, behavior_other_note, child_diary, children(nickname, birth_year, birth_month, avatar_url), visit_child_tags(tag_id, reaction_tags(label, tag_type))",
             )
             .in("visit_id", visitIds),
           PHOTO_UPLOAD_ENABLED

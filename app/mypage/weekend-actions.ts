@@ -1,7 +1,7 @@
 "use server";
 
 import { prefectures } from "@/lib/facilities";
-import { RECOMMENDED_FOR_TAG_META } from "@/lib/recommended-tags";
+import { recordInterestLabel } from "@/lib/recommended-tags";
 import { createClient } from "@/lib/supabase/server";
 import { parseWeekendConditions } from "@/lib/weekend-conditions";
 import { buildWeekendProposal, weekendPlaces } from "@/lib/weekend-server";
@@ -35,8 +35,9 @@ function parseFamily(value: unknown) {
     const likes = [];
     for (const interest of interests) {
       const { id, count } = (interest ?? {}) as Record<string, unknown>;
-      if (typeof id !== "string" || !Object.hasOwn(RECOMMENDED_FOR_TAG_META, id) || !integer(count, 1, 100000)) return null;
-      likes.push({ id, count, label: RECOMMENDED_FOR_TAG_META[id as keyof typeof RECOMMENDED_FOR_TAG_META].label });
+      if (typeof id !== "string" || !integer(count, 1, 100000)) return null;
+      const label = recordInterestLabel(id);
+      if (label) likes.push({ id, count, label });
     }
     parsed.push({ id: String(index), nickname: `{{c${index}}}`, birthYear, birthMonth, interests: likes });
   }

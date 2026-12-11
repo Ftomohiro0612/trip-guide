@@ -10,6 +10,9 @@ import {
 } from "react";
 import { createClient } from "@/lib/supabase/client";
 
+import { loadDayPhotoSlots, registerVisitPhotos } from "./photo-actions";
+import { DAILY_PHOTO_LIMIT_MESSAGE, photoCaptureTime } from "@/lib/visit-photo-days";
+
 const BUCKET = "visit-photos";
 export const MAX_PHOTOS_PER_VISIT = 2;
 const MAIN_MAX_EDGE = 1600;
@@ -65,6 +68,8 @@ export type VisitPhotoUploaderHandle = {
 
 type VisitPhotoUploaderProps = {
   initialExistingCount: number;
+  visitedOn: string;
+  visitId?: string;
   disabled?: boolean;
   onBusyChange?: (busy: boolean) => void;
 };
@@ -105,60 +110,30 @@ function readAscii(view: DataView, offset: number, length: number): string {
   return value;
 }
 
-function normalizeExifDate(value: string | null): string | null {
-  if (!value) return null;
-  const match = value.match(/^(\d{4}):(\d{2}):(\d{2})[ T]/);
-  if (!match) return null;
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = Number(match[3]);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  if (
-    date.getUTCFullYear() !== year ||
-    date.getUTCMonth() !== month - 1 ||
-    date.getUTCDate() !== day
-  ) {
-    return null;
-  }
-  return `${match[1]}-${match[2]}-${match[3]}`;
-}
-
-function parseExifDateFromIfd(
+function readExifTimeTags(
   view: DataView,
   tiffStart: number,
   tiffEnd: number,
   ifdOffset: number,
   littleEndian: boolean,
   tags: number[],
-): string | null {
-  if (ifdOffset < tiffStart || ifdOffset + 2 > tiffEnd) return null;
+) {
+  const values = new Map<number, string>();
+  if (ifdOffset < tiffStart || ifdOffset + 2 > tiffEnd) return values;
   const entryCount = view.getUint16(ifdOffset, littleEndian);
   const entriesStart = ifdOffset + 2;
-  const entriesEnd = entriesStart + entryCount * 12;
-  if (entriesEnd > tiffEnd) return null;
+  if (entriesStart + entryCount * 12 > tiffEnd) return values;
 
   for (let index = 0; index < entryCount; index += 1) {
     const entryOffset = entriesStart + index * 12;
     const tag = view.getUint16(entryOffset, littleEndian);
     if (!tags.includes(tag)) continue;
-
-    const type = view.getUint16(entryOffset + 2, littleEndian);
     const count = view.getUint32(entryOffset + 4, littleEndian);
-    if (type !== 2 || count === 0) continue;
-
-    const valueOffset =
-      count <= 4
-        ? entryOffset + 8
-        : tiffStart + view.getUint32(entryOffset + 8, littleEndian);
-    if (valueOffset < tiffStart || valueOffset + count > tiffEnd) continue;
-
-    const date = normalizeExifDate(
-      readAscii(view, valueOffset, count).replace(/\0+$/, ""),
-    );
-    if (date) return date;
+    if (view.getUint16(entryOffset + 2, littleEndian) !== 2 || !count) continue;
+    const value = readAsciiEntryValue(view, tiffStart, tiffEnd, entryOffset, count, littleEndian);
+    if (value) values.set(tag, value);
   }
-
-  return null;
+  return values;
 }
 
 function readIfdPointer(
@@ -371,46 +346,32 @@ function parseGpsFromIfd(
   return { latitude: signedLatitude, longitude: signedLongitude };
 }
 
-function parseTiffForTakenOn(
+function parseTiffForCaptureTime(
   view: DataView,
   tiffStart: number,
   tiffEnd: number,
-): string | null {
+): ReturnType<typeof photoCaptureTime> {
   const endian = readAscii(view, tiffStart, 2);
   const littleEndian = endian === "II";
   if (!littleEndian && endian !== "MM") return null;
   if (view.getUint16(tiffStart + 2, littleEndian) !== 42) return null;
 
   const firstIfdOffset = tiffStart + view.getUint32(tiffStart + 4, littleEndian);
-  const exifIfdOffset = readIfdPointer(
-    view,
-    tiffStart,
-    tiffEnd,
-    firstIfdOffset,
-    littleEndian,
-    0x8769,
-  );
-
+  const exifIfdOffset = readIfdPointer(view, tiffStart, tiffEnd, firstIfdOffset, littleEndian, 0x8769);
   if (exifIfdOffset) {
-    const exifDate = parseExifDateFromIfd(
-      view,
-      tiffStart,
-      tiffEnd,
-      exifIfdOffset,
-      littleEndian,
-      [0x9003, 0x9004],
-    );
-    if (exifDate) return exifDate;
+    const values = readExifTimeTags(view, tiffStart, tiffEnd, exifIfdOffset, littleEndian,
+      [0x9003, 0x9004, 0x9010, 0x9011, 0x9012]);
+    const captured = photoCaptureTime(values.get(0x9003) ?? "", values.get(0x9011))
+      ?? photoCaptureTime(values.get(0x9004) ?? "", values.get(0x9012));
+    if (captured) return captured;
+    const fallback = readExifTimeTags(view, tiffStart, tiffEnd, firstIfdOffset, littleEndian, [0x0132, 0x9003]);
+    return photoCaptureTime(fallback.get(0x9003) ?? "", values.get(0x9011))
+      ?? photoCaptureTime(fallback.get(0x0132) ?? "", values.get(0x9010));
   }
 
-  return parseExifDateFromIfd(
-    view,
-    tiffStart,
-    tiffEnd,
-    firstIfdOffset,
-    littleEndian,
-    [0x0132],
-  );
+  const fallback = readExifTimeTags(view, tiffStart, tiffEnd, firstIfdOffset, littleEndian, [0x0132, 0x9003, 0x9011]);
+  return photoCaptureTime(fallback.get(0x9003) ?? "", fallback.get(0x9011))
+    ?? photoCaptureTime(fallback.get(0x0132) ?? "");
 }
 
 function parseTiffForGps(
@@ -436,7 +397,7 @@ function parseTiffForGps(
   return parseGpsFromIfd(view, tiffStart, tiffEnd, gpsIfdOffset, littleEndian);
 }
 
-function parseJpegTakenOn(buffer: ArrayBuffer): string | null {
+function parseJpegCaptureTime(buffer: ArrayBuffer): ReturnType<typeof photoCaptureTime> {
   const view = new DataView(buffer);
   if (view.byteLength < 4 || view.getUint16(0, false) !== 0xffd8) return null;
 
@@ -472,7 +433,7 @@ function parseJpegTakenOn(buffer: ArrayBuffer): string | null {
       segmentLength >= 8 &&
       readAscii(view, segmentStart, 6) === "Exif\0\0"
     ) {
-      return parseTiffForTakenOn(view, segmentStart + 6, segmentEnd);
+      return parseTiffForCaptureTime(view, segmentStart + 6, segmentEnd);
     }
 
     offset = segmentEnd;
@@ -526,7 +487,7 @@ function parseJpegGps(buffer: ArrayBuffer): GpsCoordinates | null {
   return null;
 }
 
-export async function readTakenOn(file: File): Promise<string | null> {
+export async function readPhotoCaptureTime(file: File) {
   if (
     file.type !== "image/jpeg" &&
     !/\.(jpe?g)$/i.test(file.name)
@@ -536,7 +497,7 @@ export async function readTakenOn(file: File): Promise<string | null> {
 
   try {
     const header = await file.slice(0, 512 * 1024).arrayBuffer();
-    return parseJpegTakenOn(header);
+    return parseJpegCaptureTime(header);
   } catch {
     return null;
   }
@@ -668,67 +629,60 @@ async function processPhoto(file: File): Promise<ProcessedPhoto> {
   }
 }
 
-export async function uploadPhoto({
-  file,
-  takenOn,
-  visitId,
-  userId,
-  sortOrder,
+export async function createPhotoPreview(file: File) {
+  const image = await loadImage(file);
+  const { canvas } = renderCanvas(image, THUMB_MAX_EDGE);
+  try {
+    const blob = await canvasToBlob(canvas, "image/jpeg", JPEG_QUALITY);
+    if (!blob) throw new Error("写真を表示できませんでした。");
+    return URL.createObjectURL(blob);
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}
+
+export async function uploadVisitPhotos({
+  photos, visitId, userId, startOrder,
 }: {
-  file: File;
-  takenOn: string | null;
+  photos: { file: File; takenOn: string | null }[];
   visitId: string;
   userId: string;
-  sortOrder: number;
+  startOrder: number;
 }) {
   const supabase = createClient();
-  const processed = await processPhoto(file);
-  const photoId = crypto.randomUUID();
-  const storagePath = `${userId}/${visitId}/${photoId}.${processed.format.extension}`;
-  const thumbPath = `${userId}/${visitId}/${photoId}_thumb.${processed.format.extension}`;
   const uploadedPaths: string[] = [];
+  const uploaded = [];
 
   try {
-    const { error: bodyUploadError } = await supabase.storage
-      .from(BUCKET)
-      .upload(storagePath, processed.bodyBlob, {
-        contentType: processed.format.mimeType,
-        upsert: false,
+    // Process one source image at a time, including its full-size decode.
+    for (const [index, photo] of photos.entries()) {
+      const processed = await processPhoto(photo.file);
+      const id = crypto.randomUUID();
+      const extension = processed.format.extension;
+      const prefix = `${userId}/${visitId}/${id}`;
+      for (const [path, blob] of [
+        [`${prefix}.${extension}`, processed.bodyBlob],
+        [`${prefix}_thumb.${extension}`, processed.thumbBlob],
+      ] as const) {
+        const { error } = await supabase.storage.from(BUCKET).upload(path, blob, {
+          contentType: processed.format.mimeType, upsert: false,
+        });
+        if (error) throw error;
+        uploadedPaths.push(path);
+      }
+      uploaded.push({
+        id, extension, width: processed.width, height: processed.height,
+        bytes: processed.bytes, takenOn: photo.takenOn, sortOrder: startOrder + index,
       });
-    if (bodyUploadError) throw bodyUploadError;
-    uploadedPaths.push(storagePath);
+    }
 
-    const { error: thumbUploadError } = await supabase.storage
-      .from(BUCKET)
-      .upload(thumbPath, processed.thumbBlob, {
-        contentType: processed.format.mimeType,
-        upsert: false,
-      });
-    if (thumbUploadError) throw thumbUploadError;
-    uploadedPaths.push(thumbPath);
-
-    const { error: insertError } = await supabase.from("visit_photos").insert({
-      visit_id: visitId,
-      user_id: userId,
-      storage_path: storagePath,
-      thumb_path: thumbPath,
-      width: processed.width,
-      height: processed.height,
-      bytes: processed.bytes,
-      taken_on: takenOn,
-      sort_order: sortOrder,
-    });
-    if (insertError) throw insertError;
+    const result = await registerVisitPhotos(visitId, uploaded);
+    if (result.error) throw new Error(result.error);
   } catch (error) {
     if (uploadedPaths.length > 0) {
-      const { error: rollbackError } = await supabase.storage
-        .from(BUCKET)
-        .remove(uploadedPaths);
-      if (rollbackError) {
-        throw new Error(
-          `${toErrorMessage(error)} Storageロールバックにも失敗しました: ${rollbackError.message}`,
-        );
-      }
+      const { error: rollbackError } = await supabase.storage.from(BUCKET).remove(uploadedPaths);
+      if (rollbackError) throw new Error(`${toErrorMessage(error)} 写真の後片付けにも失敗しました。`);
     }
     throw error;
   }
@@ -738,7 +692,7 @@ const VisitPhotoUploader = forwardRef<
   VisitPhotoUploaderHandle,
   VisitPhotoUploaderProps
 >(function VisitPhotoUploader(
-  { initialExistingCount, disabled = false, onBusyChange },
+  { initialExistingCount, visitedOn, visitId, disabled = false, onBusyChange },
   ref,
 ) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -749,10 +703,23 @@ const VisitPhotoUploader = forwardRef<
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const remainingSlots = Math.max(
-    0,
-    MAX_PHOTOS_PER_VISIT - existingCount - selectedPhotos.length,
-  );
+  const [dayAvailability, setDayAvailability] = useState<{
+    date: string; slots?: number; error?: string;
+  } | null>(null);
+  const availability = dayAvailability?.date === visitedOn ? dayAvailability : null;
+  const openSlots = Math.max(0, (availability?.slots ?? 0) - existingCount);
+  const remainingSlots = Math.max(0, openSlots - selectedPhotos.length);
+
+  useEffect(() => {
+    if (!visitedOn) return;
+    let active = true;
+    loadDayPhotoSlots(visitedOn, visitId).then((result) => {
+      if (active) setDayAvailability({ date: visitedOn, ...result });
+    }).catch(() => {
+      if (active) setDayAvailability({ date: visitedOn, error: "この日の写真を確認できませんでした。" });
+    });
+    return () => { active = false; };
+  }, [visitedOn, visitId, initialExistingCount]);
   const busy = preparing || uploading;
 
   useEffect(() => {
@@ -789,32 +756,13 @@ const VisitPhotoUploader = forwardRef<
     });
   }
 
-  function removeUploadedSelections(localIds: string[]) {
-    const uploaded = new Set(localIds);
-    setSelectedPhotos((current) => {
-      const remaining: SelectedPhoto[] = [];
-      current.forEach((photo) => {
-        if (uploaded.has(photo.localId)) {
-          URL.revokeObjectURL(photo.previewUrl);
-        } else {
-          remaining.push(photo);
-        }
-      });
-      return remaining;
-    });
-  }
-
   async function handleFileInputChange(event: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
     event.target.value = "";
     if (files.length === 0 || preparing || uploading) return;
 
-    const openSlots = Math.max(
-      0,
-      MAX_PHOTOS_PER_VISIT - existingCount - selectedPhotos.length,
-    );
-    if (openSlots <= 0) {
-      setError("無料プランは1回のおでかけにつき2枚までです。");
+    if (remainingSlots <= 0) {
+      setError(DAILY_PHOTO_LIMIT_MESSAGE);
       return;
     }
 
@@ -825,8 +773,8 @@ const VisitPhotoUploader = forwardRef<
 
     try {
       for (const file of files) {
-        if (accepted.length >= openSlots) {
-          errors.push("無料プランは1回のおでかけにつき2枚までです。");
+        if (accepted.length >= remainingSlots) {
+          errors.push(DAILY_PHOTO_LIMIT_MESSAGE);
           continue;
         }
 
@@ -836,7 +784,7 @@ const VisitPhotoUploader = forwardRef<
           continue;
         }
 
-        const takenOn = await readTakenOn(file);
+        const takenOn = (await readPhotoCaptureTime(file))?.date ?? null;
         accepted.push({
           localId: crypto.randomUUID(),
           file,
@@ -875,15 +823,14 @@ const VisitPhotoUploader = forwardRef<
         if (selectedPhotos.length === 0) {
           return { ok: true, uploadedCount: 0 };
         }
-        if (selectedPhotos.length > MAX_PHOTOS_PER_VISIT - existingCount) {
-          const message = "無料プランは1回のおでかけにつき2枚までです。";
+        if (selectedPhotos.length > openSlots) {
+          const message = DAILY_PHOTO_LIMIT_MESSAGE;
           setError(message);
           return { ok: false, error: message };
         }
 
         setUploading(true);
         setError(null);
-        const uploadedLocalIds: string[] = [];
 
         try {
           const supabase = createClient();
@@ -896,25 +843,11 @@ const VisitPhotoUploader = forwardRef<
             throw new Error("ログインが必要です。");
           }
 
-          for (const [index, photo] of selectedPhotos.entries()) {
-            await uploadPhoto({
-              file: photo.file,
-              takenOn: photo.takenOn,
-              visitId,
-              userId: user.id,
-              sortOrder: existingCount + index,
-            });
-            uploadedLocalIds.push(photo.localId);
-          }
-
-          removeUploadedSelections(uploadedLocalIds);
-          setExistingCount((current) => current + uploadedLocalIds.length);
-          return { ok: true, uploadedCount: uploadedLocalIds.length };
+          await uploadVisitPhotos({ photos: selectedPhotos, visitId, userId: user.id, startOrder: existingCount });
+          clearSelected();
+          setExistingCount((current) => current + selectedPhotos.length);
+          return { ok: true, uploadedCount: selectedPhotos.length };
         } catch (caughtError) {
-          if (uploadedLocalIds.length > 0) {
-            removeUploadedSelections(uploadedLocalIds);
-            setExistingCount((current) => current + uploadedLocalIds.length);
-          }
           const message = toErrorMessage(caughtError);
           setError(message);
           return { ok: false, error: message };
@@ -930,7 +863,7 @@ const VisitPhotoUploader = forwardRef<
         return selectedRef.current.length;
       },
     }),
-    [existingCount, preparing, selectedPhotos],
+    [existingCount, openSlots, preparing, selectedPhotos],
   );
 
   return (
@@ -938,7 +871,7 @@ const VisitPhotoUploader = forwardRef<
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs font-bold text-slate-600">
-            写真（あと{remainingSlots}枚）
+            写真は1日2枚まで
           </p>
           <p className="mt-1 text-xs leading-relaxed text-slate-400">
             位置情報などのメタデータはアップロード前に削除されます。
@@ -995,11 +928,15 @@ const VisitPhotoUploader = forwardRef<
         </div>
       )}
 
-      {remainingSlots <= 0 && (
-        <p className="text-xs text-slate-500">
-          無料プランは1回のおでかけにつき2枚までです。
+      {visitedOn && !availability && <p className="text-xs text-slate-500">この日の写真を確認しています...</p>}
+      {availability?.error && <p className="text-xs text-red-600">{availability.error}</p>}
+      {availability?.slots !== undefined && (openSlots === 0 || existingCount > 0 || availability.slots < 2) && (
+        <p className="text-xs text-slate-600">
+          {openSlots === 0 ? "この日は写真を追加できません。" : `この日はあと${openSlots}枚`}
         </p>
       )}
+      {selectedPhotos.length > openSlots && availability?.slots !== undefined &&
+        <p role="alert" className="text-xs text-red-600">この日付に収まるように、選んだ写真を外してください。</p>}
 
       {uploading && (
         <p className="text-xs font-medium text-slate-500">
