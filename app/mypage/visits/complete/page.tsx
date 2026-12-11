@@ -149,19 +149,42 @@ export default function VisitCompletePage() {
 
 function MemoryCard({ memory }: { memory: LoadedCompletion["memoryPreviews"][number] }) {
   const strip = useRef<HTMLDivElement>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const didSwipe = useRef(false);
   const [index, setIndex] = useState(0);
   const detailHref = `/mypage/visits/${memory.visitId}?from=complete`;
   const count = memory.photoUrls.length;
   function goTo(next: number) {
     const gallery = strip.current;
-    if (gallery) gallery.scrollTo({ left: gallery.clientWidth * next, behavior: "smooth" });
+    const slide = Math.max(0, Math.min(next, count - 1));
+    if (gallery) gallery.scrollTo({ left: gallery.clientWidth * slide, behavior: "smooth" });
   }
   return <article className="w-full overflow-hidden rounded-3xl bg-slate-900 text-left text-white shadow-lg">
     {count ? <>
       <div ref={strip} onScroll={(event) => {
         const gallery = event.currentTarget;
         if (gallery.clientWidth) setIndex(Math.round(gallery.scrollLeft / gallery.clientWidth));
-      }} aria-label="思い出の写真" className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain bg-black [scrollbar-width:none]">
+      }} onPointerDown={() => { didSwipe.current = false; }}
+        onTouchStart={(event) => {
+          const touch = event.touches[0];
+          touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+        }}
+        onTouchCancel={() => { touchStart.current = null; }}
+        onTouchEnd={(event) => {
+          const start = touchStart.current;
+          const end = event.changedTouches[0];
+          touchStart.current = null;
+          if (!start || !end || count < 2) return;
+          const x = end.clientX - start.x;
+          const y = end.clientY - start.y;
+          if (Math.abs(x) < 48 || Math.abs(x) <= Math.abs(y)) return;
+          didSwipe.current = true;
+          goTo(index + (x < 0 ? 1 : -1));
+        }}
+        onClickCapture={(event) => {
+          if (didSwipe.current && event.detail > 0) event.preventDefault();
+        }}
+        aria-label="思い出の写真" className="flex touch-pan-y touch-pinch-zoom snap-x snap-mandatory overflow-x-auto overscroll-x-contain bg-black [scrollbar-width:none]">
         {memory.photoUrls.map((url, photoIndex) => (
           <Link key={url} href={detailHref} prefetch={false}
             aria-label={`写真${photoIndex + 1}から${memory.facilityName}の記録を開く`}
