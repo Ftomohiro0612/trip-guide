@@ -86,7 +86,7 @@ async function readRuntimeJson(env, requestUrl, path) {
   return response.json();
 }
 
-async function ensureRuntimeCanon(env, requestUrl) {
+async function ensureRuntimeCanon(env, ctx, requestUrl) {
   if (globalThis.__MEMORIP_RUNTIME_CANON__) return;
 
   if (!runtimeCanonPromise) {
@@ -131,13 +131,19 @@ async function ensureRuntimeCanon(env, requestUrl) {
         },
         ...Object.fromEntries(datasetEntries),
       };
-    })().catch((error) => {
-      runtimeCanonPromise = undefined;
-      throw error;
-    });
+    })();
+
+    // The asset reads belong to the request that started them. Keep that
+    // context alive if a browser cancels its prefetch while others still wait.
+    ctx.waitUntil(runtimeCanonPromise);
   }
 
-  await runtimeCanonPromise;
+  const pending = runtimeCanonPromise;
+  try {
+    await pending;
+  } finally {
+    if (runtimeCanonPromise === pending) runtimeCanonPromise = undefined;
+  }
 }
 
 const worker = {
@@ -177,7 +183,7 @@ const worker = {
       if (reqOrResp instanceof Response) return reqOrResp;
 
       if (requestNeedsRuntimeCanon(url.pathname)) {
-        await ensureRuntimeCanon(env, request.url);
+        await ensureRuntimeCanon(env, ctx, request.url);
       }
       // @ts-expect-error: Resolved by the Wrangler build
       const { handler } = await import("./server-functions/default/handler.mjs");
