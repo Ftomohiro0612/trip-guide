@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   compareEventListOrder,
+  formatEventCardTime,
+  formatUpcomingEventDates,
   getEventLastDate,
   getNextEventDate,
   getTokyoDateString,
@@ -19,6 +21,39 @@ const baseEvent = {
   start_date: "2026-10-17",
   status: "scheduled",
 };
+
+test("mypage formats single dates and cross-year ranges without repeating a day", () => {
+  assert.equal(formatUpcomingEventDates({
+    start_date: "2026-12-13", end_date: "2026-12-13",
+  }, "2026-12-11"), "12/13(日)");
+  assert.equal(formatUpcomingEventDates({
+    start_date: "2026-12-12", end_date: "2027-01-11",
+  }, "2026-12-13"), "12/12(土)〜1/11(月)");
+});
+
+test("mypage time drops only a duplicate single-day date", () => {
+  const event = {
+    start_date: "2026-12-12", end_date: "2026-12-12",
+    time_label: "2026年12月12日（土） 11：00〜11：40（開場10：45）",
+  };
+  assert.equal(formatEventCardTime(event), "11：00〜11：40（開場10：45）");
+  assert.equal(formatEventCardTime({ ...event, end_date: "2026-12-13" }), event.time_label);
+  assert.equal(formatEventCardTime({ ...event, start_date: "2026-12-13", end_date: null }), event.time_label);
+});
+
+test("mypage shows the nearest three unique upcoming dates at Tokyo midnight", () => {
+  const event = {
+    start_date: "2026-12-05",
+    end_date: "2026-12-26",
+    occurrence_dates: ["2026-12-26", "2026-12-12", "2026-12-19", "2026-12-13",
+      "2026-12-25", "2026-12-05", "2026-12-13"],
+  };
+  assert.equal(formatUpcomingEventDates(event, new Date("2026-12-13T14:59:59Z")),
+    "12/13(日)・12/19(土)・12/25(金) ほか 1日");
+  assert.equal(formatUpcomingEventDates(event, new Date("2026-12-13T15:00:00Z")),
+    "12/19(土)・12/25(金)・12/26(土)");
+  assert.equal(formatUpcomingEventDates(event, "2026-12-27"), null);
+});
 
 test("Asia/Tokyo date does not depend on the runtime time zone", () => {
   assert.equal(

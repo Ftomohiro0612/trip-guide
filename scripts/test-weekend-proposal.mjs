@@ -103,18 +103,18 @@ test("each sibling must fit and explicit occurrence dates control weekend dates"
     event("no-occurrence", { end_date: sunday, occurrence_dates: ["2026-12-11"] }),
     event("wrong-area", { prefecture: "osaka" }),
   ]);
-  assert.deepEqual(picks.map(({ reference }) => reference), ["sunday-only", "unclear"]);
-  assert.deepEqual(picks[0].dates, [sunday]);
-  assert.deepEqual(picks[0].participation, [
+  assert.deepEqual(picks.map(({ reference }) => reference), ["unclear", "sunday-only"]);
+  assert.deepEqual(picks[1].dates, [sunday]);
+  assert.deepEqual(picks[1].participation, [
     { nickname: "A", age: 3, fits: true }, { nickname: "B", age: 8, fits: true },
   ]);
-  assert.ok(picks[1].participation.every(({ fits }) => fits === null));
+  assert.ok(picks[0].participation.every(({ fits }) => fits === null));
   assert.deepEqual(choose([event("saturday-only")], [], { now: new Date("2026-12-13T23:59:00+09:00") }), []);
 });
 
-test("ranking prefers booking ease, strong appeal, interests, short runs, and stable ids", () => {
+test("ranking uses interests before booking, then appeal and short runs as applicable", () => {
   const refs = (events) => choose(events).map(({ reference }) => reference);
-  assert.deepEqual(refs([event("reserved", { reservation: "required", recommended_for_tags: ["space"] }), event("walk-in", { recommended_for_tags: ["science"] })]), ["walk-in", "reserved"]);
+  assert.deepEqual(refs([event("reserved", { reservation: "required", recommended_for_tags: ["space"] }), event("walk-in", { recommended_for_tags: ["science"] })]), ["reserved", "walk-in"]);
   // Something a child has a reason to want comes before something without one; the walk-in then backs it up.
   const wanted = choose([event("reserved", { reservation: "required", recommended_for_tags: ["space"] }), event("walk-in")]);
   assert.deepEqual(wanted.map(({ reference }) => reference), ["reserved", "walk-in"]);
@@ -127,16 +127,60 @@ test("ranking prefers booking ease, strong appeal, interests, short runs, and st
     event("space-a", { recommended_for_tags: ["space"] }),
   ]), ["space-a", "space-long"]);
   assert.deepEqual(refs([
-    event("craft", { recommended_for_tags: ["craft"] }),
+    event("craft", { recommended_for_tags: ["craft"], summary: "飾りを工作する。" }),
     event("space-z", { recommended_for_tags: ["space"] }),
     event("space-a", { recommended_for_tags: ["space"] }),
-  ]), ["space-a", "craft"]);
+  ]), ["craft", "space-a"]);
+});
+
+test("a child activity beats a free all-ages display and a past workshop is not an activity", () => {
+  const display = event("artisans", {
+    title: "宝飾の匠・技能五輪展", age_label: "子どもから大人まで",
+    summary: "職人の作品を紹介する企画展示。", is_free: true, recommended_for_tags: ["craft", "exhibition"],
+    start_date: "2026-10-31", end_date: "2027-03-01",
+  });
+  const priorWorkshop = event("prior", {
+    title: "巣箱展", summary: "10月の巣箱づくりワークショップ参加者の作品を展示。",
+    age_label: "親子・一般", recommended_for_tags: ["craft"],
+  });
+  const limitedWorkshop = event("limited", {
+    title: "クリスマス月間", start_date: "2026-12-01", end_date: "2026-12-25",
+    summary: "12月12・13日はマルシェ、一部日程には親子で楽しめる手作り体験があります。",
+    recommended_for_tags: ["craft", "experience"],
+  });
+  const activity = event("activity", {
+    title: "親子で体験する工作教室", age_label: "３歳から", reservation: "required",
+    summary: "飾りを工作する。", recommended_for_tags: ["craft"],
+  });
+  const picks = choose([display, priorWorkshop, limitedWorkshop, activity]);
+  assert.equal(picks[0].reference, "activity");
+  assert.ok(picks[0].reasons.includes("親子で体験"));
+  assert.ok(picks[0].reasons.includes("3歳から参加できる"));
+  for (const item of [display, priorWorkshop, limitedWorkshop]) {
+    const [fallback] = choose([item]);
+    assert.equal(fallback.judgement.childTarget, 0);
+    assert.equal(fallback.judgement.activity, null);
+    assert.ok(!weekendReasons(fallback.judgement, Infinity).includes("工作ができる"));
+  }
+});
+
+test("the youngest child's confirmed fit beats generic eligibility and compound minimums rule out younger children", () => {
+  const activity = { title: "親子で工作体験", summary: "飾りを工作する。" };
+  const picks = choose([
+    event("broad", { ...activity, age_label: "どなたでも", is_free: true }),
+    event("young-fit", { ...activity, age_label: "3〜8歳", reservation: "required" }),
+    event("older-only", { ...activity, age_label: "4歳～大人 ※小学2年生以下は保護者同伴" }),
+    event("school-only", { ...activity, age_label: "小学生以上で、保護者同伴" }),
+  ]);
+  assert.deepEqual(picks.map(({ reference }) => reference), ["young-fit", "broad"]);
+  assert.ok(picks[0].reasons.includes("3歳から参加できる"));
+  assert.ok(!picks[1].reasons.some((reason) => reason.includes("歳から")));
 });
 
 test("facility fallback checks area, closure and all siblings, and avoids duplicate venues", () => {
   const offered = [facility(1), facility(2, { closure_status: "temporarily_closed" }),
     facility(3, { target_age: "小学生以上" }), facility(4), facility(5), facility(6, { prefecture_id: "osaka" })];
-  const events = [event("first", { venue_name: "施設1" }), event("same-venue", { venue_name: "施設 1" }), event("unknown", { age_label: "親子" })];
+  const events = [event("first", { venue_name: "施設1" }), event("same-venue", { venue_name: "施設 1" }), event("unknown", { age_label: "年齢は公式で確認" })];
   assert.deepEqual(choose(events, offered, { rankedFacilities: [5, 4, 1] }).map(({ reference }) => reference), ["first", "facility-5"]);
   assert.deepEqual(choose([], offered).map(({ reference }) => reference), ["facility-1", "facility-4"]);
   assert.deepEqual(choose(events, offered, { areas: [] }), []);
@@ -186,13 +230,13 @@ const map = [
 ];
 const places = buildWeekendPlaceIndex(map);
 const mapEvents = [
-  event("harumi-sat-craft", { prefecture: "tokyo", facility_id: 101, recommended_for_tags: ["craft"], is_indoor: false, time_label: "10:00～12:00" }),
+  event("harumi-sat-craft", { prefecture: "tokyo", facility_id: 101, summary: "飾りを工作する。", recommended_for_tags: ["craft"], is_indoor: false, time_label: "10:00～12:00" }),
   event("ginza-sun-science", { prefecture: "tokyo", facility_id: 102, start_date: sunday, recommended_for_tags: ["science"], is_indoor: true, time_label: "9:30～17:00（入館16:30まで）" }),
   event("hachioji-both", { prefecture: "tokyo", facility_id: 103, end_date: sunday, recommended_for_tags: ["athletic"], reservation: "required" }),
   event("tokyo-unlocated", { prefecture: "tokyo", venue_name: "どこかの会場", recommended_for_tags: ["dinosaur"], end_date: sunday }),
-  event("fuji-sun-craft", { prefecture: "yamanashi", facility_id: 203, start_date: sunday, recommended_for_tags: ["craft"], is_indoor: true, is_free: true }),
+  event("fuji-sun-craft", { prefecture: "yamanashi", facility_id: 203, start_date: sunday, summary: "飾りを工作する。", recommended_for_tags: ["craft"], is_indoor: true, is_free: true }),
   event("fuji-sat-reserved", { prefecture: "yamanashi", facility_id: 202, recommended_for_tags: ["animal_contact"], reservation: "required", is_indoor: false }),
-  event("oshino-area", { prefecture: "yamanashi", venue_name: "忍野村民ふれあいホール", recommended_for_tags: ["character"], end_date: sunday, is_indoor: true }),
+  event("oshino-area", { prefecture: "yamanashi", venue_name: "忍野村民ふれあいホール", summary: "子ども向けの催し。", recommended_for_tags: ["character"], end_date: sunday, is_indoor: true }),
 ].map((view) => ({ ...view, prefectureLabel: { tokyo: "東京都", yamanashi: "山梨県" }[view.event.prefecture] }));
 const harumi = { prefecture: "tokyo", municipality: "中央区", radiusKm: 15 };
 const fuji = { prefecture: "yamanashi", municipality: "富士吉田市", radiusKm: 15 };
@@ -223,20 +267,21 @@ test("the starting place and the chosen days change the main pick, the backup an
 
   const tokyo = propose({ ...base, place: harumi });
   assert.deepEqual(titles(tokyo), ["harumi-sat-craft", "ginza-sun-science"]);
-  assert.deepEqual(tokyo.picks[0].reasons, ["土曜に開催", "中央区から約1km", "予約不要", "工作ができる"]);
+  assert.deepEqual(tokyo.picks[0].reasons, ["土曜に開催", "中央区から約1km", "工作ができる", "予約不要"]);
   assert.equal(tokyo.picks[1].role, "雨の日でも行ける屋内・日曜にも行ける");
   assert.equal(tokyo.unlocated, 1);
 
   const yamanashi = propose({ ...base, place: fuji });
-  assert.deepEqual(titles(yamanashi), ["fuji-sun-craft", "oshino-area"]);
-  assert.deepEqual(yamanashi.picks[0].reasons, ["日曜に開催", "富士吉田市から約1km", "予約不要", "工作ができる"]);
-  assert.ok(yamanashi.picks[1].reasons.includes("忍野村で開催"));
+  assert.deepEqual(titles(yamanashi), ["fuji-sun-craft", "fuji-sat-reserved"]);
+  assert.deepEqual(yamanashi.picks[0].reasons, ["日曜に開催", "富士吉田市から約1km", "工作ができる", "予約不要"]);
+  assert.ok(yamanashi.picks[1].role.includes("土曜にも行ける"));
   // Nothing from the registered prefecture, 100 km away, leaks into a Fuji weekend.
   assert.ok(listWeekendCandidates({ children: [young, older], areas: ["tokyo"], events: mapEvents, facilities: map, now, conditions: { ...base, place: fuji }, places })
     .candidates.every(({ pick }) => pick.facts.prefecture_label !== "東京都"));
 
   const saturday_ = propose({ ...base, place: fuji, days: "sat" });
-  assert.equal(titles(saturday_)[0], "oshino-area");
+  assert.equal(titles(saturday_)[0], "fuji-sat-reserved");
+  assert.ok(saturday_.picks.some(({ reasons }) => reasons.includes("忍野村で開催")));
   assert.ok(saturday_.picks.every(({ judgement }) => judgement.kind === "facility" || judgement.days.every((day) => day === saturday)));
   assert.deepEqual(propose({ ...base, place: fuji, days: "sun" }).picks[0].reasons.slice(0, 1), ["日曜に開催"]);
 
@@ -265,6 +310,8 @@ test("indoor and no-reservation are never dropped silently; hints say what to wi
   }
   // No reservation data exists for facilities, so they are not offered as "予約なし".
   assert.ok(propose({ ...base, noReservation: true }).picks.every(({ kind }) => kind === "event"));
+  assert.deepEqual(choose([event("weekday-only-walk-in", { reservation_label: "平日予約不要、土日祝のひろば利用は予約制" })],
+    [], { conditions: { ...base, noReservation: true } }), []);
   assert.ok(propose({ ...base, indoor: true }).picks.every(({ judgement }) => judgement.indoor));
   // Nothing matches: no picks, and the radius can be widened step by step.
   const none = propose({ ...base, place: { prefecture: "shizuoka", municipality: "御殿場市", radiusKm: 15 }, noReservation: true });
@@ -280,6 +327,7 @@ test("the backup is the candidate that covers what the main pick lacks", () => {
   assert.deepEqual(weekendComplements(outdoor, cover), ["rain", "booking", "other_day", "afternoon", "different"]);
   assert.deepEqual(weekendComplements(cover, outdoor), ["different"]);
   assert.equal(weekendBackupRole(outdoor, cover), "雨の日でも行ける屋内・予約なしで当日に決められる");
+  assert.equal(weekendBackupRole(cover, { ...cover, activity: { key: "drawing", label: "お絵かきができる" } }), "お絵かきができる");
   assert.equal(weekendBackupRole(cover, { ...cover, tags: ["science"] }), "条件に合う次の候補");
   assert.equal(weekendBackupRole(outdoor, { ...outdoor, kind: "facility", days: [], booking: "unknown", indoor: "rain_ok" }), "雨でも楽しめる・日時が決まっていない常設の施設");
   assert.equal(weekendAfternoonUntil("9:30～17:00（入館16:30まで）"), "17:00");
@@ -364,7 +412,10 @@ test("every reason on screen is true of the source data and is the reason used t
         else if ((match = /^(.+)の好きな「(.+)」$/u.exec(reason))) {
           const child = children.find(({ nickname }) => nickname === match[1]);
           assert.ok(child.interests.some(({ id }) => source.recommended_for_tags.includes(id)));
-        } else if (Object.values(phrase).includes(reason)) assert.ok(source.recommended_for_tags.some((tag) => phrase[tag] === reason));
+        } else if (reason === "親子向け") assert.equal(source.age_label, "親子");
+        else if (reason === "子ども向け") assert.equal(source.age_label, "3歳以上");
+        else if (reason === "3歳から参加できる") assert.ok(source.age_label === "3歳以上" && pick.participation.every(({ fits }) => fits === true));
+        else if (Object.values(phrase).includes(reason)) assert.ok(source.recommended_for_tags.some((tag) => phrase[tag] === reason));
         else if (reason === "屋内") assert.ok(pick.kind === "event" ? source.is_indoor === true : source.indoor_outdoor === "屋内");
         else if (reason === "雨でも楽しめる") assert.ok(pick.kind === "facility" && source.rain_friendly === "◎" && source.indoor_outdoor !== "屋外");
         else if (reason === "無料") assert.equal(source.is_free, true);
