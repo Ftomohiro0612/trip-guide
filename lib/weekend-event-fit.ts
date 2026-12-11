@@ -5,6 +5,7 @@ const CHILD = /親子|おやこ|子ども|こども|子供|キッズ|幼児|小�
 const CHILD_DESIGN = /(?:子ども|こども|子供|キッズ|幼児|小学生|未就学児)(?:たち)?(?:向け|のため|対象)|(?:子ども|こども|子供|キッズ|親子|おやこ)(?:教室|フェス|イベント|ワークショップ|コンサート|劇場)/u;
 const ACCESS_ONLY = /(?:子ども|こども|子供)から大人まで|(?:親子|家族)で(?:も)?(?:鑑賞|観覧|見学)(?:可能|可|できる)|(?:子ども|こども|子供)・家族向け。細かな対象年齢は公式に記載なし/gu;
 const PASSIVE = /展示|展覧会|作品展|原画展|写真展|企画展|特別展|美術展|名工|発表会|実演|鑑賞|講演|講座|トーク|式典|セレモニー|マーケット|マルシェ|フリマ|(?:ショー|公演)/u;
+const ACTIVITY_DAYS_UNSPECIFIED = /一部の日程|一部日程|日程限定|別日程|別日開催/u;
 
 const ACTIVITIES = [
   ["craft_kit", "工作キットで作れる", /工作キット.{0,20}(?:購入|制作|作る|作れ)/u],
@@ -29,8 +30,10 @@ const THEME_TAGS: readonly string[] = [
 export function weekendEventFit(event: Pick<EventItem, "title" | "summary" | "age_label" | "recommended_for_tags">) {
   const ageLabel = event.age_label?.normalize("NFKC").trim() ?? "";
   const content = [event.title, event.summary].filter(Boolean).join("。").normalize("NFKC");
-  const childText = (ageLabel + "。" + content).replace(ACCESS_ONLY, "");
-  const activitySentences = content.split(/[。！!？?]/u).filter((sentence) =>
+  // A programme can run all weekend while a hands-on activity has its own dates.
+  const weekendSentences = content.split(/[。！!？?]/u).filter((sentence) => !ACTIVITY_DAYS_UNSPECIFIED.test(sentence));
+  const childText = [ageLabel, ...weekendSentences].join("。").replace(ACCESS_ONLY, "");
+  const activitySentences = weekendSentences.filter((sentence) =>
     !/(?:ワークショップ|体験)(?:の)?(?:参加者|作品).*展示|会場[:：]|実演のみ|見学のみ/u.test(sentence));
   const activity = ACTIVITIES.find(([, , pattern]) => activitySentences.some((sentence) =>
     pattern.test(sentence) &&

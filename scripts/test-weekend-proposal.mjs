@@ -143,17 +143,23 @@ test("a child activity beats a free all-ages display and a past workshop is not 
     title: "巣箱展", summary: "10月の巣箱づくりワークショップ参加者の作品を展示。",
     age_label: "親子・一般", recommended_for_tags: ["craft"],
   });
+  const limitedWorkshop = event("limited", {
+    title: "クリスマス月間", start_date: "2026-12-01", end_date: "2026-12-25",
+    summary: "12月12・13日はマルシェ、一部日程には親子で楽しめる手作り体験があります。",
+    recommended_for_tags: ["craft", "experience"],
+  });
   const activity = event("activity", {
     title: "親子で体験する工作教室", age_label: "３歳から", reservation: "required",
     summary: "飾りを工作する。", recommended_for_tags: ["craft"],
   });
-  const picks = choose([display, priorWorkshop, activity]);
+  const picks = choose([display, priorWorkshop, limitedWorkshop, activity]);
   assert.equal(picks[0].reference, "activity");
   assert.ok(picks[0].reasons.includes("親子で体験"));
   assert.ok(picks[0].reasons.includes("3歳から参加できる"));
-  for (const item of [display, priorWorkshop]) {
+  for (const item of [display, priorWorkshop, limitedWorkshop]) {
     const [fallback] = choose([item]);
     assert.equal(fallback.judgement.childTarget, 0);
+    assert.equal(fallback.judgement.activity, null);
     assert.ok(!weekendReasons(fallback.judgement, Infinity).includes("工作ができる"));
   }
 });
