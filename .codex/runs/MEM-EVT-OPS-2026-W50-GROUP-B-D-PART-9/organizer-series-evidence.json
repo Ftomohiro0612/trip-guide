@@ -1,0 +1,459 @@
+{
+  "mission_id": "MEM-EVT-OPS-2026-W50-GROUP-B-D-PART-9",
+  "executed_in_this_mission": true,
+  "executed_at": "2026-12-11T04:00:02.530451+00:00",
+  "horizon_end_date": "2027-02-05",
+  "per_region": {
+    "okayama": {
+      "sources_checked": [
+        {
+          "url": "https://tomandjerry85exhibition.jp/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:00:03.880210+00:00",
+          "organizer_name": "トムとジェリー85周年記念展製作委員会",
+          "multi_venue_basis": "巡回展の全国の開催館・日程を告知",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://engi-st.net/kurashiki2026/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:00:03.784436+00:00",
+          "organizer_name": "倉敷市・おでかけ子ザメコラボ",
+          "multi_venue_basis": "美観地区と児島地区の6か所とアリオ倉敷の催事",
+          "cadence_surface": true
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://o-bunka.or.jp/kennnai/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:00:04.530293+00:00",
+          "organizer_name": "岡山県郷土文化財団",
+          "multi_venue_basis": "県内文化施設の複数館のイベント・会期を掲載",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://eejanaika-okayama.com/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:00:03.915486+00:00",
+          "organizer_name": "岡山市商店会連合会",
+          "multi_venue_basis": "市内複数商店街での催事を共同告知",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.sai-art.jp/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:00:04.081541+00:00",
+          "organizer_name": "瀬戸内産業芸術祭",
+          "multi_venue_basis": "複数市町・会場のプログラムを共同告知",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.city.okayama.jp/okayama-city-museum/0000084386.html",
+          "status": 200,
+          "checked_at": "2026-12-11T04:00:32.025390+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "candidates_found": 5,
+      "added": 0,
+      "duplicate_or_already_present": 3,
+      "hold": 1,
+      "stale_false": 1,
+      "dispositions": [
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "トムとジェリー85周年記念展 岡山会場",
+          "reason": "全国巡回ページと岡山会場公式で既存日程を確認",
+          "url": "https://tomandjerry85exhibition.jp/"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "おでかけ子ザメ 倉敷スタンプラリー",
+          "reason": "季節新着単位で採用済み。企画公式で6会場を確認",
+          "url": "https://engi-st.net/kurashiki2026/"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "アリオ倉敷 グリーティング",
+          "reason": "季節新着単位で採用済み。企画公式の撮影会時刻と会場詳細を反映",
+          "url": "https://engi-st.net/kurashiki2026/"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "stale_false",
+          "title": "備前岡山ええじゃないか2026大誓文払い",
+          "reason": "商店会の現行サイトは秋の催事。県観光一覧では当該開催終了",
+          "url": "https://eejanaika-okayama.com/"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "瀬戸内産業芸術祭",
+          "reason": "公式入口の静的応答には開催日・会場リストが無く、安全に取得できる現行プログラムは確認できず",
+          "url": "https://www.sai-art.jp/"
+        }
+      ]
+    },
+    "yamagata": {
+      "sources_checked": [
+        {
+          "url": "https://www.wyverns.jp/schedule/list/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:22:49.869239+00:00",
+          "organizer_name": "山形ワイヴァンズ",
+          "multi_venue_basis": "Bリーグクラブがホーム・アウェーの複数体育館の巡回日程を公表。",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50d9-yamagata-wyverns-hachioji-19 evt-w50d9-yamagata-wyverns-hachioji-20"
+        },
+        {
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/index.html",
+          "status": 200,
+          "checked_at": "2026-12-11T04:22:49.905904+00:00",
+          "organizer_name": "山形市文化スポーツ部",
+          "multi_venue_basis": "冬の芸術祭は山形市内の複数の公演・展示会場を集約。",
+          "host_shared_with_registry_reason": "市の会場横断主催事業一覧を使用。",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.kankou.yamagata.yamagata.jp/zao/winter/jyuhyofes_2026-2027/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:22:49.693472+00:00",
+          "organizer_name": "蔵王樹氷まつり協議会",
+          "multi_venue_basis": "温泉街、上の台ゲレンデ、大森ゲレンデなど複数会場の主催日程。",
+          "host_shared_with_registry_reason": "市観光協会による実行協議会の多会場特設ページ。",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/index.html",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:14.054504+00:00",
+          "organizer_name": "山形市文化スポーツ部",
+          "multi_venue_basis": "冬の芸術祭の公演・展示を山形市内の複数会場から集約。",
+          "host_shared_with_registry_reason": "市文化部署の複数会場の主催作品・公演案内。",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=1",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:49.959278+00:00",
+          "organizer_name": "山形ワイヴァンズ",
+          "multi_venue_basis": "クラブの複数会場試合日程。",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=2",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:50.134118+00:00",
+          "organizer_name": "山形ワイヴァンズ",
+          "multi_venue_basis": "クラブの複数会場試合日程。",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019007/index.html",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:48.624398+00:00",
+          "organizer_name": "山形市文化スポーツ部",
+          "multi_venue_basis": "複数会場で実施する冬の芸術祭の市公式案内。",
+          "host_shared_with_registry_reason": "市文化部署の多会場主催事業の一覧から直接リンク。",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019565.html",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:48.636377+00:00",
+          "organizer_name": "山形市文化スポーツ部",
+          "multi_venue_basis": "複数会場で実施する冬の芸術祭の市公式案内。",
+          "host_shared_with_registry_reason": "市文化部署の多会場主催事業の一覧から直接リンク。",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019561.html",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:48.659383+00:00",
+          "organizer_name": "山形市文化スポーツ部",
+          "multi_venue_basis": "複数会場で実施する冬の芸術祭の市公式案内。",
+          "host_shared_with_registry_reason": "市文化部署の多会場主催事業の一覧から直接リンク。",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019563.html",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:48.659577+00:00",
+          "organizer_name": "山形市文化スポーツ部",
+          "multi_venue_basis": "複数会場で実施する冬の芸術祭の市公式案内。",
+          "host_shared_with_registry_reason": "市文化部署の多会場主催事業の一覧から直接リンク。",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019913.html",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:49.169735+00:00",
+          "organizer_name": "山形市文化スポーツ部",
+          "multi_venue_basis": "複数会場で実施する冬の芸術祭の市公式案内。",
+          "host_shared_with_registry_reason": "市文化部署の多会場主催事業の一覧から直接リンク。",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019564.html",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:49.186312+00:00",
+          "organizer_name": "山形市文化スポーツ部",
+          "multi_venue_basis": "複数会場で実施する冬の芸術祭の市公式案内。",
+          "host_shared_with_registry_reason": "市文化部署の多会場主催事業の一覧から直接リンク。",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019562.html",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:49.177380+00:00",
+          "organizer_name": "山形市文化スポーツ部",
+          "multi_venue_basis": "複数会場で実施する冬の芸術祭の市公式案内。",
+          "host_shared_with_registry_reason": "市文化部署の多会場主催事業の一覧から直接リンク。",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019559.html",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:49.220308+00:00",
+          "organizer_name": "山形市文化スポーツ部",
+          "multi_venue_basis": "複数会場で実施する冬の芸術祭の市公式案内。",
+          "host_shared_with_registry_reason": "市文化部署の多会場主催事業の一覧から直接リンク。",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.wyverns.jp/lp/game_20261219_20261220/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:24:38.309406+00:00",
+          "organizer_name": "山形ワイヴァンズ",
+          "multi_venue_basis": "同クラブの複数会場試合日程からリンクした天童会場の試合案内。",
+          "cadence_role": "follow_through",
+          "published_event_ids": "evt-w50d9-yamagata-wyverns-hachioji-19 evt-w50d9-yamagata-wyverns-hachioji-20"
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://www.wyverns.jp/schedule/",
+          "status": 302,
+          "checked_at": "2026-12-11T04:22:49.869239+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.wyverns.jp/schedule/event/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:15.410701+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.wyverns.jp/schedule/calendar/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:17.444961+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.wyverns.jp/ticket_info_old/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:23:48.674825+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.wyverns.jp/ticket_schedule_new/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:24:12.313074+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.wyverns.jp/ticketprice01_new/",
+          "status": 200,
+          "checked_at": "2026-12-11T04:24:12.914353+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "candidates_found": 25,
+      "added": 2,
+      "duplicate_or_already_present": 5,
+      "hold": 9,
+      "stale_false": 9,
+      "dispositions": [
+        {
+          "source_type": "organizer",
+          "disposition": "stale_false",
+          "title": "山形ワイヴァンズ 対新潟 12月12日",
+          "reason": "アウェーの試合。会場は山形県外。",
+          "url": "https://www.wyverns.jp/schedule/list/"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "stale_false",
+          "title": "山形ワイヴァンズ 対新潟 12月13日",
+          "reason": "アウェーの試合。会場は山形県外。",
+          "url": "https://www.wyverns.jp/schedule/list/"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "山形ワイヴァンズ 対八王子 12月19日",
+          "reason": "クラブの会場別試合詳細・当日券の案内を確認。",
+          "url": "https://www.wyverns.jp/lp/game_20261219_20261220/"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "山形ワイヴァンズ 対八王子 12月20日",
+          "reason": "クラブの会場別試合詳細・当日券の案内を確認。",
+          "url": "https://www.wyverns.jp/lp/game_20261219_20261220/"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "stale_false",
+          "title": "山形ワイヴァンズ 対東京Z 1月20日",
+          "reason": "アウェーの試合。会場は山形県外。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=1"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "山形ワイヴァンズ 対福島 1月23日",
+          "reason": "クラブ日程に試合と会場あり。当該試合の一般チケット販売・参加状況の確定待ち。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=1"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "山形ワイヴァンズ 対福島 1月24日",
+          "reason": "クラブ日程に試合と会場あり。当該試合の一般チケット販売・参加状況の確定待ち。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=1"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "stale_false",
+          "title": "山形ワイヴァンズ 対越谷 1月30日",
+          "reason": "アウェーの試合。会場は山形県外。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=1"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "stale_false",
+          "title": "山形ワイヴァンズ 対越谷 1月31日",
+          "reason": "アウェーの試合。会場は山形県外。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=1"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "山形ワイヴァンズ 対青森 2月3日",
+          "reason": "クラブ日程に試合と会場あり。当該試合の一般チケット販売・参加状況の確定待ち。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=2"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "山形ワイヴァンズ 対岩手 2月6日",
+          "reason": "クラブ日程に試合と会場あり。当該試合の一般チケット販売・参加状況の確定待ち。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=2"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "山形ワイヴァンズ 対岩手 2月7日",
+          "reason": "クラブ日程に試合と会場あり。当該試合の一般チケット販売・参加状況の確定待ち。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=2"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "stale_false",
+          "title": "山形ワイヴァンズ 対岐阜 2月13日",
+          "reason": "アウェーの試合。会場は山形県外。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=2"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "stale_false",
+          "title": "山形ワイヴァンズ 対岐阜 2月14日",
+          "reason": "アウェーの試合。会場は山形県外。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=2"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "山形ワイヴァンズ 対香川 2月24日",
+          "reason": "クラブ日程に試合と会場あり。当該試合の一般チケット販売・参加状況の確定待ち。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=2"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "山形ワイヴァンズ 対越谷 2月27日",
+          "reason": "クラブ日程に試合と会場あり。当該試合の一般チケット販売・参加状況の確定待ち。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=2"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "山形ワイヴァンズ 対越谷 2月28日",
+          "reason": "クラブ日程に試合と会場あり。当該試合の一般チケット販売・参加状況の確定待ち。",
+          "url": "https://www.wyverns.jp/schedule/list/?year=2026&month=2"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "stale_false",
+          "title": "Horror Night December 冬の怪談会in旧吉池医院",
+          "reason": "12月4日開催済み。",
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019565.html"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "stale_false",
+          "title": "観て、感じる山形の文化 第二弾「和菓子」",
+          "reason": "12月5日開催済み。",
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019561.html"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "山形市郷土館 冬季企画展「ここでつくる。」",
+          "reason": "先行確認した現行回。",
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019563.html"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "ミニ四駆とボードゲームで遊ぼう！学ぼう！探求しよう！",
+          "reason": "市カレンダーから採用済み。",
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019913.html"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "山形市郷土館ナイトミュージアム／スノーキャンドルライトアップ",
+          "reason": "同日同会場の既存ナイトミュージアムに含まれる。",
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019564.html"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "日本センチュリー交響楽団×山形交響楽団アンサンブル演奏会",
+          "reason": "市カレンダーから採用済み。",
+          "url": "https://www.city.yamagata-yamagata.lg.jp/bunkasports/geijyutsu/1014237/1019555/1019559.html"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "松明滑走＆冬のHANABI／冬の働く車大集合／湯気あかり／開運回遊",
+          "reason": "先行区分で確認した同一の開催回。",
+          "url": "https://www.kankou.yamagata.yamagata.jp/zao/winter/jyuhyofes_2026-2027/"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "冬の蔵王 キッズスノーパーク",
+          "reason": "開始日未確定。",
+          "url": "https://www.kankou.yamagata.yamagata.jp/zao/winter/jyuhyofes_2026-2027/"
+        }
+      ]
+    }
+  }
+}
