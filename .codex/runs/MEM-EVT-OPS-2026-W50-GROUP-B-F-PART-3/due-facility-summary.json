@@ -1,7 +1,7 @@
 {
   "mission_id": "MEM-EVT-OPS-2026-W50-GROUP-B-F-PART-3",
   "executed_in_this_mission": true,
-  "executed_at": "2026-12-11T12:03:01.171032+00:00",
+  "executed_at": "2026-12-11T12:08:00.759355+00:00",
   "due_facility_ids": [
     1054,
     1468,
@@ -1521,15 +1521,340 @@
       ]
     },
     "saitama": {
-      "facility_ids": [],
-      "total": 0,
+      "facility_ids": [
+        472,
+        522
+      ],
+      "total": 2,
       "no_current_or_future_event": 0,
-      "candidate_found_added": 0,
+      "candidate_found_added": 2,
       "candidate_found_duplicate": 0,
       "candidate_found_hold": 0,
       "source_unresolved": 0,
-      "sources_checked": [],
-      "source_cadence_checks": []
+      "sources_checked": [
+        {
+          "url": "https://saitama-rekimin.spec.ed.jp/taiken-ibento/ibentozyouhou",
+          "checked_at": "2026-12-11T12:04:38.505855+00:00",
+          "status": 200,
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf3-472-museum-new-year evt-w50bf3-472-fire-history evt-w50bf3-472-ancient-mirror evt-w50bf3-472-heian-costume"
+        },
+        {
+          "url": "https://saitama-rekimin.spec.ed.jp/",
+          "checked_at": "2026-12-11T12:04:38.775870+00:00",
+          "status": 200,
+          "cadence_surface": true
+        },
+        {
+          "url": "https://saitama-rekimin.spec.ed.jp/taiken-ibento/ibentozyouhou/osyougatsu",
+          "checked_at": "2026-12-11T12:04:50.984504+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://saitama-rekimin.spec.ed.jp/tenjiannai/tokubetsukikakuten",
+          "checked_at": "2026-12-11T12:04:51.116937+00:00",
+          "status": 200,
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf3-472-tokorozawa-airfield evt-w50bf3-472-red-brick"
+        },
+        {
+          "url": "https://saitama-rekimin.spec.ed.jp/taiken-ibento/rekiminkouza",
+          "checked_at": "2026-12-11T12:04:51.270275+00:00",
+          "status": 200,
+          "cadence_surface": true
+        },
+        {
+          "url": "https://saitama-rekimin.spec.ed.jp/tenjiannai/josetsuten",
+          "checked_at": "2026-12-11T12:04:51.495514+00:00",
+          "status": 200,
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf3-472-aviation evt-w50bf3-472-lucky-rakes evt-w50bf3-472-birds-flowers"
+        },
+        {
+          "url": "https://saitama-rekimin.spec.ed.jp/wysiwyg/file/download/1/9260",
+          "checked_at": "2026-12-11T12:04:52.059355+00:00",
+          "status": 200,
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/",
+          "checked_at": "2026-12-11T12:05:59.061299+00:00",
+          "status": 200,
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/news/index.html",
+          "checked_at": "2026-12-11T12:05:59.051829+00:00",
+          "status": 200,
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf3-522-new-year-fortune evt-w50bf3-522-acid-base-class evt-w50bf3-522-bismuth-crystals evt-w50bf3-522-sky-kites"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/news/m_fmnews12.html",
+          "checked_at": "2026-12-11T12:06:14.040692+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/news/m_mkaiun2026.html",
+          "checked_at": "2026-12-11T12:06:14.040645+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/news/1219Bi2026.html",
+          "checked_at": "2026-12-11T12:06:14.054940+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/news/1220skykaito2026.html",
+          "checked_at": "2026-12-11T12:06:14.058203+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/news/1226rensyuukouza.html",
+          "checked_at": "2026-12-11T12:06:14.054827+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/news/1212kracie2026.html",
+          "checked_at": "2026-12-11T12:06:14.099130+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/news/1213saitama.html",
+          "checked_at": "2026-12-11T12:06:14.709311+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/kagakukousaku/index.html",
+          "checked_at": "2026-12-11T12:06:14.787375+00:00",
+          "status": 200,
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf3-522-winter-science-show"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/news/1213kanboukai2026.html",
+          "checked_at": "2026-12-11T12:06:14.808505+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/kagakukousaku/mgsyo12.html",
+          "checked_at": "2026-12-11T12:06:48.609142+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/kagakukousaku/2226m_mmzi12.html",
+          "checked_at": "2026-12-11T12:06:48.707526+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/kagakukousaku/2026m_mmko12.html",
+          "checked_at": "2026-12-11T12:06:48.707728+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://apply.e-tumo.jp/city-koshigaya-saitama-u/offer/offerList_detail?tempSeq=131582",
+          "checked_at": "2026-12-11T12:06:48.7880333Z",
+          "status": "refused",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://apply.e-tumo.jp/city-koshigaya-saitama-u/offer/offerList_detail?tempSeq=131572",
+          "checked_at": "2026-12-11T12:06:49.5737454Z",
+          "status": "refused",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://apply.e-tumo.jp/city-koshigaya-saitama-u/offer/offerList_detail?tempSeq=131953",
+          "checked_at": "2026-12-11T12:06:48.9082866Z",
+          "status": "refused",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/news/files/miranews12.pdf",
+          "checked_at": "2026-12-11T12:06:49.031086+00:00",
+          "status": 200,
+          "cadence_surface": true
+        },
+        {
+          "url": "https://apply.e-tumo.jp/city-koshigaya-saitama-u/offer/offerList_detail?tempSeq=130668",
+          "checked_at": "2026-12-11T12:06:49.6470116Z",
+          "status": "refused",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://apply.e-tumo.jp/city-koshigaya-saitama-u/offer/offerList_detail?tempSeq=131516",
+          "checked_at": "2026-12-11T12:06:49.6557289Z",
+          "status": "refused",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://apply.e-tumo.jp/city-koshigaya-saitama-u/offer/offerList_detail?tempSeq=130663",
+          "checked_at": "2026-12-11T12:06:49.6730851Z",
+          "status": "refused",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://apply.e-tumo.jp/city-koshigaya-saitama-u/offer/offerList_detail?tempSeq=130666",
+          "checked_at": "2026-12-11T12:06:50.2250570Z",
+          "status": "refused",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "source_cadence_checks": [],
+      "facility_dispositions": [
+        {
+          "facility_id": 472,
+          "disposition": "candidate_found_added",
+          "candidates": [
+            {
+              "title": "博物館でお正月",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-472-museum-new-year"
+            },
+            {
+              "title": "昔のくらしを知る 火おこし体験",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-472-fire-history"
+            },
+            {
+              "title": "ミニチュア古代鏡作り",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-472-ancient-mirror"
+            },
+            {
+              "title": "十二単・小袿と男子装束の着装体験",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-472-heian-costume"
+            },
+            {
+              "title": "出張展示「所沢飛行場ものがたり」",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-472-tokorozawa-airfield"
+            },
+            {
+              "title": "特別展「赤煉瓦と埼玉」",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-472-red-brick"
+            },
+            {
+              "title": "歴史特集展示「埼玉と航空」",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-472-aviation"
+            },
+            {
+              "title": "民俗コラム展示「開運！福を招く福熊手」",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-472-lucky-rakes"
+            },
+            {
+              "title": "美術特集展示「花の園－花鳥画を中心に－」",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-472-birds-flowers"
+            },
+            {
+              "title": "甲冑の着装体験",
+              "disposition": "hold",
+              "reason": "12月22日から受付。確認時点は受付前。",
+              "url": "https://saitama-rekimin.spec.ed.jp/taiken-ibento/ibentozyouhou"
+            },
+            {
+              "title": "お囃子体験教室 江戸囃子",
+              "disposition": "hold",
+              "reason": "申込開始欄に12月24日（土）とあるが、2026年12月24日は木曜。いずれにせよ確認時点は受付前。",
+              "url": "https://saitama-rekimin.spec.ed.jp/taiken-ibento/ibentozyouhou"
+            },
+            {
+              "title": "きん・ぎん・すなご",
+              "disposition": "hold",
+              "reason": "同一公式ページで開始日の曜日が10月27日（火）と10月27日（月）に分かれる。",
+              "url": "https://saitama-rekimin.spec.ed.jp/tenjiannai/josetsuten"
+            },
+            {
+              "title": "天体観測・信仰を形に・鍬ならべ展",
+              "disposition": "hold",
+              "reason": "3月9日開始の予告。正確な会期末が未発表。",
+              "url": "https://saitama-rekimin.spec.ed.jp/tenjiannai/josetsuten"
+            },
+            {
+              "title": "縄文時代の顔のついた土製品",
+              "disposition": "hold",
+              "reason": "12月30日から受付。",
+              "url": "https://saitama-rekimin.spec.ed.jp/taiken-ibento/rekiminkouza"
+            },
+            {
+              "title": "正月の特別バックヤードツアー・フォトスポット・作品展示",
+              "disposition": "duplicate",
+              "reason": "正月の主企画の一部として掲載。通常月例ツアーは既存分を再確認。"
+            },
+            {
+              "title": "浪路組の帯締め作り・型付け藍染め・木版浮世絵を摺る",
+              "disposition": "excluded",
+              "reason": "いずれも18歳以上。"
+            },
+            {
+              "title": "歴史民俗講座「埼玉県と昔話」",
+              "disposition": "excluded",
+              "reason": "研究の歩みを扱う一般講演で、公式に子ども向けの参加内容の案内なし。"
+            }
+          ],
+          "notes": ""
+        },
+        {
+          "facility_id": 522,
+          "disposition": "candidate_found_added",
+          "candidates": [
+            {
+              "title": "開運！ミラクル運だめし",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-522-new-year-fortune"
+            },
+            {
+              "title": "実験器具練習講座2 ～酸性とアルカリ性～",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-522-acid-base-class"
+            },
+            {
+              "title": "ビスマス結晶づくり",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-522-bismuth-crystals"
+            },
+            {
+              "title": "ミラクルスカイカイト ～和凧・洋凧を作ろう～",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-522-sky-kites"
+            },
+            {
+              "title": "冬休みのサイエンスショー",
+              "disposition": "added",
+              "event_id": "evt-w50bf3-522-winter-science-show"
+            },
+            {
+              "title": "葛根湯を作ろう・すてきなクリスマスツリーを作ろう・ふたご座流星群を見よう",
+              "disposition": "hold",
+              "reason": "12月12～13日の開催直前。市の公開ページに受付期間・空きの記載がなく、公的電子申請のログイン前の資料だけで今から参加可能か確認できない。",
+              "url": "https://www.city.koshigaya.saitama.jp/gigakoshigaya/miracle/news/index.html"
+            },
+            {
+              "title": "毎日の科学工作・実験",
+              "disposition": "excluded",
+              "reason": "日別テーマを一般公開する単発案内はなく、通常の定例体験として案内。"
+            }
+          ],
+          "notes": "公式の個別案内・市発行の12月ミラクルニュース・科学工作/実験ページを照合。電子申請の閲覧はサインイン等へのリダイレクトで制御取得が拒否され、公式案内の申込導線と公開事実のみを使用。"
+        }
+      ]
     },
     "tokyo": {
       "facility_ids": [
@@ -2133,13 +2458,14 @@
     },
     "yamanashi": {
       "facility_ids": [
-        3751
+        3751,
+        115
       ],
-      "total": 1,
+      "total": 2,
       "no_current_or_future_event": 0,
       "candidate_found_added": 1,
       "candidate_found_duplicate": 0,
-      "candidate_found_hold": 0,
+      "candidate_found_hold": 1,
       "source_unresolved": 0,
       "sources_checked": [
         {
@@ -2214,6 +2540,54 @@
           "checked_at": "2026-12-11T11:52:56.679448+00:00",
           "status": 200,
           "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.morinonakano-suizokukan.com/information.html",
+          "checked_at": "2026-12-11T12:03:42.618964+00:00",
+          "status": 200,
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.morinonakano-suizokukan.com/event/event.html",
+          "checked_at": "2026-12-11T12:03:42.793486+00:00",
+          "status": 200,
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.morinonakano-suizokukan.com/pg6408176.html",
+          "checked_at": "2026-12-11T12:04:06.222993+00:00",
+          "status": 404,
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.morinonakano-suizokukan.com/pg6408713.html",
+          "checked_at": "2026-12-11T12:04:06.496242+00:00",
+          "status": 200,
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://morinonakanosuizokukan.kikyouya.co.jp/",
+          "checked_at": "2026-12-11T12:04:06.825106+00:00",
+          "status": 200,
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.morinonakano-suizokukan.com/index.html",
+          "checked_at": "2026-12-11T12:04:07.052896+00:00",
+          "status": 200,
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.morinonakano-suizokukan.com/pg6426572.html",
+          "checked_at": "2026-12-11T12:04:17.023691+00:00",
+          "status": 200,
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.morinonakano-suizokukan.com/pg6413322.html",
+          "checked_at": "2026-12-11T12:04:17.265408+00:00",
+          "status": 200,
+          "cadence_surface": true
         }
       ],
       "source_cadence_checks": [],
@@ -2270,16 +2644,40 @@
             }
           ],
           "notes": "1月への月送りは別ホストへのリダイレクトで制御取得が拒否。公式施設のイベント一覧と冬企画個別ページで1月の開催範囲を確認。"
+        },
+        {
+          "facility_id": 115,
+          "disposition": "candidate_found_hold",
+          "candidates": [
+            {
+              "title": "～ここで一句～森の中の水族館。川柳展",
+              "disposition": "hold",
+              "reason": "公式イベント紹介の2026年11月11日（火）と12月30日（月）は実際の2026年の曜日（水曜）と一致しない。公式告知・別資料で訂正を確認できず。",
+              "url": "https://www.morinonakano-suizokukan.com/pg6413322.html"
+            },
+            {
+              "title": "季節イベント8件（飼育体験、エコバッグ、木製キーホルダー、ジェルキャンドル、ペーパークラフト、缶バッジ、ちりめん観察、魚ストラップ）",
+              "disposition": "hold",
+              "reason": "公式イベント紹介では各季節企画の開催日欄が空白。本日のイベントと公式スタッフブログにも将来日程なし。",
+              "url": "https://www.morinonakano-suizokukan.com/pg6413322.html"
+            },
+            {
+              "title": "毎週のエサやり・バックヤードツアー・飼育トーク・常設上映",
+              "disposition": "excluded",
+              "reason": "公式案内では定例体験。期日を特定できる季節催事のみ対象。"
+            }
+          ],
+          "notes": "公式URLのリダイレクト先のイベント紹介と、公式営業案内、本日のイベント、施設がリンクするスタッフブログを照合。お知らせのリンクは404。"
         }
       ]
     }
   },
   "aggregate": {
-    "total": 10,
+    "total": 13,
     "no_current_or_future_event": 0,
-    "candidate_found_added": 10,
+    "candidate_found_added": 12,
     "candidate_found_duplicate": 0,
-    "candidate_found_hold": 0,
+    "candidate_found_hold": 1,
     "source_unresolved": 0
   }
 }
