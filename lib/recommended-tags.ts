@@ -57,3 +57,17 @@ export const RECOMMENDED_FOR_TAG_HEADLINE: Record<RecommendedForTag, string> = {
 export function getRecommendedForTagMeta(tag: RecommendedForTag) {
   return RECOMMENDED_FOR_TAG_META[tag];
 }
+
+const RECORD_INTEREST_LABELS: Readonly<Record<string, string>> = {
+  games_shopping: "ゲーム・お買い物",
+  railway: "電車・鉄道",
+  snow_play: "雪遊び",
+  attraction: "アトラクション",
+};
+
+export function recordInterestLabel(id: string): string | undefined {
+  if (Object.hasOwn(RECOMMENDED_FOR_TAG_META, id)) {
+    return RECOMMENDED_FOR_TAG_META[id as RecommendedForTag].label;
+  }
+  return Object.hasOwn(RECORD_INTEREST_LABELS, id) ? RECORD_INTEREST_LABELS[id] : undefined;
+}

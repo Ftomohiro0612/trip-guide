@@ -43,7 +43,7 @@ export async function loadVisitCompletion(visitId: string, batchIds: string[]) {
   const safeBatchIds = Array.from(new Set(batchIds))
     .filter((id) => id !== visitId && /^[0-9a-f-]{36}$/i.test(id))
     .slice(0, 10);
-  const [visitResult, childrenResult, siblingResult] = await Promise.all([
+  const [visitResult, childrenResult] = await Promise.all([
     supabase
       .from("visits")
       .select(
@@ -57,17 +57,9 @@ export async function loadVisitCompletion(visitId: string, batchIds: string[]) {
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: true })
       .order("id", { ascending: true }),
-    safeBatchIds.length > 0
-      ? supabase
-          .from("visits")
-          .select("id")
-          .eq("user_id", user.id)
-          .eq("status", "draft")
-          .in("id", safeBatchIds)
-      : Promise.resolve({ data: [], error: null }),
   ]);
 
-  if (visitResult.error || childrenResult.error || siblingResult.error) {
+  if (visitResult.error || childrenResult.error) {
     return { status: "error" as const };
   }
 
@@ -82,6 +74,12 @@ export async function loadVisitCompletion(visitId: string, batchIds: string[]) {
   const currentVisitRow = visitRows.find((visit) => visit.id === visitId);
   if (!currentVisit || !currentVisitRow) return { status: "not_found" as const };
 
+  const visitById = new Map(visitRows.map((visit) => [visit.id, visit]));
+  const memoryVisits = [visitId, ...safeBatchIds].flatMap((id) => {
+    const visit = visitById.get(id);
+    return visit ? [visit] : [];
+  });
+
   const children: CompletionChild[] = (childrenResult.data ?? []).map((child) => ({
     id: child.id,
     nickname: child.nickname,
@@ -89,6 +87,7 @@ export async function loadVisitCompletion(visitId: string, batchIds: string[]) {
   }));
   const summary = buildCompletionSummary({
     currentVisitId: visitId,
+    batchVisitIds: safeBatchIds,
     children,
     visits,
     categoryForSlug: (slug) =>
@@ -100,18 +99,16 @@ export async function loadVisitCompletion(visitId: string, batchIds: string[]) {
   const nextFacility = nextVisitCandidate(visibleFacilities, currentVisit.facilitySlug, displayChild?.id ?? null,
     allVisitRows.map((visit) => ({ facilitySlug: visit.facility_slug, childIds: (visit.visit_children ?? []).map((link) => link.child_id) })));
   const remainingDraftIds = safeBatchIds.filter((id) =>
-    (siblingResult.data ?? []).some((visit) => visit.id === id),
+    allVisitRows.some((visit) => visit.id === id && visit.status === "draft"),
   );
   const { data: photoRows } = await supabase
     .from("visit_photos")
-    .select("storage_path")
-    .eq("visit_id", visitId)
+    .select("visit_id, storage_path")
+    .eq("user_id", user.id)
+    .in("visit_id", memoryVisits.map((visit) => visit.id))
     .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: true })
-    .limit(3);
-  const photoPaths = (photoRows ?? [])
-    .map((photo) => photo.storage_path)
-    .filter((path): path is string => Boolean(path));
+    .order("created_at", { ascending: true });
+  const photoPaths = (photoRows ?? []).map((photo) => photo.storage_path);
   const { data: signedPhotos } =
     photoPaths.length > 0
       ? await supabase.storage
@@ -121,10 +118,6 @@ export async function loadVisitCompletion(visitId: string, batchIds: string[]) {
   const signedPhotoUrlByPath = new Map(
     (signedPhotos ?? []).map((photo) => [photo.path, photo.signedUrl]),
   );
-  const revisit = currentVisitRow.family_revisit
-    ? visitLabel(familyRevisitLabels, currentVisitRow.family_revisit)
-    : null;
-
   return {
     status: "ok" as const,
     nextFacility,
@@ -140,14 +133,18 @@ export async function loadVisitCompletion(visitId: string, batchIds: string[]) {
     primaryCopy: displayChild ? childProgressCopy(displayChild) : null,
     hasCoordinates: Boolean(facility?.latitude && facility?.longitude),
     remainingDraftIds,
-    memoryPreview: {
-      facilityName: currentVisitRow.facility_name,
-      visitedOn: currentVisitRow.visited_on?.replaceAll("-", ".") ?? "日付未設定",
-      note: currentVisitRow.parent_memo?.trim() || null,
-      revisit: revisit === "未記録" ? null : revisit,
-      photoUrls: photoPaths
-        .map((path) => signedPhotoUrlByPath.get(path) ?? null)
-        .filter((url): url is string => Boolean(url)),
-    },
+    memoryPreviews: memoryVisits.map((visit) => {
+      const revisit = visit.family_revisit ? visitLabel(familyRevisitLabels, visit.family_revisit) : null;
+      return {
+        visitId: visit.id,
+        facilityName: visit.facility_name,
+        visitedOn: visit.visited_on?.replaceAll("-", ".") ?? "日付未設定",
+        note: visit.parent_memo?.trim() || null,
+        revisit: revisit === "未記録" ? null : revisit,
+        photoUrls: (photoRows ?? []).filter((photo) => photo.visit_id === visit.id)
+          .map((photo) => signedPhotoUrlByPath.get(photo.storage_path))
+          .filter((url): url is string => Boolean(url)),
+      };
+    }),
   };
 }

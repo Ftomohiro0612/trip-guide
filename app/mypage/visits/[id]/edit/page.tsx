@@ -16,6 +16,9 @@ import {
   storeVisitCompletion,
 } from "@/lib/visit-flow-session";
 import DeleteVisitButton from "../../DeleteVisitButton";
+import { updateVisitWithPhotoLimit } from "../../photo-actions";
+import { VisitReactionQuestion } from "../../VisitChildQuestions";
+import { INTEREST_OTHER, optionalVisitEvaluations } from "@/lib/visit-record-fields";
 import VisitPhotoUploader, {
   type VisitPhotoUploaderHandle,
 } from "../../VisitPhotoUploader";
@@ -81,7 +84,6 @@ type OtherNotes = {
   behavior: string;
 };
 
-const otherNoteMaxLength = 100;
 
 type VisitChildRow = {
   id: string;
@@ -562,9 +564,6 @@ export default function EditVisitPage() {
 
   const canSubmit =
     facilityName.trim().length > 0 &&
-    Boolean(familyRevisit) &&
-    Boolean(parentFatigue) &&
-    selectedChildIds.every((childId) => Boolean(satisfactions[childId])) &&
     !saving &&
     !loading &&
     (!PHOTO_UPLOAD_ENABLED || !photoBusy);
@@ -612,8 +611,8 @@ export default function EditVisitPage() {
       facility_name: string;
       facility_slug: string;
       visited_on: string | null;
-      family_revisit: FamilyRevisit | "";
-      parent_fatigue: ParentFatigue | "";
+      family_revisit: FamilyRevisit | null;
+      parent_fatigue: ParentFatigue | null;
       expectation_vs_reality: Expectation | null;
       weather: Weather | null;
       crowding: Crowding | null;
@@ -622,14 +621,12 @@ export default function EditVisitPage() {
       time_was_enough: TimeWasEnough | null;
       food_rating: FoodRating | null;
       parent_memo: string | null;
-      updated_at: string;
       status?: VisitStatus;
     } = {
       facility_name: facilityName.trim(),
       facility_slug: facilitySlug || makeFacilitySlug(facilityName),
       visited_on: visitedOn || null,
-      family_revisit: familyRevisit,
-      parent_fatigue: parentFatigue,
+      ...optionalVisitEvaluations(familyRevisit, parentFatigue),
       expectation_vs_reality: expectation || null,
       weather: weather || null,
       crowding: crowding || null,
@@ -638,21 +635,17 @@ export default function EditVisitPage() {
       time_was_enough: timeWasEnough || null,
       food_rating: foodRating || null,
       parent_memo: parentMemo.trim() || null,
-      updated_at: new Date().toISOString(),
     };
     if (nextStatus) updatePayload.status = nextStatus;
 
-    const supabase = createClient();
-    const { error: updateError } = await supabase
-      .from("visits")
-      .update(updatePayload)
-      .eq("id", visitId);
+    const { error: updateError } = await updateVisitWithPhotoLimit(visitId, updatePayload);
     if (updateError) {
-      setError(updateError.message);
+      setError(updateError);
       setSaving(false);
       return;
     }
 
+    const supabase = createClient();
     const selectedChildIdSet = new Set(selectedChildIds);
     const nextExistingVisitChildren = { ...existingVisitChildren };
     const nextExistingChildTags = { ...existingChildTags };
@@ -685,11 +678,6 @@ export default function EditVisitPage() {
 
     for (const child of selectedChildren) {
       const satisfaction = satisfactions[child.id];
-      if (!satisfaction) {
-        setError("選択した子どもの満足度を入力してください");
-        setSaving(false);
-        return;
-      }
 
       let visitChildId = nextExistingVisitChildren[child.id]?.id;
       if (visitChildId) {
@@ -698,13 +686,13 @@ export default function EditVisitPage() {
           return tag ? isBehaviorOtherTag(tag) : false;
         });
         const updateVisitChildPayload: {
-          satisfaction: Satisfaction;
+          satisfaction: Satisfaction | null;
           child_age_at_visit?: number;
           interest_other_note: string | null;
           behavior_other_note: string | null;
           child_diary: string | null;
         } = {
-          satisfaction,
+          satisfaction: satisfaction ?? null,
           interest_other_note: encodeInterestOtherNote(
             childOtherNotes[child.id]?.interest ?? "",
             Boolean(interestOtherSelected[child.id]),
@@ -742,7 +730,7 @@ export default function EditVisitPage() {
           .insert({
             visit_id: visitId,
             child_id: child.id,
-            satisfaction,
+            satisfaction: satisfaction ?? null,
             child_age_at_visit: childAgeAtVisit(
               visitedOn,
               child.birth_year,
@@ -1029,101 +1017,23 @@ export default function EditVisitPage() {
                 </div>
                 {reactionTagMaster.length > 0 && (
                   <div className="mt-3 space-y-3">
-                    {[
-                      {
-                        kind: "interest" as const,
-                        title: `${child.nickname}は何を楽しんでいた？`,
-                        tags: interestTags,
-                      },
-                      {
-                        kind: "behavior" as const,
-                        title: `${child.nickname}はどんな様子だった？`,
-                        tags: behaviorTags,
-                      },
-                    ].map(({ kind, title, tags }) => {
-                      const behaviorOtherTag = tags.find(isBehaviorOtherTag);
-                      const otherSelected =
-                        kind === "interest"
-                          ? Boolean(interestOtherSelected[child.id])
-                          : Boolean(
-                              behaviorOtherTag &&
-                                (childTags[child.id] ?? []).includes(
-                                  behaviorOtherTag.id,
-                                ),
-                            );
-                      const otherNote =
-                        childOtherNotes[child.id]?.[kind] ?? "";
-                      const showBlock = tags.length > 0 || kind === "interest";
-                      return showBlock ? (
-                        <div key={title} className="space-y-1.5">
-                          <p className="text-xs font-bold text-slate-600">
-                            {title}
-                          </p>
-                          <div className="flex flex-wrap gap-1.5">
-                            {kind === "interest" && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setInterestOtherSelected((prev) => ({
-                                    ...prev,
-                                    [child.id]: !prev[child.id],
-                                  }))
-                                }
-                                className={`px-2.5 py-1 rounded-full border text-xs font-medium transition-colors ${
-                                  otherSelected
-                                    ? "bg-brand border-brand text-white"
-                                    : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-                                }`}
-                              >
-                                その他
-                              </button>
-                            )}
-                            {tags.map((tag) => {
-                              const selected = (childTags[child.id] ?? []).includes(tag.id);
-                              return (
-                                <button
-                                  key={tag.id}
-                                  type="button"
-                                  onClick={() =>
-                                    setChildTags((prev) => {
-                                      const current = prev[child.id] ?? [];
-                                      return {
-                                        ...prev,
-                                        [child.id]: selected
-                                          ? current.filter((tagId) => tagId !== tag.id)
-                                          : [...current, tag.id],
-                                      };
-                                    })
-                                  }
-                                  className={`px-2.5 py-1 rounded-full border text-xs font-medium transition-colors ${
-                                    selected
-                                      ? "bg-brand border-brand text-white"
-                                      : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-                                  }`}
-                                >
-                                  {tag.label}
-                                </button>
-                              );
-                            })}
-                          </div>
-                          {otherSelected && (
-                            <input
-                              type="text"
-                              value={otherNote}
-                              onChange={(event) =>
-                                updateOtherNote(child.id, kind, event.target.value)
-                              }
-                              maxLength={otherNoteMaxLength}
-                              placeholder={
-                                kind === "interest"
-                                  ? "例: 迷路にハマっていた、シャボン玉ばかりしていた"
-                                  : "例: 帰りたがらなかった、お友達に譲れた"
-                              }
-                              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
-                            />
-                          )}
-                        </div>
-                      ) : null;
+                    {(["interest", "behavior"] as const).map((kind) => {
+                      const tags = kind === "interest" ? interestTags : behaviorTags;
+                      const selectedIds = (childTags[child.id] ?? []).filter((id) => tags.some((tag) => tag.id === id));
+                      if (kind === "interest" && interestOtherSelected[child.id]) selectedIds.push(INTEREST_OTHER);
+                      return <VisitReactionQuestion key={kind} nickname={child.nickname} kind={kind}
+                        tags={tags} selectedIds={selectedIds} otherNote={childOtherNotes[child.id]?.[kind] ?? ""}
+                        onNote={(note) => updateOtherNote(child.id, kind, note)}
+                        onToggle={(id) => {
+                          if (id === INTEREST_OTHER) {
+                            setInterestOtherSelected((current) => ({ ...current, [child.id]: !current[child.id] }));
+                          } else {
+                            setChildTags((current) => {
+                              const ids = current[child.id] ?? [];
+                              return { ...current, [child.id]: ids.includes(id) ? ids.filter((tagId) => tagId !== id) : [...ids, id] };
+                            });
+                          }
+                        }} />;
                     })}
                     {(childTags[child.id]?.length ?? 0) === 0 &&
                       !interestOtherSelected[child.id] && (
@@ -1156,7 +1066,7 @@ export default function EditVisitPage() {
                     className="w-full rounded-lg border border-violet-200 bg-violet-50/40 px-3 py-2 text-sm leading-relaxed focus:border-transparent focus:outline-none focus:ring-2 focus:ring-violet-300"
                   />
                   <p className="text-[11px] text-slate-400">
-                    親自身の感想や次回メモは、下の「親メモ」に分けて残せます。
+                    親自身の感想や次回メモは、下の「日記・メモ」に分けて残せます。
                   </p>
                 </div>
               </div>
@@ -1169,6 +1079,7 @@ export default function EditVisitPage() {
           options={familyRevisitOptions}
           value={familyRevisit}
           onChange={setFamilyRevisit}
+          allowClear
         />
 
         <OptionButtons
@@ -1176,6 +1087,7 @@ export default function EditVisitPage() {
           options={fatigueOptions}
           value={parentFatigue}
           onChange={setParentFatigue}
+          allowClear
         />
 
         <section className="border border-slate-200 rounded-xl bg-white">
@@ -1269,9 +1181,10 @@ export default function EditVisitPage() {
             </div>
             <div className="space-y-2">
               <label className="block text-xs font-bold text-slate-600">
-                親メモ
+                日記・メモ（任意）
               </label>
               <textarea
+                aria-label="日記・メモ（任意）"
                 value={parentMemo}
                 onChange={(e) => setParentMemo(e.target.value)}
                 placeholder="気づいたこと、次回メモなど"
@@ -1295,6 +1208,8 @@ export default function EditVisitPage() {
                 <VisitPhotoUploader
                   ref={photoUploaderRef}
                   initialExistingCount={existingPhotoCount}
+                  visitedOn={visitedOn}
+                  visitId={visitId}
                   disabled={saving}
                   onBusyChange={setPhotoBusy}
                 />

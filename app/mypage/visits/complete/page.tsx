@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import FacilityCard from "@/components/FacilityCard";
 import {
   TrackedAnotherVisitLink,
@@ -50,7 +50,7 @@ export default function VisitCompletePage() {
       } else {
         setFailed(true);
       }
-    });
+    }).catch(() => setFailed(true));
   }, [router]);
 
   if (failed) {
@@ -69,7 +69,10 @@ export default function VisitCompletePage() {
 
   const visitsHref = data.children.length === 0 ? "/mypage/visits?no_child=1" : "/mypage/visits";
   const nextDraftId = data.remainingDraftIds[0];
-  const memory = data.memoryPreview;
+  const createdCount = context.createdCount ?? data.memoryPreviews.length;
+  const progress = data.children.map((child) => (
+    <li key={child.id}>{child.nickname}の記録が{child.visitCount}件になりました。</li>
+  ));
 
   return (
     <main className="fixed inset-0 z-[60] overflow-y-auto bg-[#fffaf3] px-4 py-5 text-center">
@@ -77,72 +80,17 @@ export default function VisitCompletePage() {
       <VisitCompletionViewEvent visitId={context.visitId} entryMethod={context.entryMethod} />
       <div>
         <p className="text-xs font-black tracking-[0.18em] text-amber-600">MEMORY COMPLETE</p>
-        <h1 className="mt-1 text-2xl font-black text-slate-950">思い出が1枚できました</h1>
-        <p className="mt-1 text-sm text-slate-500">入力した瞬間から、家族で見返せます。</p>
+        <h1 className="mt-1 text-2xl font-black text-slate-950">
+          {createdCount === 0 ? "思い出に写真を追加しました" : createdCount === 1 ? "思い出が1枚できました" : `思い出が${createdCount}件できました`}
+        </h1>
+        <p className="mt-1 text-sm text-slate-500">家族でいつでも見返せます。</p>
       </div>
 
-      <section className="relative aspect-[9/14] max-h-[68dvh] w-full overflow-hidden rounded-[2rem] bg-slate-900 text-left text-white shadow-2xl">
-        {memory.photoUrls.length > 0 ? (
-          <div
-            className={`absolute inset-0 grid gap-0.5 bg-black ${
-              memory.photoUrls.length === 1
-                ? "grid-cols-1"
-                : memory.photoUrls.length === 2
-                  ? "grid-rows-2"
-                  : "grid-cols-2 grid-rows-[2fr_1fr]"
-            }`}
-          >
-            {memory.photoUrls.slice(0, 3).map((photoUrl, photoIndex) => (
-              // Signed private photo URLs use the existing photo delivery path.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={photoUrl}
-                src={photoUrl}
-                alt={`${memory.facilityName}の思い出 ${photoIndex + 1}`}
-                className={`h-full w-full object-cover ${
-                  memory.photoUrls.length === 3 && photoIndex === 0 ? "col-span-2" : ""
-                }`}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,#fed7aa_0%,transparent_32%),radial-gradient(circle_at_80%_30%,#bae6fd_0%,transparent_30%),linear-gradient(145deg,#0f172a_0%,#334155_48%,#14532d_100%)]">
-            <div className="flex h-full items-center justify-center pb-32 text-7xl" aria-hidden="true">
-              ✨
-            </div>
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/5 to-black/90" />
-        <div className="absolute left-4 top-4 rounded-full bg-black/35 px-3 py-1.5 text-xs font-bold backdrop-blur-sm">
-          {memory.visitedOn}
-        </div>
-        <div className="absolute inset-x-0 bottom-0 max-h-[68%] space-y-3 overflow-y-auto px-5 pb-6 pt-5">
-          <div>
-            <p className="text-xs font-bold tracking-[0.16em] text-white/65">OUR FAMILY MEMORY</p>
-            <h2 className="mt-1 text-[clamp(1.25rem,5.5vw,1.875rem)] font-black leading-tight [overflow-wrap:anywhere] drop-shadow">
-              {memory.facilityName}
-            </h2>
-          </div>
-          {memory.note && (
-            <blockquote className="border-l-2 border-amber-300 pl-3 text-sm font-medium leading-relaxed [overflow-wrap:anywhere] drop-shadow">
-              「{memory.note}」
-            </blockquote>
-          )}
-          {memory.revisit && (
-            <p className="text-sm font-black text-amber-200">
-              ♡ {memory.revisit === "また行きたい"
-                ? "また、みんなで来たい場所。"
-                : memory.revisit === "条件次第"
-                  ? "次は季節や時間を変えて、もう一度。"
-                  : "この日のことを、思い出として残しておこう。"}
-            </p>
-          )}
-        </div>
-      </section>
+      {data.memoryPreviews.map((memory) => <MemoryCard key={memory.visitId} memory={memory} />)}
 
       <div className="space-y-1 text-sm text-slate-600">
         <p>これで家族{data.familyTotal}回目のおでかけです。</p>
-        {data.primaryCopy && <p>{data.primaryCopy.progress}</p>}
+        {progress.length > 0 && <ul>{progress}</ul>}
         {data.primaryCopy?.hint && <p className="text-xs">{data.primaryCopy.hint}</p>}
       </div>
       {data.nextFacility && <section className="w-full space-y-3 text-left">
@@ -190,11 +138,54 @@ export default function VisitCompletePage() {
         <summary className="cursor-pointer font-bold">今回の記録データ</summary>
         <div className="mt-3 space-y-2 border-t border-slate-200 pt-3">
           <p>これで家族{data.familyTotal}回目のおでかけです。</p>
-          {data.primaryCopy && <p>{data.primaryCopy.progress}</p>}
+          {progress.length > 0 && <ul>{progress}</ul>}
           {data.primaryCopy?.hint && <p className="text-xs leading-relaxed">{data.primaryCopy.hint}</p>}
         </div>
       </details>
       </div>
     </main>
   );
+}
+
+function MemoryCard({ memory }: { memory: LoadedCompletion["memoryPreviews"][number] }) {
+  const strip = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const detailHref = `/mypage/visits/${memory.visitId}`;
+  const count = memory.photoUrls.length;
+  function goTo(next: number) {
+    const gallery = strip.current;
+    if (gallery) gallery.scrollTo({ left: gallery.clientWidth * next, behavior: "smooth" });
+  }
+  return <article className="w-full overflow-hidden rounded-3xl bg-slate-900 text-left text-white shadow-lg">
+    {count ? <>
+      <div ref={strip} onScroll={(event) => {
+        const gallery = event.currentTarget;
+        if (gallery.clientWidth) setIndex(Math.round(gallery.scrollLeft / gallery.clientWidth));
+      }} aria-label="思い出の写真" className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain bg-black [scrollbar-width:none]">
+        {memory.photoUrls.map((url, photoIndex) => (
+          <Link key={url} href={detailHref} prefetch={false}
+            aria-label={`写真${photoIndex + 1}から${memory.facilityName}の記録を開く`}
+            className="grid h-[min(58dvh,28rem)] w-full shrink-0 snap-start place-items-center">
+            {/* Signed private photos use the existing private delivery path. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={url} alt={`${memory.facilityName}の思い出 ${photoIndex + 1}`}
+              draggable={false} className="h-full w-full object-contain" />
+          </Link>
+        ))}
+      </div>
+      {count > 1 && <div className="flex items-center justify-between gap-3 px-4 py-2 text-xs">
+        <button type="button" onClick={() => goTo(index - 1)} disabled={index === 0} className="rounded-lg px-3 py-2 disabled:opacity-40">前の写真</button>
+        <p aria-live="polite">{index + 1} / {count}</p>
+        <button type="button" onClick={() => goTo(index + 1)} disabled={index >= count - 1} className="rounded-lg px-3 py-2 disabled:opacity-40">次の写真</button>
+      </div>}
+    </> : <div className="h-28 bg-[radial-gradient(circle_at_20%_15%,#fed7aa_0%,transparent_42%),radial-gradient(circle_at_80%_30%,#bae6fd_0%,transparent_45%),linear-gradient(145deg,#0f172a_0%,#334155_48%,#14532d_100%)]" aria-hidden="true" />}
+    <div className="space-y-2 px-5 pb-5 pt-3">
+      <p className="text-xs font-bold text-slate-300">{memory.visitedOn}</p>
+      <h2 className="text-xl font-black [overflow-wrap:anywhere]">
+        <Link prefetch={false} href={detailHref}>{memory.facilityName}</Link>
+      </h2>
+      {memory.note && <blockquote className="border-l-2 border-amber-300 pl-3 text-sm leading-relaxed [overflow-wrap:anywhere]">「{memory.note}」</blockquote>}
+      {memory.revisit && <p className="text-sm font-bold text-amber-200">♡ {memory.revisit}</p>}
+    </div>
+  </article>;
 }

@@ -4,117 +4,67 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PHOTO_UPLOAD_ENABLED } from "@/lib/config";
 import { createClient } from "@/lib/supabase/client";
 import { storeVisitCompletion, storeVisitEdit } from "@/lib/visit-flow-session";
-import QuickVisitReactions from "@/components/QuickVisitReactions";
-import { hasQuickReactions, insertQuickChildren, type QuickReactions } from "@/lib/quick-visit";
+import { hasQuickReactions, insertQuickChildren, type QuickReactions, type VisitChildAnswers } from "@/lib/quick-visit";
 import { isMissingVisitCoordinateColumnError } from "@/lib/visit-place-coordinates";
 import {
-  MAX_PHOTOS_PER_VISIT,
-  readPhotoGps,
-  readTakenOn,
-  uploadPhoto,
-  validatePhotoFile,
-  type GpsCoordinates,
+  DAILY_PHOTO_LIMIT_MESSAGE, groupPhotosByDay, isVisitDate, photoSlots, togglePhotoSelection, tokyoVisitDate,
+} from "@/lib/visit-photo-days";
+import type { ReactionTag, VisitDetailColumns } from "@/lib/visit-record-fields";
+import {
+  createPhotoPreview, readPhotoGps, readPhotoCaptureTime, uploadVisitPhotos, validatePhotoFile, type GpsCoordinates,
 } from "../VisitPhotoUploader";
+import { VisitChildSatisfaction, VisitReactionQuestion } from "../VisitChildQuestions";
+import { VisitDetailQuestions } from "../VisitRecordFields";
+import { loadPhotoFacilityCatalog } from "./facility-catalog";
 
-export type CandidateFacility = {
-  slug: string;
-  name: string;
-  category: string;
-  prefecture: string;
-  latitude: number;
-  longitude: number;
-};
-
-type FacilityChoice = {
-  slug: string;
-  name: string;
-  category: string;
-  prefecture: string;
-};
-
-type FacilityCandidate = FacilityChoice & {
-  distanceKm: number;
-};
-
+type CandidateFacility = Awaited<ReturnType<typeof loadPhotoFacilityCatalog>>[number];
+type FacilityChoice = Pick<CandidateFacility, "slug" | "name">;
+type FacilityCandidate = Omit<CandidateFacility, "latitude" | "longitude"> & { distanceKm: number };
 type DraftPhoto = {
   localId: string;
   file: File;
   previewUrl: string;
   takenOn: string | null;
-  hasGps: boolean;
+  captureTime: number | null;
   gps: GpsCoordinates | null;
 };
-
-type VisitStatus = "draft" | "published";
-
-type ExistingVisitPhoto = {
-  id: string;
-  storagePath: string;
-  thumbPath: string;
-  thumbUrl: string | null;
-};
-
-type ExistingVisitMatch = {
-  id: string;
-  status: VisitStatus;
-  facilitySlug: string;
-  facilityName: string;
-  visitedOn: string;
-  photoCount: number;
-  photos: ExistingVisitPhoto[];
-};
-
 type VisitDraft = {
   id: string;
   save: boolean;
   visitedOn: string;
-  detectedDate: string | null;
-  facilitySlug: string;
-  facilityName: string;
+  detectedDate: boolean;
+  facility: FacilityChoice | null;
   candidates: FacilityCandidate[];
   photos: DraftPhoto[];
   selectedPhotoIds: string[];
-  selectedExistingPhotoIds: string[] | null;
-  searchQuery: string;
-  existingMatch: ExistingVisitMatch | null;
-  createSeparate: boolean;
+  separate: boolean;
   reactions: QuickReactions;
+  childAnswers: Record<string, VisitChildAnswers>;
+  details: Partial<VisitDetailColumns>;
   parentMemo: string;
 };
-
-type SearchState = Record<string, FacilityChoice[]>;
-
-type ExistingVisitRow = {
+type DayVisit = {
   id: string;
-  status: VisitStatus | string | null;
-  facility_slug: string | null;
-  facility_name: string | null;
-  visited_on: string | null;
-  created_at: string | null;
+  status: string;
+  facility_slug: string;
+  facility_name: string;
+  visited_on: string;
+  visit_photos: { count: number }[];
 };
-
-type VisitPhotoRow = {
-  id: string;
-  visit_id: string;
-  storage_path: string;
-  thumb_path: string;
-};
+type DayVisits = Record<string, DayVisit[]>;
+type ChildOption = { id: string; nickname: string };
+type MissingField = { target: string; message: string };
 
 const MAX_BATCH_PHOTOS = 10;
+const defaultAnswers: VisitChildAnswers = { behaviorIds: [], behaviorNote: "", interestNote: "" };
+
 const NEARBY_THRESHOLD_KM = 10;
 const CLEAR_NEAREST_DISTANCE_KM = 0.5;
 const CLEAR_NEAREST_GAP_KM = 1;
 const CLEAR_NEAREST_RATIO = 3;
 const EARTH_RADIUS_KM = 6371;
-
-function todayString(): string {
-  const date = new Date();
-  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-  return local.toISOString().slice(0, 10);
-}
 
 function toRadians(degrees: number) {
   return (degrees * Math.PI) / 180;
@@ -180,129 +130,55 @@ function makeManualFacilitySlug(name: string): string {
   return `manual-${encoded.slice(0, 120) || Date.now().toString(36)}`;
 }
 
-function isManualFacilitySlug(slug: string): boolean {
+
+function isManualFacilitySlug(slug: string) {
   return slug.startsWith("manual-");
 }
 
-function normalizeFacilityName(name: string): string {
-  return name.trim().toLocaleLowerCase("ja-JP");
+function countPhotos(visit: DayVisit) {
+  return visit.visit_photos[0]?.count ?? 0;
 }
 
-function createDrafts(
-  photosWithGps: (DraftPhoto & { gps: GpsCoordinates | null })[],
-  facilities: CandidateFacility[],
-): VisitDraft[] {
-  const draftsByKey = new Map<string, VisitDraft>();
-  const fallbackDate = todayString();
+function slotsForDay(visits: DayVisit[]) {
+  return photoSlots(visits.reduce((sum, visit) => sum + countPhotos(visit), 0));
+}
 
-  for (const photo of photosWithGps) {
-    const candidates = photo.gps ? nearestCandidates(photo.gps, facilities) : [];
-    const inferredFacility = candidates[0] ?? null;
-    const dateKey = photo.takenOn ?? "unknown";
-    const facilityKey = inferredFacility?.slug ?? "unresolved";
-    const key = `${dateKey}:${facilityKey}`;
+function existingMatch(draft: VisitDraft, visits: DayVisit[]) {
+  const facility = draft.facility;
+  if (!facility || draft.separate) return undefined;
+  return visits.find((visit) => facility.slug === visit.facility_slug ||
+    (isManualFacilitySlug(facility.slug) && facility.name === visit.facility_name.trim()));
+}
 
-    const draftPhoto: DraftPhoto = {
-      localId: photo.localId,
-      file: photo.file,
-      previewUrl: photo.previewUrl,
-      takenOn: photo.takenOn,
-      hasGps: photo.hasGps,
-      gps: photo.gps,
-    };
-    const existing = draftsByKey.get(key);
-
-    if (existing) {
-      existing.photos.push(draftPhoto);
-      existing.selectedPhotoIds = existing.photos
-        .slice(0, MAX_PHOTOS_PER_VISIT)
-        .map((item) => item.localId);
-      existing.selectedExistingPhotoIds = null;
-      if (existing.candidates.length === 0 && candidates.length > 0) {
-        existing.candidates = candidates;
+function createDrafts(photos: DraftPhoto[], facilities: CandidateFacility[], prefill?: FacilityChoice): VisitDraft[] {
+  return Array.from(groupPhotosByDay(photos, tokyoVisitDate()), ([visitedOn, group]) => {
+    const bySlug = new Map<string, FacilityCandidate>();
+    for (const photo of group) {
+      if (!photo.gps) continue;
+      for (const candidate of nearestCandidates(photo.gps, facilities)) {
+        const previous = bySlug.get(candidate.slug);
+        if (!previous || candidate.distanceKm < previous.distanceKm) bySlug.set(candidate.slug, candidate);
       }
-      continue;
     }
-
-    draftsByKey.set(key, {
-      id: crypto.randomUUID(),
-      save: true,
-      visitedOn: photo.takenOn ?? fallbackDate,
-      detectedDate: photo.takenOn,
-      facilitySlug: inferredFacility?.slug ?? "",
-      facilityName: inferredFacility?.name ?? "",
-      candidates,
-      photos: [draftPhoto],
-      selectedPhotoIds: [draftPhoto.localId],
-      selectedExistingPhotoIds: null,
-      searchQuery: "",
-      existingMatch: null,
-      createSeparate: false,
-      reactions: {},
-      parentMemo: "",
-    });
-  }
-
-  return Array.from(draftsByKey.values());
+    const candidates = [...bySlug.values()].sort((a, b) => a.distanceKm - b.distanceKm).slice(0, 3);
+    return {
+      id: crypto.randomUUID(), save: true, visitedOn, detectedDate: group.some((photo) => Boolean(photo.takenOn)),
+      facility: candidates[0] ?? prefill ?? null, candidates, photos: group,
+      selectedPhotoIds: group.slice(0, photoSlots(0)).map((photo) => photo.localId),
+      separate: false, reactions: {}, childAnswers: {}, details: {}, parentMemo: "",
+    };
+  });
 }
 
-function withUpdatedDraft(
-  drafts: VisitDraft[],
-  draftId: string,
-  updater: (draft: VisitDraft) => VisitDraft,
-) {
-  return drafts.map((draft) => (draft.id === draftId ? updater(draft) : draft));
-}
-
-function isStoredFacilitySlug(slug: string) {
-  return Boolean(slug) && !slug.startsWith("manual-");
-}
-
-function getAttachLimit(draft: VisitDraft): number {
-  if (draft.existingMatch && !draft.createSeparate) {
-    return Math.max(0, MAX_PHOTOS_PER_VISIT - draft.existingMatch.photoCount);
-  }
-  return MAX_PHOTOS_PER_VISIT;
-}
-
-function normalizeSelectedPhotoIds(draft: VisitDraft): string[] {
-  const selected = new Set(draft.selectedPhotoIds);
-  const validSelected = draft.photos
-    .filter((photo) => selected.has(photo.localId))
-    .map((photo) => photo.localId);
-  if (validSelected.length > 0) {
-    return validSelected.slice(0, getAttachLimit(draft));
-  }
-  return draft.photos.slice(0, getAttachLimit(draft)).map((photo) => photo.localId);
-}
-
-function normalizeFullMergeSelection(draft: VisitDraft): {
-  selectedExistingPhotoIds: string[];
-  selectedPhotoIds: string[];
-} {
-  const existingPhotos = draft.existingMatch?.photos ?? [];
-  const validExistingIds = new Set(existingPhotos.map((photo) => photo.id));
-  const selectedExistingPhotoIds = (
-    draft.selectedExistingPhotoIds ?? existingPhotos.map((photo) => photo.id)
-  )
-    .filter((id) => validExistingIds.has(id))
-    .slice(0, MAX_PHOTOS_PER_VISIT);
-  const remainingSlots = Math.max(
-    0,
-    MAX_PHOTOS_PER_VISIT - selectedExistingPhotoIds.length,
-  );
-  const selectedCurrentIds = new Set(draft.selectedPhotoIds);
-  const selectedPhotoIds = draft.photos
-    .filter((photo) => selectedCurrentIds.has(photo.localId))
-    .map((photo) => photo.localId)
-    .slice(0, remainingSlots);
-
-  return { selectedExistingPhotoIds, selectedPhotoIds };
-}
-
-function selectedPhotosForDraft(draft: VisitDraft): DraftPhoto[] {
-  const selected = new Set(draft.selectedPhotoIds);
-  return draft.photos.filter((photo) => selected.has(photo.localId));
+async function readDayVisits(dates: string[], userId: string): Promise<DayVisits> {
+  const result: DayVisits = Object.fromEntries(dates.map((date) => [date, []]));
+  if (dates.length === 0) return result;
+  const { data, error } = await createClient().from("visits")
+    .select("id, status, facility_slug, facility_name, visited_on, visit_photos(count)")
+    .eq("user_id", userId).in("visited_on", dates).order("created_at", { ascending: false });
+  if (error) throw new Error("この日の保存済み写真を確認できませんでした。");
+  for (const visit of (data ?? []) as DayVisit[]) result[visit.visited_on]?.push(visit);
+  return result;
 }
 
 async function saveManualPlaceCoordinatesForExistingVisit({
@@ -335,1406 +211,476 @@ async function saveManualPlaceCoordinatesForExistingVisit({
     );
     return;
   }
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("場所を保存できませんでした。");
 }
 
-function isFullMergeDraft(draft: VisitDraft): boolean {
-  return Boolean(
-    draft.existingMatch &&
-      !draft.createSeparate &&
-      draft.existingMatch.photoCount >= MAX_PHOTOS_PER_VISIT,
-  );
+
+function focusField(target: string) {
+  const field = document.getElementById(target);
+  field?.focus({ preventScroll: true });
+  field?.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-function selectedExistingPhotoIdsForDraft(draft: VisitDraft): string[] {
-  if (!draft.existingMatch) return [];
-  const validIds = new Set(draft.existingMatch.photos.map((photo) => photo.id));
-  const selectedIds =
-    draft.selectedExistingPhotoIds ??
-    draft.existingMatch.photos.map((photo) => photo.id);
-  return selectedIds.filter((id) => validIds.has(id));
-}
-
-function selectedReplacementCount(draft: VisitDraft): number {
-  return selectedExistingPhotoIdsForDraft(draft).length + selectedPhotosForDraft(draft).length;
-}
-
-function hasPhotoReplacement(draft: VisitDraft): boolean {
-  if (!isFullMergeDraft(draft) || !draft.existingMatch) return false;
-  const selectedExistingIds = selectedExistingPhotoIdsForDraft(draft);
-  const selectedNewCount = selectedPhotosForDraft(draft).length;
-  return (
-    selectedExistingIds.length < draft.existingMatch.photos.length &&
-    selectedNewCount > 0 &&
-    selectedExistingIds.length + selectedNewCount <= MAX_PHOTOS_PER_VISIT
-  );
-}
-
-function isPersistableDraft(draft: VisitDraft): boolean {
-  if (isFullMergeDraft(draft)) {
-    return (
-      draft.visitedOn.length > 0 &&
-      draft.facilityName.trim().length > 0 &&
-      hasPhotoReplacement(draft)
-    );
-  }
-
-  return (
-    draft.visitedOn.length > 0 &&
-    draft.facilityName.trim().length > 0 &&
-    getAttachLimit(draft) > 0 &&
-    selectedPhotosForDraft(draft).length > 0
-  );
-}
-
-function matchesExistingVisit(draft: VisitDraft, visit: ExistingVisitRow): boolean {
-  if (!visit.visited_on || visit.visited_on !== draft.visitedOn) return false;
-
-  if (isStoredFacilitySlug(draft.facilitySlug)) {
-    return visit.facility_slug === draft.facilitySlug;
-  }
-
-  const draftName = draft.facilityName.trim();
-  const visitName = visit.facility_name?.trim() ?? "";
-  return draftName.length > 0 && draftName === visitName;
-}
-
-async function resolveExistingMatches(
-  drafts: VisitDraft[],
-  userId: string,
-): Promise<VisitDraft[]> {
-  const dates = Array.from(
-    new Set(drafts.map((draft) => draft.visitedOn).filter(Boolean)),
-  );
-  if (dates.length === 0) return drafts;
-
-  const supabase = createClient();
-  const { data: visitRows, error: visitError } = await supabase
-    .from("visits")
-    .select("id, status, facility_slug, facility_name, visited_on, created_at")
-    .eq("user_id", userId)
-    .in("visited_on", dates)
-    .order("created_at", { ascending: false });
-
-  if (visitError) throw new Error(visitError.message);
-
-  const visits = (visitRows ?? []) as ExistingVisitRow[];
-  const matchedIds = Array.from(
-    new Set(
-      drafts
-        .map((draft) => visits.find((visit) => matchesExistingVisit(draft, visit))?.id)
-        .filter((id): id is string => Boolean(id)),
-    ),
-  );
-
-  const photoCountByVisit = new Map<string, number>();
-  const photosByVisit = new Map<string, ExistingVisitPhoto[]>();
-  if (matchedIds.length > 0) {
-    const { data: photoRows, error: photoError } = await supabase
-      .from("visit_photos")
-      .select("id, visit_id, storage_path, thumb_path")
-      .in("visit_id", matchedIds)
-      .order("sort_order", { ascending: true })
-      .order("created_at", { ascending: true });
-    if (photoError) throw new Error(photoError.message);
-    const photos = (photoRows ?? []) as VisitPhotoRow[];
-    for (const row of photos) {
-      photoCountByVisit.set(row.visit_id, (photoCountByVisit.get(row.visit_id) ?? 0) + 1);
-    }
-    const fullVisitIds = new Set(
-      Array.from(photoCountByVisit.entries())
-        .filter(([, count]) => count >= MAX_PHOTOS_PER_VISIT)
-        .map(([visitId]) => visitId),
-    );
-    const fullVisitPhotos = photos.filter((photo) => fullVisitIds.has(photo.visit_id));
-    const thumbPaths = Array.from(
-      new Set(fullVisitPhotos.map((photo) => photo.thumb_path)),
-    );
-    const { data: signedPhotoUrls } =
-      thumbPaths.length > 0
-        ? await supabase.storage
-            .from("visit-photos")
-            .createSignedUrls(thumbPaths, 60 * 60)
-        : { data: [] };
-    const thumbUrlByPath = new Map(
-      (signedPhotoUrls ?? []).map((row) => [row.path, row.signedUrl]),
-    );
-    for (const photo of fullVisitPhotos) {
-      const current = photosByVisit.get(photo.visit_id) ?? [];
-      current.push({
-        id: photo.id,
-        storagePath: photo.storage_path,
-        thumbPath: photo.thumb_path,
-        thumbUrl: thumbUrlByPath.get(photo.thumb_path) ?? null,
-      });
-      photosByVisit.set(photo.visit_id, current);
-    }
-  }
-
-  return drafts.map((draft) => {
-    const visit = visits.find((row) => matchesExistingVisit(draft, row));
-    const existingStatus: VisitStatus =
-      visit?.status === "draft" ? "draft" : "published";
-    const photoCount = visit ? photoCountByVisit.get(visit.id) ?? 0 : 0;
-    const existingMatch: ExistingVisitMatch | null = visit?.visited_on
-      ? {
-          id: visit.id,
-          status: existingStatus,
-          facilitySlug: visit.facility_slug ?? "",
-          facilityName: visit.facility_name ?? draft.facilityName,
-          visitedOn: visit.visited_on,
-          photoCount,
-          photos:
-            photoCount >= MAX_PHOTOS_PER_VISIT
-              ? photosByVisit.get(visit.id) ?? []
-              : [],
-        }
-      : null;
-    const nextDraft: VisitDraft = {
-      ...draft,
-      existingMatch,
-    };
-    const fullMerge = isFullMergeDraft(nextDraft);
-    const fullMergeSelection = fullMerge
-      ? normalizeFullMergeSelection(nextDraft)
-      : null;
-    const selectedPhotoIds = fullMerge
-      ? fullMergeSelection?.selectedPhotoIds ?? []
-      : normalizeSelectedPhotoIds(nextDraft);
-    const selectedExistingPhotoIds = fullMerge
-      ? fullMergeSelection?.selectedExistingPhotoIds ?? []
-      : null;
-    const noMergeSlots =
-      Boolean(existingMatch) &&
-      !nextDraft.createSeparate &&
-      getAttachLimit(nextDraft) === 0 &&
-      !fullMerge;
-    const resolvedDraft = {
-      ...nextDraft,
-      selectedPhotoIds,
-      selectedExistingPhotoIds,
-    };
-    return {
-      ...resolvedDraft,
-      save: noMergeSlots
-        ? false
-        : fullMerge
-          ? draft.save && hasPhotoReplacement(resolvedDraft)
-          : draft.save,
-    };
-  });
-}
-
-function shouldSkipConfirmation(drafts: VisitDraft[]): boolean {
-  if (drafts.length !== 1) return false;
-  const draft = drafts[0];
-  const isMerge = Boolean(draft.existingMatch) && !draft.createSeparate;
-  if (!isMerge) return false;
-  const facilityConfirmed = isMerge || draft.candidates.length === 1;
-  return (
-    Boolean(draft.detectedDate) &&
-    facilityConfirmed &&
-    draft.photos.length <= getAttachLimit(draft) &&
-    isPersistableDraft(draft)
-  );
-}
-
-export default function FromPhotoVisitDraftsClient({
-  facilities,
+function missingFields({
+  draft, index, children, slots, matches, duplicate,
 }: {
-  facilities: CandidateFacility[];
+  draft: VisitDraft; index: number; children: ChildOption[];
+  slots: number | undefined; matches: boolean; duplicate: boolean;
+}): MissingField[] {
+  const label = `候補${index + 1}`;
+  const missing: MissingField[] = [];
+  const add = (field: string, message: string) => missing.push({ target: `${draft.id}-${field}`, message: `${label}：${message}` });
+  if (!isVisitDate(draft.visitedOn)) add("date", "日付を選んでください");
+  else if (slots === undefined) add("date", "この日の写真を確認しています");
+  else if (duplicate) add("date", "同じ日付の候補は1件を選んでください");
+  else if (slots === 0) add("photos", "この日は写真を追加できません");
+  else if (!draft.selectedPhotoIds.length) add("photos", "残す写真を選んでください");
+
+  if (!draft.facility) add("facility", "施設を選んでください");
+  if (matches) return missing;
+  const checked = children.filter((child) => child.id in draft.reactions);
+  if (!checked.length) add("children", children.length ? "一緒に行った子どもを選んでください" : "先に子どもを登録してください");
+  for (const child of checked) {
+    if (!draft.reactions[child.id].length) add(`interest-${child.id}`, `${child.nickname}の反応タグを1つ選んでください`);
+    if (!draft.childAnswers[child.id]?.satisfaction) add(`satisfaction-${child.id}`, `${child.nickname}の満足度を選んでください`);
+  }
+  return missing;
+}
+
+export default function FromPhotoVisitDraftsClient({ childrenOptions, tags, ready, prefill }: {
+  childrenOptions: ChildOption[];
+  tags: ReactionTag[];
+  ready: boolean;
+  prefill?: FacilityChoice;
 }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
-  const draftsRef = useRef<VisitDraft[]>([]);
+  const previews = useRef<string[]>([]);
+  const catalog = useRef<CandidateFacility[] | null>(null);
+  const done = useRef(new Map<string, { visitId: string; created: boolean; status: string }>());
+  const lock = useRef(false);
   const [drafts, setDrafts] = useState<VisitDraft[]>([]);
+  const [days, setDays] = useState<DayVisits>({});
   const [preparing, setPreparing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [searchResults, setSearchResults] = useState<SearchState>({});
-  const [searchingDraftIds, setSearchingDraftIds] = useState<
-    Record<string, boolean>
-  >({});
-  const searchTimersRef = useRef<Record<string, number>>({});
-  const searchControllersRef = useRef<Record<string, AbortController>>({});
-  const lastSearchQueriesRef = useRef<Record<string, string>>({});
-  // Preserve successful new inserts/uploads across a partial batch retry.
-  const newSavesRef = useRef(new Map<string, { visitId: string; photos: DraftPhoto[]; uploaded: number }>());
-  const completedSavesRef = useRef(new Map<string, { visitId: string; createdDraft: boolean }>());
-  const [persistedDraftIds, setPersistedDraftIds] = useState<string[]>([]);
-  const [saveBlocked, setSaveBlocked] = useState(false);
-  const submissionLock = useRef(false);
+  const [retryDays, setRetryDays] = useState(0);
+  const [daysFailed, setDaysFailed] = useState(false);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
+  const datesKey = Array.from(new Set(drafts.map((draft) => draft.visitedOn).filter(isVisitDate))).sort().join(",");
+  const dateCounts = new Map<string, number>();
+  for (const draft of drafts) {
+    if (draft.save) dateCounts.set(draft.visitedOn, (dateCounts.get(draft.visitedOn) ?? 0) + 1);
+  }
 
-  useEffect(() => {
-    draftsRef.current = drafts;
-  }, [drafts]);
-
-  useEffect(() => {
-    const searchTimers = searchTimersRef.current;
-    const searchControllers = searchControllersRef.current;
-
-    return () => {
-      draftsRef.current.forEach((draft) => {
-        draft.photos.forEach((photo) => URL.revokeObjectURL(photo.previewUrl));
-      });
-      Object.values(searchTimers).forEach((timer) => window.clearTimeout(timer));
-      Object.values(searchControllers).forEach((controller) =>
-        controller.abort(),
-      );
-    };
+  useEffect(() => () => {
+    previews.current.forEach((url) => URL.revokeObjectURL(url));
   }, []);
 
   useEffect(() => {
-    const activeDraftIds = new Set(drafts.map((draft) => draft.id));
-
-    for (const draftId of Object.keys(lastSearchQueriesRef.current)) {
-      if (activeDraftIds.has(draftId)) continue;
-      const timer = searchTimersRef.current[draftId];
-      if (timer) window.clearTimeout(timer);
-      searchControllersRef.current[draftId]?.abort();
-      delete searchTimersRef.current[draftId];
-      delete searchControllersRef.current[draftId];
-      delete lastSearchQueriesRef.current[draftId];
-    }
-
-    for (const draft of drafts) {
-      const query = draft.searchQuery.trim();
-      if (lastSearchQueriesRef.current[draft.id] === query) continue;
-      lastSearchQueriesRef.current[draft.id] = query;
-
-      const timer = searchTimersRef.current[draft.id];
-      if (timer) {
-        window.clearTimeout(timer);
-        delete searchTimersRef.current[draft.id];
-      }
-      searchControllersRef.current[draft.id]?.abort();
-      delete searchControllersRef.current[draft.id];
-
-      if (query.length < 2) {
-        continue;
-      }
-
-      searchTimersRef.current[draft.id] = window.setTimeout(async () => {
-        const controller = new AbortController();
-        searchControllersRef.current[draft.id] = controller;
-        setSearchingDraftIds((current) => ({ ...current, [draft.id]: true }));
-
-        try {
-          const response = await fetch(
-            `/api/facilities/search?q=${encodeURIComponent(query)}`,
-            { signal: controller.signal },
-          );
-          if (!response.ok) throw new Error("施設検索に失敗しました。");
-          const data = (await response.json()) as { results?: FacilityChoice[] };
-          setSearchResults((current) => ({
-            ...current,
-            [draft.id]: data.results ?? [],
-          }));
-        } catch (caughtError) {
-          if ((caughtError as Error).name !== "AbortError") {
-            setSearchResults((current) => {
-              if (!current[draft.id]) return current;
-              const next = { ...current };
-              delete next[draft.id];
-              return next;
-            });
-            setError(
-              caughtError instanceof Error
-                ? caughtError.message
-                : "施設検索に失敗しました。",
-            );
-          }
-        } finally {
-          if (searchControllersRef.current[draft.id] === controller) {
-            delete searchControllersRef.current[draft.id];
-          }
-          setSearchingDraftIds((current) => {
-            if (!current[draft.id]) return current;
-            const next = { ...current };
-            delete next[draft.id];
-            return next;
-          });
-        }
-      }, 300);
-    }
-  }, [drafts]);
-
-  const selectedDrafts = drafts.filter((draft) => draft.save);
-  const canSave =
-    selectedDrafts.length > 0 &&
-    selectedDrafts.every(isPersistableDraft) &&
-    selectedDrafts.every((draft) => (draft.existingMatch && !draft.createSeparate) || hasQuickReactions(draft.reactions)) &&
-    !preparing &&
-    !saveBlocked &&
-    !saving;
-
-  const photoCount = useMemo(
-    () => drafts.reduce((sum, draft) => sum + draft.photos.length, 0),
-    [drafts],
-  );
-  const matchSignature = useMemo(
-    () =>
-      drafts
-        .map(
-          (draft) =>
-            `${draft.id}:${draft.visitedOn}:${draft.facilitySlug}:${draft.facilityName}:${draft.createSeparate ? "1" : "0"}`,
-        )
-        .join("|"),
-    [drafts],
-  );
-
-  useEffect(() => {
-    if (drafts.length === 0 || preparing || saving) return;
+    if (!datesKey || saving) return;
+    const dates = datesKey.split(",");
     let active = true;
-
-    async function refreshExistingMatches() {
+    async function refresh() {
       try {
-        const supabase = createClient();
-        const {
-          data: { user },
-          error: userError,
-        } = await supabase.auth.getUser();
-        if (userError || !user) return;
-
-        const resolved = await resolveExistingMatches(draftsRef.current, user.id);
+        const { data: { user } } = await createClient().auth.getUser();
+        if (!user) throw new Error("ログインが必要です。");
+        const visits = await readDayVisits(dates, user.id);
         if (!active) return;
-        setDrafts((current) =>
-          current.map((draft) => {
-            if (persistedDraftIds.includes(draft.id)) return draft;
-            const next = resolved.find((item) => item.id === draft.id);
-            return next
-              ? {
-                  ...draft,
-                  existingMatch: next.existingMatch,
-                  selectedPhotoIds: next.selectedPhotoIds,
-                  selectedExistingPhotoIds: next.selectedExistingPhotoIds,
-                  save: next.save,
-                }
-              : draft;
-          }),
-        );
-      } catch (caughtError) {
-        if (!active) return;
-        setError(
-          caughtError instanceof Error
-            ? caughtError.message
-            : "既存記録の確認に失敗しました。",
-        );
+        setDays(visits);
+        setDaysFailed(false);
+        setDrafts((current) => current.map((draft) => {
+          if (done.current.has(draft.id) || !visits[draft.visitedOn]) return draft;
+          const slots = slotsForDay(visits[draft.visitedOn]);
+          return { ...draft, selectedPhotoIds: draft.selectedPhotoIds.slice(0, slots) };
+        }));
+      } catch {
+        if (active) setDaysFailed(true);
       }
     }
+    void refresh();
+    return () => { active = false; };
+  }, [datesKey, retryDays, saving]);
 
-    refreshExistingMatches();
-    return () => {
-      active = false;
-    };
-  }, [drafts.length, matchSignature, preparing, saving, persistedDraftIds]);
-
-  function replaceDrafts(nextDrafts: VisitDraft[]) {
-    draftsRef.current.forEach((draft) => {
-      draft.photos.forEach((photo) => URL.revokeObjectURL(photo.previewUrl));
+  const interestTags = useMemo(() => tags.filter((tag) => tag.tag_type === "interest"), [tags]);
+  const behaviorTags = useMemo(() => tags.filter((tag) => tag.tag_type === "behavior"), [tags]);
+  const selected = drafts.filter((draft) => draft.save);
+  const missing = drafts.flatMap((draft, index) => {
+    if (!draft.save || savedIds.includes(draft.id)) return [];
+    const visits = days[draft.visitedOn];
+    return missingFields({
+      draft, index, children: childrenOptions, slots: visits && slotsForDay(visits),
+      matches: Boolean(visits && existingMatch(draft, visits)), duplicate: (dateCounts.get(draft.visitedOn) ?? 0) > 1,
     });
-    draftsRef.current = nextDrafts;
-    setSearchResults({});
-    setDrafts(nextDrafts);
+  });
+
+  function updateDraft(id: string, patch: Partial<VisitDraft>) {
+    setDrafts((current) => current.map((draft) => draft.id === id ? { ...draft, ...patch } : draft));
   }
 
   async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
-    const selectedFiles = Array.from(event.target.files ?? []);
+    const files = Array.from(event.target.files ?? []);
     event.target.value = "";
-    if (selectedFiles.length === 0) return;
-
+    if (!files.length || lock.current) return;
+    lock.current = true;
     setPreparing(true);
     setError(null);
-    setNotice(null);
-
-    const files = selectedFiles.slice(0, MAX_BATCH_PHOTOS);
-    if (selectedFiles.length > MAX_BATCH_PHOTOS) {
-      setNotice(`最大${MAX_BATCH_PHOTOS}枚までです。先頭${MAX_BATCH_PHOTOS}枚だけ読み取りました。`);
-    }
-
-    const accepted: (DraftPhoto & { gps: GpsCoordinates | null })[] = [];
-    const errors: string[] = [];
-    let draftsWereReplaced = false;
-
+    setNotice(files.length > MAX_BATCH_PHOTOS
+      ? `一度に選べるのは${MAX_BATCH_PHOTOS}枚までです。先頭の${MAX_BATCH_PHOTOS}枚を読み取ります。` : null);
+    const photos: DraftPhoto[] = [];
+    let fileError: string | null = null;
     try {
-      for (const file of files) {
-        const validationError = validatePhotoFile(file);
-        if (validationError) {
-          errors.push(validationError);
+      for (const file of files.slice(0, MAX_BATCH_PHOTOS)) {
+        const validation = validatePhotoFile(file);
+        if (validation) {
+          fileError ??= validation;
           continue;
         }
-
-        const [takenOn, gps] = await Promise.all([
-          readTakenOn(file),
-          readPhotoGps(file),
-        ]);
-        accepted.push({
-          localId: crypto.randomUUID(),
-          file,
-          previewUrl: URL.createObjectURL(file),
-          takenOn,
-          gps,
-          hasGps: Boolean(gps),
-        });
+        try {
+          const captured = await readPhotoCaptureTime(file);
+          const gps = await readPhotoGps(file);
+          photos.push({
+            localId: crypto.randomUUID(), file, previewUrl: await createPhotoPreview(file),
+            takenOn: captured?.date ?? null, captureTime: captured?.time ?? null, gps,
+          });
+        } catch {
+          fileError ??= "読み込めなかった写真があります。";
+        }
       }
+      if (!photos.length) throw new Error(fileError ?? "読み取れる写真がありませんでした。");
 
-      if (accepted.length === 0) {
-        replaceDrafts([]);
-        setError(errors[0] ?? "読み取れる写真がありませんでした。");
-        return;
+      if (!catalog.current && photos.some((photo) => photo.gps)) {
+        try {
+          catalog.current = await loadPhotoFacilityCatalog();
+        } catch {
+          setNotice("施設候補を読み込めませんでした。施設名を入力してください。");
+        }
       }
-
-      const baseDrafts = createDrafts(accepted, facilities);
-      const supabase = createClient();
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
-      if (userError || !user) {
-        throw new Error("ログインが必要です。");
-      }
-
-      const resolvedDrafts = await resolveExistingMatches(baseDrafts, user.id);
-      replaceDrafts(resolvedDrafts);
-      draftsWereReplaced = true;
-      if (shouldSkipConfirmation(resolvedDrafts)) {
-        setSaving(true);
-        const { visitId } = await persistDraft(resolvedDrafts[0], user.id);
-        replaceDrafts([]);
-        storeVisitEdit({ visitId });
-        router.push("/mypage/visits/edit");
-        return;
-      }
-      if (errors.length > 0) setError(Array.from(new Set(errors))[0]);
+      const nextDrafts = createDrafts(photos, catalog.current ?? [], prefill);
+      const { data: { user } } = await createClient().auth.getUser();
+      if (!user) throw new Error("ログインが必要です。");
+      const visits = await readDayVisits(nextDrafts.map((draft) => draft.visitedOn), user.id);
+      setDays(visits);
+      setDaysFailed(false);
+      setDrafts(nextDrafts.map((draft) => {
+        const slots = slotsForDay(visits[draft.visitedOn]);
+        return { ...draft, save: slots > 0, selectedPhotoIds: draft.selectedPhotoIds.slice(0, slots) };
+      }));
+      previews.current.forEach((url) => URL.revokeObjectURL(url));
+      previews.current = photos.map((photo) => photo.previewUrl);
+      if (fileError) setError(fileError);
     } catch (caughtError) {
-      if (!draftsWereReplaced) {
-        accepted.forEach((photo) => URL.revokeObjectURL(photo.previewUrl));
-      }
-      setError(
-        caughtError instanceof Error
-          ? caughtError.message
-          : "写真の読み取りに失敗しました。",
-      );
-      setSaving(false);
+      photos.forEach((photo) => URL.revokeObjectURL(photo.previewUrl));
+      setError(caughtError instanceof Error ? caughtError.message : "写真を読み込めませんでした。");
     } finally {
+      lock.current = false;
       setPreparing(false);
     }
   }
 
-  function selectFacility(draftId: string, facility: FacilityChoice) {
-    const timer = searchTimersRef.current[draftId];
-    if (timer) {
-      window.clearTimeout(timer);
-      delete searchTimersRef.current[draftId];
-    }
-    searchControllersRef.current[draftId]?.abort();
-    delete searchControllersRef.current[draftId];
-    setSearchResults((current) => {
-      if (!current[draftId]) return current;
-      const next = { ...current };
-      delete next[draftId];
-      return next;
-    });
-    setSearchingDraftIds((current) => {
-      if (!current[draftId]) return current;
-      const next = { ...current };
-      delete next[draftId];
-      return next;
-    });
-    setDrafts((current) =>
-      withUpdatedDraft(current, draftId, (draft) => ({
-        ...draft,
-        facilitySlug: facility.slug,
-        facilityName: facility.name,
-      })),
-    );
-  }
-
-  function setDraftSearchQuery(draftId: string, searchQuery: string) {
-    setSearchResults((current) => {
-      if (!current[draftId]) return current;
-      const next = { ...current };
-      delete next[draftId];
-      return next;
-    });
-    setDrafts((current) =>
-      withUpdatedDraft(current, draftId, (draft) => ({
-        ...draft,
-        searchQuery,
-      })),
-    );
-  }
-
-  function selectManualFacility(draftId: string, name: string) {
-    const facilityName = name.trim();
-    if (!facilityName) return;
-
-    selectFacility(draftId, {
-      slug: makeManualFacilitySlug(facilityName),
-      name: facilityName,
-      category: "その他",
-      prefecture: "自分だけの場所",
-    });
-  }
-
-  function togglePhoto(draftId: string, photoId: string) {
-    setDrafts((current) =>
-      withUpdatedDraft(current, draftId, (draft) => {
-        const selected = draft.selectedPhotoIds.includes(photoId);
-        if (selected) {
-          const nextDraft = {
-            ...draft,
-            selectedPhotoIds: draft.selectedPhotoIds.filter((id) => id !== photoId),
-          };
-          return isFullMergeDraft(nextDraft)
-            ? { ...nextDraft, save: hasPhotoReplacement(nextDraft) }
-            : nextDraft;
-        }
-        if (isFullMergeDraft(draft)) {
-          if (selectedReplacementCount(draft) >= MAX_PHOTOS_PER_VISIT) return draft;
-          const nextDraft = {
-            ...draft,
-            selectedPhotoIds: [...draft.selectedPhotoIds, photoId],
-          };
-          return { ...nextDraft, save: hasPhotoReplacement(nextDraft) };
-        }
-        if (draft.selectedPhotoIds.length >= getAttachLimit(draft)) return draft;
-        return {
-          ...draft,
-          selectedPhotoIds: [...draft.selectedPhotoIds, photoId],
-        };
-      }),
-    );
-  }
-
-  function toggleExistingPhoto(draftId: string, photoId: string) {
-    setDrafts((current) =>
-      withUpdatedDraft(current, draftId, (draft) => {
-        if (!isFullMergeDraft(draft)) return draft;
-        const selectedExistingIds = selectedExistingPhotoIdsForDraft(draft);
-        const selected = selectedExistingIds.includes(photoId);
-        const nextExistingIds = selected
-          ? selectedExistingIds.filter((id) => id !== photoId)
-          : selectedReplacementCount(draft) >= MAX_PHOTOS_PER_VISIT
-            ? selectedExistingIds
-            : [...selectedExistingIds, photoId];
-        const nextDraft = {
-          ...draft,
-          selectedExistingPhotoIds: nextExistingIds,
-        };
-        return { ...nextDraft, save: hasPhotoReplacement(nextDraft) };
-      }),
-    );
-  }
-
-  function setCreateSeparate(draftId: string, createSeparate: boolean) {
-    setDrafts((current) =>
-      withUpdatedDraft(current, draftId, (draft) => {
-        const nextDraft = { ...draft, createSeparate };
-        const fullMerge = isFullMergeDraft(nextDraft);
-        const fullMergeSelection = fullMerge
-          ? normalizeFullMergeSelection(nextDraft)
-          : null;
-        const selectedPhotoIds = fullMerge
-          ? fullMergeSelection?.selectedPhotoIds ?? []
-          : normalizeSelectedPhotoIds(nextDraft);
-        const selectedExistingPhotoIds = fullMerge
-          ? fullMergeSelection?.selectedExistingPhotoIds ?? []
-          : null;
-        const resolvedDraft = {
-          ...nextDraft,
-          selectedPhotoIds,
-          selectedExistingPhotoIds,
-        };
-        return {
-          ...resolvedDraft,
-          save: fullMerge
-            ? hasPhotoReplacement(resolvedDraft)
-            : getAttachLimit(resolvedDraft) > 0,
-        };
-      }),
-    );
-  }
-
-  async function persistDraft(
-    draft: VisitDraft,
-    userId: string,
-  ): Promise<{ visitId: string; createdDraft: boolean }> {
-    const completed = completedSavesRef.current.get(draft.id);
-    if (completed) return completed;
-    const pending = newSavesRef.current.get(draft.id);
-    if (pending) return finishNewSave(draft.id, userId, pending);
-    const effectiveDraft = draft.createSeparate
-      ? draft
-      : (await resolveExistingMatches([draft], userId))[0];
-
-    if (isFullMergeDraft(effectiveDraft)) {
-      if (!effectiveDraft.existingMatch || !hasPhotoReplacement(effectiveDraft)) {
-        throw new Error("入れ替える写真を選んでください。");
-      }
-
-      const supabase = createClient();
-      const selectedExistingIds = new Set(
-        selectedExistingPhotoIdsForDraft(effectiveDraft),
-      );
-      const removedPhotos = effectiveDraft.existingMatch.photos.filter(
-        (photo) => !selectedExistingIds.has(photo.id),
-      );
-      const selectedPhotos = selectedPhotosForDraft(effectiveDraft).slice(
-        0,
-        Math.max(0, MAX_PHOTOS_PER_VISIT - selectedExistingIds.size),
-      );
-
-      if (removedPhotos.length === 0 || selectedPhotos.length === 0) {
-        throw new Error("入れ替える写真を選んでください。");
-      }
-
-      await saveManualPlaceCoordinatesForExistingVisit({
-        supabase,
-        visitId: effectiveDraft.existingMatch.id,
-        facilitySlug:
-          effectiveDraft.facilitySlug || effectiveDraft.existingMatch.facilitySlug,
-        selectedPhotos,
-      });
-
-      for (const photo of removedPhotos) {
-        const pathsToRemove = Array.from(
-          new Set([photo.storagePath, photo.thumbPath]),
-        );
-        const { error: deleteError } = await supabase
-          .from("visit_photos")
-          .delete()
-          .eq("id", photo.id)
-          .eq("visit_id", effectiveDraft.existingMatch.id);
-        if (deleteError) throw new Error(deleteError.message);
-
-        const { error: removeError } = await supabase.storage
-          .from("visit-photos")
-          .remove(pathsToRemove);
-        if (removeError) {
-          throw new Error(removeError.message);
-        }
-      }
-
-      for (const [index, photo] of selectedPhotos.entries()) {
-        await uploadPhoto({
-          file: photo.file,
-          takenOn: photo.takenOn,
-          visitId: effectiveDraft.existingMatch.id,
-          userId,
-          sortOrder: selectedExistingIds.size + index,
-        });
-      }
-
-      return { visitId: effectiveDraft.existingMatch.id, createdDraft: false };
-    }
-
-    const selectedPhotos = selectedPhotosForDraft(effectiveDraft).slice(
-      0,
-      getAttachLimit(effectiveDraft),
-    );
-
-    if (selectedPhotos.length === 0) {
-      throw new Error("添付できる写真がありません。");
-    }
-
-    if (effectiveDraft.existingMatch && !effectiveDraft.createSeparate) {
-      const supabase = createClient();
-      await saveManualPlaceCoordinatesForExistingVisit({
-        supabase,
-        visitId: effectiveDraft.existingMatch.id,
-        facilitySlug:
-          effectiveDraft.facilitySlug || effectiveDraft.existingMatch.facilitySlug,
-        selectedPhotos,
-      });
-      const startOrder = effectiveDraft.existingMatch.photoCount;
-      for (const [index, photo] of selectedPhotos.entries()) {
-        await uploadPhoto({
-          file: photo.file,
-          takenOn: photo.takenOn,
-          visitId: effectiveDraft.existingMatch.id,
-          userId,
-          sortOrder: startOrder + index,
-        });
-      }
-      return { visitId: effectiveDraft.existingMatch.id, createdDraft: false };
-    }
-
-    if (!hasQuickReactions(effectiveDraft.reactions)) {
-      throw new Error("参加した子どもごとに反応タグを1〜2個選んでください。");
-    }
+  async function persistDraft(draft: VisitDraft, userId: string) {
+    const saved = done.current.get(draft.id);
+    if (saved) return saved;
     const supabase = createClient();
-    const visitedDate = new Date(`${effectiveDraft.visitedOn}T00:00:00`);
-    const visitedYear = visitedDate.getFullYear();
-    const visitedMonth = visitedDate.getMonth() + 1;
-    const today = todayString();
-    const facilityName = effectiveDraft.facilityName.trim();
-    const facilitySlug =
-      effectiveDraft.facilitySlug || makeManualFacilitySlug(facilityName);
-    const visitPayload = {
-      user_id: userId,
-      facility_slug: facilitySlug,
-      facility_name: facilityName,
-      status: "published",
-      visited_on: effectiveDraft.visitedOn,
-      visited_year: visitedYear,
-      visited_month: visitedMonth,
-      date_precision: "exact",
-      is_past_entry: effectiveDraft.visitedOn < today,
-      family_revisit: null,
-      parent_fatigue: null,
-      parent_memo: effectiveDraft.parentMemo.trim() || null,
+    if (!draft.facility) throw new Error("施設を選んでください。");
+    const visits = (await readDayVisits([draft.visitedOn], userId))[draft.visitedOn];
+    const match = existingMatch(draft, visits);
+    const photos = draft.photos.filter((photo) => draft.selectedPhotoIds.includes(photo.localId));
+    if (!photos.length || photos.length > slotsForDay(visits)) throw new Error(DAILY_PHOTO_LIMIT_MESSAGE);
+
+    if (match) {
+      await uploadVisitPhotos({ photos, visitId: match.id, userId, startOrder: countPhotos(match) });
+      try {
+        await saveManualPlaceCoordinatesForExistingVisit({
+          supabase, visitId: match.id, facilitySlug: match.facility_slug, selectedPhotos: photos,
+        });
+      } catch {
+        setNotice("写真は保存されました。地図用の位置を更新できませんでした。");
+      }
+      return { visitId: match.id, created: false, status: match.status };
+    }
+
+    if (!hasQuickReactions(draft.reactions)) throw new Error("子どもの反応タグを選んでください。");
+    const { slug, name } = draft.facility;
+    const payload = {
+      user_id: userId, facility_slug: slug, facility_name: name, status: "published",
+      visited_on: draft.visitedOn, visited_year: Number(draft.visitedOn.slice(0, 4)), visited_month: Number(draft.visitedOn.slice(5, 7)),
+      date_precision: "exact", is_past_entry: draft.visitedOn < tokyoVisitDate(),
+      family_revisit: null, parent_fatigue: null, ...draft.details, parent_memo: draft.parentMemo.trim() || null,
     };
-    const placeCoordinates = isManualFacilitySlug(facilitySlug)
-      ? selectedPhotos.find((photo) => photo.gps)?.gps ?? null
-      : null;
-    let visitResult = placeCoordinates
-      ? await supabase
-          .from("visits")
-          .insert({
-            ...visitPayload,
-            place_latitude: placeCoordinates.latitude,
-            place_longitude: placeCoordinates.longitude,
-          })
-          .select("id")
-          .single()
-      : await supabase.from("visits").insert(visitPayload).select("id").single();
-
-    if (
-      placeCoordinates &&
-      isMissingVisitCoordinateColumnError(visitResult.error)
-    ) {
-      console.warn(
-        "visit place coordinate columns are not applied; saving without coordinates",
-      );
-      visitResult = await supabase
-        .from("visits")
-        .insert(visitPayload)
-        .select("id")
-        .single();
+    const position = isManualFacilitySlug(slug) ? photos.find((photo) => photo.gps)?.gps : null;
+    const withCoordinates = position
+      ? { ...payload, place_latitude: position.latitude, place_longitude: position.longitude }
+      : payload;
+    let result = await supabase.from("visits").insert(withCoordinates).select("id").single();
+    if (position && isMissingVisitCoordinateColumnError(result.error)) {
+      result = await supabase.from("visits").insert(payload).select("id").single();
     }
-
-    const { data: visit, error: visitError } = visitResult;
-
-    if (visitError || !visit) {
-      throw new Error(visitError?.message ?? "記録の保存に失敗しました。");
-    }
-
+    if (result.error || !result.data) throw new Error("記録を保存できませんでした。");
+    const visitId = result.data.id;
     try {
-      await insertQuickChildren(visit.id, effectiveDraft.visitedOn, effectiveDraft.reactions);
+      await insertQuickChildren(visitId, draft.visitedOn, draft.reactions, draft.childAnswers);
+      await uploadVisitPhotos({ photos, visitId, userId, startOrder: 0 });
     } catch (error) {
-      const cleanup = await supabase.from("visits").delete().eq("id", visit.id).eq("user_id", userId);
+      const cleanup = await supabase.from("visits").delete().eq("id", visitId).eq("user_id", userId);
       if (cleanup.error) {
-        setSaveBlocked(true);
-        throw new Error("記録の保存を完了できませんでした。おでかけ履歴を確認してください。");
+        const result = { visitId, created: true, status: "published" };
+        done.current.set(draft.id, result);
+        setSavedIds([...done.current.keys()]);
+        throw new Error("写真の保存を完了できませんでした。この候補はおでかけ履歴から確認してください。");
       }
       throw error;
     }
-    const progress = { visitId: visit.id, photos: selectedPhotos, uploaded: 0 };
-    newSavesRef.current.set(draft.id, progress);
-    setPersistedDraftIds((current) => [...current, draft.id]);
-    return finishNewSave(draft.id, userId, progress);
-  }
-
-  async function finishNewSave(draftId: string, userId: string, progress: { visitId: string; photos: DraftPhoto[]; uploaded: number }) {
-    if (PHOTO_UPLOAD_ENABLED) {
-      while (progress.uploaded < progress.photos.length) {
-        const photo = progress.photos[progress.uploaded];
-        await uploadPhoto({
-          file: photo.file,
-          takenOn: photo.takenOn,
-          visitId: progress.visitId,
-          userId,
-          sortOrder: progress.uploaded,
-        });
-        progress.uploaded += 1;
-      }
-    }
-    const result = { visitId: progress.visitId, createdDraft: true };
-    completedSavesRef.current.set(draftId, result);
-    return result;
+    return { visitId, created: true, status: "published" };
   }
 
   async function saveDrafts() {
-    if (!canSave || submissionLock.current) return;
-    submissionLock.current = true;
+    if (lock.current || !selected.length || daysFailed) return;
+    if (missing.length) {
+      focusField(missing[0].target);
+      return;
+    }
+    lock.current = true;
     setSaving(true);
     setError(null);
-
     try {
-      const supabase = createClient();
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
-
-      if (userError || !user) {
-        throw new Error("ログインが必要です。");
+      const { data: { user } } = await createClient().auth.getUser();
+      if (!user) throw new Error("ログインが必要です。");
+      for (const draft of selected) {
+        done.current.set(draft.id, await persistDraft(draft, user.id));
+        setSavedIds([...done.current.keys()]);
       }
-
-      const draftsToSave = selectedDrafts;
-      const createdDraftIds: string[] = [];
-      let lastVisitId: string | null = null;
-      for (const draft of draftsToSave) {
-        const result = await persistDraft(draft, user.id);
-        lastVisitId = result.visitId;
-        if (result.createdDraft) createdDraftIds.push(result.visitId);
-      }
-
-      replaceDrafts([]);
-      if (createdDraftIds.length > 0) {
-        storeVisitCompletion({ visitId: createdDraftIds[0], batchIds: createdDraftIds, entryMethod: "photo_publish" });
+      const results = [...done.current.values()];
+      const created = results.filter((result) => result.created).map((result) => result.visitId);
+      const matchedPublished = results.filter((result) => !result.created && result.status === "published").map((result) => result.visitId);
+      const draftVisit = results.find((result) => result.status === "draft");
+      if (created.length || matchedPublished.length) {
+        const visitIds = [...created, ...matchedPublished];
+        storeVisitCompletion({
+          visitId: visitIds[0], batchIds: [...visitIds, ...(draftVisit ? [draftVisit.visitId] : [])],
+          entryMethod: "photo_publish", createdCount: created.length,
+        });
         router.push("/mypage/visits/complete");
-      } else if (lastVisitId && draftsToSave.length === 1) {
-        storeVisitEdit({ visitId: lastVisitId });
+      } else if (draftVisit) {
+        storeVisitEdit({ visitId: draftVisit.visitId });
         router.push("/mypage/visits/edit");
-      } else {
-        router.push("/mypage/visits");
       }
     } catch (caughtError) {
-      setError(
-        caughtError instanceof Error
-          ? caughtError.message
-          : "一括作成に失敗しました。",
-      );
+      setError(caughtError instanceof Error ? caughtError.message : "一括作成に失敗しました。");
       setSaving(false);
     } finally {
-      submissionLock.current = false;
+      lock.current = false;
     }
   }
 
-  return (
-    <div className="mx-auto max-w-3xl px-4 py-6 space-y-5">
-      <Link
-        href="/mypage"
-        className="text-slate-400 hover:text-slate-600 transition-colors"
-      >
-        ← マイページ
-      </Link>
-
-      <div className="space-y-1">
-        <h1 className="text-xl font-bold text-slate-900">
-          写真からおでかけ記録を作る
-        </h1>
-        <p className="text-sm leading-relaxed text-slate-500">
-          スマホの写真を選ぶだけ。撮影日と撮影場所から、行った日付と施設を自動で下書きにします。
-          あとから子どもの様子を足して公開できます。
-        </p>
-      </div>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div className="space-y-1">
-            <p className="text-sm font-bold text-slate-800">写真を選択</p>
-            <p className="text-xs leading-relaxed text-slate-500">
-              最大{MAX_BATCH_PHOTOS}枚。日付と場所の候補を自動入力します。
-              選択時点ではアップロードしません。
-              未登録の場所を自分だけの場所として記録する場合は、地図表示に必要な座標だけを保存します。
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => inputRef.current?.click()}
-            disabled={preparing || saving}
-            className="shrink-0 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-brand-dark disabled:opacity-50"
-          >
-            {preparing ? "読み取り中..." : "写真を選ぶ"}
-          </button>
-        </div>
-        <input
-          ref={inputRef}
-          type="file"
-          accept="image/*"
-          multiple
-          className="hidden"
-          disabled={preparing || saving}
-          onChange={handleFileChange}
-        />
-        {notice && (
-          <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
-            {notice}
-          </p>
-        )}
-        {error && (
-          <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">
-            {error}
-          </p>
-        )}
-        {photoCount > 0 && (
-          <p className="text-xs text-slate-500">
-            {photoCount}枚から{drafts.length}件の候補を作成しました。
-          </p>
-        )}
-      </section>
-
-      {drafts.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
-          写真を選ぶと、ここに確認用のドラフトが表示されます。
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {drafts.map((draft, index) => {
-            const attachLimit = getAttachLimit(draft);
-            const isMerge = Boolean(draft.existingMatch) && !draft.createSeparate;
-            const isFullMerge = isFullMergeDraft(draft);
-            const replacementSelectedCount = selectedReplacementCount(draft);
-            const replacementChanged = hasPhotoReplacement(draft);
-            const selectedCandidate = draft.candidates.find(
-              (candidate) => candidate.slug === draft.facilitySlug,
-            );
-            const showSelectedFacilityCard =
-              Boolean(draft.facilityName) && !selectedCandidate;
-            const draftSearchResults = searchResults[draft.id] ?? [];
-            const isSearchingFacility = Boolean(searchingDraftIds[draft.id]);
-            const searchQuery = draft.searchQuery.trim();
-            const hasCompletedFacilitySearch = Object.prototype.hasOwnProperty.call(
-              searchResults,
-              draft.id,
-            );
-            const hasExactFacilityName = draftSearchResults.some(
-              (result) =>
-                normalizeFacilityName(result.name) ===
-                normalizeFacilityName(searchQuery),
-            );
-            const canSelectManualFacility =
-              searchQuery.length >= 2 &&
-              hasCompletedFacilitySearch &&
-              !isSearchingFacility &&
-              !hasExactFacilityName;
-            const isSelectedManualFacility = isManualFacilitySlug(
-              draft.facilitySlug,
-            );
-            return (
-            <article
-              key={draft.id}
-              className="rounded-xl border border-slate-200 bg-white p-4 space-y-4"
-            >
-              <fieldset disabled={saving || persistedDraftIds.includes(draft.id)} className="min-w-0 space-y-4">
-              <div className="flex items-start justify-between gap-3">
-                <label className="flex min-w-0 items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={draft.save}
-                    disabled={isFullMerge && !replacementChanged}
-                    onChange={() =>
-                      setDrafts((current) =>
-                        withUpdatedDraft(current, draft.id, (item) => ({
-                          ...item,
-                          save: !item.save,
-                        })),
-                      )
-                    }
-                    className="h-4 w-4 accent-brand"
-                  />
-                  <span className="font-bold text-slate-900">
-                    候補 {index + 1}
-                  </span>
-                  {isMerge && (
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
-                      {isFullMerge ? "写真入れ替え" : "写真追加"}
-                    </span>
-                  )}
-                  {draft.createSeparate && (
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-700">
-                      新規記録
-                    </span>
-                  )}
-                </label>
-                <span className="shrink-0 text-xs text-slate-400">
-                  写真 {draft.photos.length}枚
-                </span>
-              </div>
-
-              {draft.existingMatch && (
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs leading-relaxed text-emerald-800">
-                  <p className="font-bold">
-                    {isFullMerge
-                      ? "この記録は写真が2枚あります。"
-                      : "この日の記録はすでにあります。写真だけ追加できます。"}
-                  </p>
-                  <p className="mt-1">
-                    {isFullMerge
-                      ? "残す2枚を選ぶと、外した写真は削除して入れ替えます。公開状態は既存記録のままです。"
-                      : `既存写真 ${draft.existingMatch.photoCount}枚 / 追加可能 ${Math.max(
-                          0,
-                          MAX_PHOTOS_PER_VISIT - draft.existingMatch.photoCount,
-                        )}枚。公開状態は既存記録のままです。`}
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    <Link
-                      href={`/mypage/visits/${draft.existingMatch.id}`}
-                      className="font-bold text-emerald-700 underline underline-offset-2"
-                    >
-                      既存記録を開く
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => setCreateSeparate(draft.id, !draft.createSeparate)}
-                      className="font-bold text-emerald-700 underline underline-offset-2"
-                    >
-                      {draft.createSeparate
-                        ? "既存記録に写真追加へ戻す"
-                        : "別の記録として作成"}
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              <div className="grid gap-4 sm:grid-cols-[180px_1fr]">
-                <section className="space-y-2">
-                  <label className="block text-xs font-bold text-slate-600">
-                    訪問日
-                  </label>
-                  <input
-                    type="date"
-                    value={draft.visitedOn}
-                    onChange={(event) =>
-                      setDrafts((current) =>
-                        withUpdatedDraft(current, draft.id, (item) => ({
-                          ...item,
-                          visitedOn: event.target.value,
-                        })),
-                      )
-                    }
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand"
-                  />
-                  <p className="text-[11px] text-slate-400">
-                    {draft.detectedDate
-                      ? `EXIF撮影日: ${draft.detectedDate}`
-                      : "撮影日なし: 今日を仮入力"}
-                  </p>
-                </section>
-
-                <section className="space-y-2">
-                  <p className="text-xs font-bold text-slate-600">施設</p>
-                  {showSelectedFacilityCard && (
-                    <div className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2">
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-bold text-emerald-700">
-                          {isSelectedManualFacility
-                            ? "自分だけの場所として選択中"
-                            : "選択中"}
-                        </p>
-                        <div className="mt-0.5 flex items-center gap-2">
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
-                            ✓
-                          </span>
-                          <p className="truncate text-sm font-bold text-emerald-950">
-                            {draft.facilityName}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                  {draft.candidates.length > 0 ? (
-                    <div className="space-y-2">
-                      {draft.candidates.map((candidate) => {
-                        const candidateSelected =
-                          draft.facilitySlug === candidate.slug;
-                        return (
-                          <label
-                            key={candidate.slug}
-                            className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm transition-colors ${
-                              candidateSelected
-                                ? "border-brand bg-emerald-50 shadow-sm"
-                                : "border-slate-200 bg-white"
-                            }`}
-                          >
-                            <input
-                              type="radio"
-                              name={`facility-${draft.id}`}
-                              checked={candidateSelected}
-                              onChange={() => selectFacility(draft.id, candidate)}
-                              className="mt-0.5 h-4 w-4 accent-brand"
-                            />
-                            <span className="min-w-0 flex-1">
-                              <span
-                                className={`block font-semibold ${
-                                  candidateSelected
-                                    ? "text-emerald-950"
-                                    : "text-slate-800"
-                                }`}
-                              >
-                                {candidate.name}
-                              </span>
-                              <span
-                                className={`block text-xs ${
-                                  candidateSelected
-                                    ? "text-emerald-700"
-                                    : "text-slate-400"
-                                }`}
-                              >
-                                {candidate.prefecture} / {candidate.category} /{" "}
-                                {formatDistance(candidate.distanceKm)}
-                              </span>
-                            </span>
-                            {candidateSelected && (
-                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">
-                                ✓
-                              </span>
-                            )}
-                          </label>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500">
-                      位置情報なし、または近い施設を特定できませんでした。施設名で検索してください。
-                    </p>
-                  )}
-
-                  <div className="relative">
-                    <input
-                      type="text"
-                      value={draft.searchQuery}
-                      onChange={(event) =>
-                        setDraftSearchQuery(draft.id, event.target.value)
-                      }
-                      placeholder="施設名を検索"
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand"
-                    />
-                    {isSearchingFacility && (
-                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">
-                        検索中
-                      </span>
-                    )}
-                  </div>
-
-                  {draftSearchResults.length > 0 && (
-                    <div className="rounded-lg border border-slate-200 bg-white py-1 shadow-sm">
-                      {draftSearchResults.map((result) => (
-                        <button
-                          key={result.slug}
-                          type="button"
-                          onClick={() => selectFacility(draft.id, result)}
-                          className="block w-full px-3 py-2 text-left transition-colors hover:bg-slate-50"
-                        >
-                          <span className="block text-sm font-medium text-slate-800">
-                            {result.name}
-                          </span>
-                          <span className="block text-xs text-slate-400">
-                            {result.prefecture} / {result.category}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  {canSelectManualFacility && (
-                    <div className="rounded-lg border border-dashed border-brand/40 bg-emerald-50/60 p-3">
-                      {draftSearchResults.length === 0 && (
-                        <p className="mb-2 text-xs leading-relaxed text-slate-600">
-                          登録施設に一致する場所が見つかりませんでした。
-                        </p>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() =>
-                          selectManualFacility(draft.id, searchQuery)
-                        }
-                        className="w-full rounded-lg border border-brand bg-white px-3 py-2 text-left text-sm font-bold text-brand transition-colors hover:bg-emerald-50"
-                      >
-                        「{searchQuery}」をこの名前で記録する
-                      </button>
-                      <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
-                        公開施設には追加されず、あなたのおでかけ記録だけに保存されます。
-                      </p>
-                    </div>
-                  )}
-                </section>
-              </div>
-
-              {draft.facilitySlug && (!draft.existingMatch || draft.createSeparate) && (
-                <div className="space-y-3">
-                  <QuickVisitReactions value={draft.reactions} disabled={saving || persistedDraftIds.includes(draft.id)} onChange={(reactions) => setDrafts((current) => withUpdatedDraft(current, draft.id, (item) => ({ ...item, reactions })))} />
-                  <details>
-                    <summary className="cursor-pointer text-sm">コメント（任意）</summary>
-                    <textarea aria-label="コメント" disabled={saving || persistedDraftIds.includes(draft.id)} value={draft.parentMemo} onChange={(event) => setDrafts((current) => withUpdatedDraft(current, draft.id, (item) => ({ ...item, parentMemo: event.target.value })))} className="mt-2 w-full rounded-lg border border-slate-200 p-2 text-sm" />
-                  </details>
-                </div>
-              )}
-
-              <section className="space-y-2">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs font-bold text-slate-600">
-                    {isFullMerge ? "残す写真" : "添付写真"}
-                  </p>
-                  <p className="text-[11px] text-slate-400">
-                    {isFullMerge
-                      ? `${replacementSelectedCount}/${MAX_PHOTOS_PER_VISIT}枚`
-                      : `${draft.selectedPhotoIds.length}/${attachLimit}枚`}
-                  </p>
-                </div>
-                {isFullMerge ? (
-                  <>
-                    <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500">
-                      残す写真を2枚まで選んでください。既定は保存済み2枚のままです。
-                    </p>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                      {(draft.existingMatch?.photos ?? []).map((photo) => {
-                        const selected =
-                          selectedExistingPhotoIdsForDraft(draft).includes(photo.id);
-                        const cannotAdd =
-                          !selected &&
-                          replacementSelectedCount >= MAX_PHOTOS_PER_VISIT;
-                        return (
-                          <label
-                            key={photo.id}
-                            className={`overflow-hidden rounded-lg border bg-white ${
-                              selected ? "border-brand" : "border-slate-200"
-                            } ${cannotAdd ? "opacity-60" : ""}`}
-                          >
-                            <div className="relative aspect-square bg-slate-100">
-                              {photo.thumbUrl ? (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img
-                                  src={photo.thumbUrl}
-                                  alt="保存済みの写真"
-                                  className="h-full w-full object-cover"
-                                />
-                              ) : (
-                                <span className="flex h-full w-full items-center justify-center px-2 text-xs text-slate-400">
-                                  写真を表示できません
-                                </span>
-                              )}
-                              <span className="absolute left-1.5 top-1.5 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-slate-600 shadow-sm">
-                                保存済み
-                              </span>
-                            </div>
-                            <div className="flex items-start gap-2 px-2 py-1.5">
-                              <input
-                                type="checkbox"
-                                checked={selected}
-                                disabled={cannotAdd}
-                                onChange={() => toggleExistingPhoto(draft.id, photo.id)}
-                                className="mt-0.5 h-4 w-4 accent-brand"
-                              />
-                              <span className="min-w-0 text-[11px] leading-relaxed text-slate-500">
-                                {selected ? "残す" : "削除予定"}
-                              </span>
-                            </div>
-                          </label>
-                        );
-                      })}
-                      {draft.photos.map((photo) => {
-                        const selected = draft.selectedPhotoIds.includes(photo.localId);
-                        const cannotAdd =
-                          !selected &&
-                          replacementSelectedCount >= MAX_PHOTOS_PER_VISIT;
-                        return (
-                          <label
-                            key={photo.localId}
-                            className={`overflow-hidden rounded-lg border bg-white ${
-                              selected ? "border-brand" : "border-slate-200"
-                            } ${cannotAdd ? "opacity-60" : ""}`}
-                          >
-                            <div className="relative aspect-square bg-slate-100">
-                              <Image
-                                src={photo.previewUrl}
-                                alt="今回選んだ写真"
-                                fill
-                                sizes="180px"
-                                className="object-cover"
-                                unoptimized
-                              />
-                              <span className="absolute left-1.5 top-1.5 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-brand shadow-sm">
-                                今回
-                              </span>
-                            </div>
-                            <div className="flex items-start gap-2 px-2 py-1.5">
-                              <input
-                                type="checkbox"
-                                checked={selected}
-                                disabled={cannotAdd}
-                                onChange={() => togglePhoto(draft.id, photo.localId)}
-                                className="mt-0.5 h-4 w-4 accent-brand"
-                              />
-                              <span className="min-w-0 text-[11px] leading-relaxed text-slate-500">
-                                {photo.takenOn ?? "撮影日なし"}
-                                <br />
-                                {photo.hasGps ? "位置情報あり" : "位置情報なし"}
-                              </span>
-                            </div>
-                          </label>
-                        );
-                      })}
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    {draft.photos.length > attachLimit && attachLimit > 0 && (
-                      <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
-                        添付は{attachLimit}枚までです。残り
-                        {draft.photos.length - attachLimit}
-                        枚は記録に添付されません。
-                      </p>
-                    )}
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                      {draft.photos.map((photo) => {
-                        const selected = draft.selectedPhotoIds.includes(photo.localId);
-                        const cannotAdd =
-                          !selected &&
-                          draft.selectedPhotoIds.length >= attachLimit;
-                        return (
-                          <label
-                            key={photo.localId}
-                            className={`overflow-hidden rounded-lg border bg-white ${
-                              selected ? "border-brand" : "border-slate-200"
-                            } ${cannotAdd ? "opacity-60" : ""}`}
-                          >
-                            <div className="relative aspect-square bg-slate-100">
-                              <Image
-                                src={photo.previewUrl}
-                                alt="添付候補の写真"
-                                fill
-                                sizes="180px"
-                                className="object-cover"
-                                unoptimized
-                              />
-                            </div>
-                            <div className="flex items-start gap-2 px-2 py-1.5">
-                              <input
-                                type="checkbox"
-                                checked={selected}
-                                disabled={cannotAdd}
-                                onChange={() => togglePhoto(draft.id, photo.localId)}
-                                className="mt-0.5 h-4 w-4 accent-brand"
-                              />
-                              <span className="min-w-0 text-[11px] leading-relaxed text-slate-500">
-                                {photo.takenOn ?? "撮影日なし"}
-                                <br />
-                                {photo.hasGps ? "位置情報あり" : "位置情報なし"}
-                              </span>
-                            </div>
-                          </label>
-                        );
-                      })}
-                    </div>
-                  </>
-                )}
-              </section>
-              </fieldset>
-            </article>
-            );
-          })}
-
-          <div className="sticky bottom-3 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur">
-            <button
-              type="button"
-              onClick={saveDrafts}
-              disabled={!canSave}
-              className="w-full rounded-xl bg-brand py-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark disabled:opacity-40 disabled:hover:bg-brand"
-            >
-              {saving
-                ? "保存中..."
-                : `チェックした${selectedDrafts.length}件を一括作成`}
-            </button>
-            <p className="mt-2 text-center text-[11px] text-slate-400">
-              写真は再エンコードしてEXIF等を削除します。自分だけの場所には地図用の座標だけを保存します。
-            </p>
-          </div>
-        </div>
-      )}
+  return <section className="space-y-4" aria-label="写真から記録する">
+    <div className="space-y-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-amber-100">
+      <h2 className="text-lg font-black text-slate-950">写真から記録する</h2>
+      <p className="text-sm font-bold text-slate-800">写真は1日2枚まで</p>
+      <p className="text-xs leading-relaxed text-slate-600">撮影日で写真をまとめ、場所の候補を出すために端末で位置情報を読み取り、写真からはアップロード前に取り除きます。</p>
+      <button type="button" disabled={!ready || preparing || saving || savedIds.length > 0}
+        onClick={() => inputRef.current?.click()}
+        className="w-full rounded-xl bg-brand px-4 py-3 text-sm font-bold text-white hover:bg-brand-dark disabled:opacity-50">
+        {preparing ? "写真を読み取り中..." : drafts.length ? "写真を選び直す" : "写真を選ぶ"}
+      </button>
+      <input ref={inputRef} type="file" accept="image/*" multiple className="hidden" onChange={handleFileChange} />
+      <p className="text-xs text-slate-500">一度に{MAX_BATCH_PHOTOS}枚まで選べます。</p>
+      {notice && <p className="text-xs text-amber-800">{notice}</p>}
     </div>
-  );
+    {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+    {drafts.map((draft, index) => {
+      const visits = days[draft.visitedOn];
+      const slots = visits && slotsForDay(visits);
+      const match = visits && existingMatch(draft, visits);
+      const complete = savedIds.includes(draft.id);
+      return <article key={draft.id} className="space-y-4 rounded-2xl bg-white p-4 ring-1 ring-slate-200" aria-label={`候補${index + 1}`}>
+        <fieldset disabled={preparing || saving || complete} className="min-w-0 space-y-4">
+          <legend className="sr-only">候補{index + 1}</legend>
+          <label className="flex items-center gap-2 text-sm font-bold">
+            <input type="checkbox" className="accent-brand" checked={draft.save}
+              disabled={slots === 0 && !draft.save}
+              onChange={() => updateDraft(draft.id, { save: !draft.save })} />
+            候補{index + 1}を保存 {complete && "（保存済み）"}
+          </label>
+          <label className="block text-sm font-bold">
+            訪問日
+            <input id={`${draft.id}-date`} type="date" value={draft.visitedOn}
+              onChange={(event) => updateDraft(draft.id, {
+                visitedOn: event.target.value, save: days[event.target.value] ? slotsForDay(days[event.target.value]) > 0 : true,
+                selectedPhotoIds: draft.photos.slice(0, days[event.target.value]
+                  ? slotsForDay(days[event.target.value]) : photoSlots(0)).map((photo) => photo.localId),
+              })}
+              className="mt-1 block max-w-full rounded-lg border border-slate-200 px-3 py-2" />
+          </label>
+          {!draft.detectedDate && <p className="text-xs text-slate-600">撮影日を読み取れませんでした。訪問日を確認してください。</p>}
+          <FacilityPicker id={draft.id} facility={draft.facility} candidates={draft.candidates}
+            onSelect={(facility) => updateDraft(draft.id, { facility, separate: false })} />
+          {draft.separate && <button type="button" className="text-xs font-bold text-brand underline"
+            onClick={() => updateDraft(draft.id, { separate: false })}>保存済みの記録に戻す</button>}
+          <section id={`${draft.id}-photos`} tabIndex={-1} className="space-y-2">
+            <h3 className="text-sm font-bold">残す写真 {draft.selectedPhotoIds.length}枚</h3>
+            {slots === 0
+              ? <p className="text-xs font-bold text-amber-800">この日は写真を追加できません。写真は1日2枚までです。</p>
+              : slots === 1
+                ? <p className="text-xs text-slate-600">この日はあと1枚</p>
+                : null}
+            {Boolean(slots && draft.photos.length > slots) &&
+              <p className="text-xs text-slate-600">別の写真をタップすると入れ替わります。</p>}
+            <div className="flex flex-wrap gap-2">
+              {draft.photos.map((photo, photoIndex) => {
+                const kept = draft.selectedPhotoIds.includes(photo.localId);
+                return <button type="button" key={photo.localId} aria-label={`写真${photoIndex + 1}を残す`}
+                  aria-pressed={kept} disabled={!slots} onClick={() => updateDraft(draft.id, {
+                    selectedPhotoIds: togglePhotoSelection(draft.selectedPhotoIds, photo.localId, slots ?? 0),
+                  })}
+                  className={`w-[4.75rem] overflow-hidden rounded-lg border-2 text-[10px] disabled:opacity-70 ${kept ? "border-brand bg-emerald-50" : "border-slate-200 bg-white"}`}>
+                  <div className="relative aspect-square bg-slate-100">
+                    <Image src={photo.previewUrl} alt="" fill sizes="76px" className="object-contain" unoptimized />
+                  </div>
+                  <span className="block px-1 py-1">{kept ? "残す" : "保存しない"}</span>
+                </button>;
+              })}
+            </div>
+          </section>
+          {match ? (
+            <div className="space-y-2 rounded-lg bg-sky-50 p-3 text-xs text-slate-700">
+              <p>同じ日・場所の<Link className="font-bold text-brand underline" href={`/mypage/visits/${match.id}`}>保存済みの記録</Link>に写真を追加します。</p>
+              {Boolean(slots) && <button type="button" className="font-bold text-brand underline"
+                onClick={() => updateDraft(draft.id, { separate: true })}>新しい記録にする</button>}
+              {slots === 0 && <p>写真を入れ替えるときは、保存済みの記録を開いて編集してください。</p>}
+            </div>
+          ) : Boolean(slots) && <>
+            <fieldset id={`${draft.id}-children`} tabIndex={-1} className="min-w-0 space-y-3">
+              <legend className="text-sm font-bold">参加した子ども・反応タグ</legend>
+              {!childrenOptions.length && <Link href="/mypage/children/new" className="text-sm font-bold text-brand underline">子どもを登録する</Link>}
+              {childrenOptions.map((child) => {
+                const checked = child.id in draft.reactions;
+                const answers = draft.childAnswers[child.id] ?? defaultAnswers;
+                const changeAnswers = (patch: Partial<VisitChildAnswers>) =>
+                  updateDraft(draft.id, { childAnswers: { ...draft.childAnswers, [child.id]: { ...answers, ...patch } } });
+                return <div key={child.id} className="min-w-0 space-y-3 rounded-xl border border-slate-200 p-3">
+                  <label className="flex items-center gap-2 text-sm font-bold">
+                    <input type="checkbox" className="accent-brand" checked={checked} onChange={() => {
+                      const reactions = { ...draft.reactions };
+                      if (checked) delete reactions[child.id]; else reactions[child.id] = [];
+                      updateDraft(draft.id, { reactions });
+                    }} />{child.nickname}
+                  </label>
+                  {checked && <>
+                    <div id={`${draft.id}-interest-${child.id}`} tabIndex={-1}>
+                      <VisitReactionQuestion nickname={child.nickname} kind="interest" tags={interestTags}
+                        selectedIds={draft.reactions[child.id]} otherNote={answers.interestNote} limit={2}
+                        onNote={(interestNote) => changeAnswers({ interestNote })}
+                        onToggle={(id) => {
+                          const ids = draft.reactions[child.id];
+                          updateDraft(draft.id, { reactions: { ...draft.reactions, [child.id]: togglePhotoSelection(ids, id, 2) } });
+                        }} />
+                    </div>
+                    <div id={`${draft.id}-satisfaction-${child.id}`} tabIndex={-1}>
+                      <VisitChildSatisfaction value={answers.satisfaction ?? ""} onChange={(satisfaction) => changeAnswers({ satisfaction })} />
+                    </div>
+                    <details>
+                      <summary className="cursor-pointer text-sm font-bold text-slate-700">{child.nickname}の様子（任意）</summary>
+                      <div className="mt-2">
+                        <VisitReactionQuestion nickname={child.nickname} kind="behavior" tags={behaviorTags}
+                          selectedIds={answers.behaviorIds} otherNote={answers.behaviorNote}
+                          onNote={(behaviorNote) => changeAnswers({ behaviorNote })}
+                          onToggle={(id) => changeAnswers({
+                            behaviorIds: answers.behaviorIds.includes(id)
+                              ? answers.behaviorIds.filter((item) => item !== id) : [...answers.behaviorIds, id],
+                          })} />
+                      </div>
+                    </details>
+                  </>}
+                </div>;
+              })}
+            </fieldset>
+            <details className="rounded-lg bg-slate-50 p-3">
+              <summary className="cursor-pointer text-sm font-bold">くわしく記録</summary>
+              <div className="mt-3">
+                <VisitDetailQuestions fields={draft.details} includeFamily
+                  onChange={(fields) => updateDraft(draft.id, { details: { ...draft.details, ...fields } })} />
+              </div>
+            </details>
+            <label className="block text-sm font-bold">
+              日記・メモ（任意）
+              <textarea value={draft.parentMemo} onChange={(event) => updateDraft(draft.id, { parentMemo: event.target.value })}
+                rows={2} className="mt-1 block w-full rounded-lg border border-slate-200 p-2 text-sm font-normal" />
+            </label>
+          </>}
+        </fieldset>
+      </article>;
+    })}
+    {drafts.length > 0 && <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+      {error && <p className="text-xs text-red-700">{error}</p>}
+      {daysFailed && <button type="button" className="text-sm font-bold text-brand underline"
+        onClick={() => setRetryDays((value) => value + 1)}>保存済み写真をもう一度確認する</button>}
+      {missing.length > 0 && <ul className="space-y-1" aria-label="保存前に確認する項目">
+        {missing.map(({ target, message }) => <li key={target}>
+          <button type="button" className="text-left text-xs font-bold text-brand underline"
+            onClick={() => focusField(target)}>{message}</button>
+        </li>)}
+      </ul>}
+      {!selected.length && <p className="text-xs text-slate-600">保存できる候補がありません。写真と訪問日を確認してください。</p>}
+      <button type="button" onClick={saveDrafts} disabled={preparing || saving || daysFailed || !selected.length}
+        className="w-full rounded-xl bg-brand px-3 py-3 text-sm font-bold text-white hover:bg-brand-dark disabled:opacity-50">
+        {saving ? "保存中..." : `チェックした${selected.length}件を一括作成`}
+      </button>
+    </div>}
+  </section>;
+}
+
+function FacilityPicker({ id, candidates, facility, onSelect }: {
+  id: string;
+  candidates: FacilityCandidate[];
+  facility: FacilityChoice | null;
+  onSelect: (facility: FacilityChoice) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [search, setSearch] = useState<{ query: string; results: FacilityChoice[]; error?: boolean } | null>(null);
+  const term = query.trim();
+  useEffect(() => {
+    if (term.length < 2) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/facilities/search?q=${encodeURIComponent(term)}`, { signal: controller.signal });
+        if (!response.ok) throw new Error();
+        const data = (await response.json()) as { results?: FacilityChoice[] };
+        if (!controller.signal.aborted) setSearch({ query: term, results: data.results ?? [] });
+      } catch {
+        if (!controller.signal.aborted) setSearch({ query: term, results: [], error: true });
+      }
+    }, 300);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [term]);
+
+  const results = term.length >= 2 && search?.query === term ? search.results : [];
+  const selectedInCandidates = candidates.some((item) => item.slug === facility?.slug);
+  function select(choice: FacilityChoice) {
+    onSelect(choice);
+    setQuery("");
+  }
+  return <section className="space-y-2">
+    <label htmlFor={`${id}-facility`} className="text-sm font-bold">おでかけ先</label>
+    {facility && !selectedInCandidates && <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-900">{facility.name}</p>}
+    {candidates.map((candidate) => <button type="button" key={candidate.slug} onClick={() => select(candidate)}
+      aria-pressed={candidate.slug === facility?.slug}
+      className={`block w-full rounded-lg border px-3 py-2 text-left text-sm ${candidate.slug === facility?.slug ? "border-brand bg-emerald-50 font-bold text-emerald-900" : "border-slate-200"}`}>
+      {candidate.name}<span className="block text-xs text-slate-600">{candidate.prefecture} / {formatDistance(candidate.distanceKm)}</span>
+    </button>)}
+    <input id={`${id}-facility`} placeholder="施設名で検索" value={query} onChange={(event) => setQuery(event.target.value)}
+      className="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+    {term.length >= 2 && search?.query !== term && <p className="text-xs text-slate-500">検索中...</p>}
+    {search?.query === term && search.error && <p className="text-xs text-red-700">施設を検索できませんでした。</p>}
+    {results.map((choice) => <button type="button" key={choice.slug} onClick={() => select(choice)}
+      className="block w-full rounded-lg border border-slate-200 px-3 py-2 text-left text-sm">{choice.name}</button>)}
+    {term.length >= 2 && search?.query === term && !search.error && !results.some((choice) => choice.name === term) &&
+      <div className="space-y-1 rounded-lg bg-emerald-50 p-2">
+        <button type="button" onClick={() => select({ slug: makeManualFacilitySlug(term), name: term })}
+          className="text-left text-sm font-bold text-brand">「{term}」をこの名前で記録する</button>
+        <p className="text-xs text-slate-600">自分だけの場所には地図表示用の座標を保存します。</p>
+      </div>}
+  </section>;
 }
