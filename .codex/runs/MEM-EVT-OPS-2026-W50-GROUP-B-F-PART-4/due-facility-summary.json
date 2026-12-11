@@ -18,9 +18,9 @@
     1981
   ],
   "aggregate": {
-    "total": 10,
+    "total": 13,
     "no_current_or_future_event": 0,
-    "candidate_found_added": 9,
+    "candidate_found_added": 12,
     "candidate_found_duplicate": 1,
     "candidate_found_hold": 0,
     "source_unresolved": 0
@@ -336,22 +336,172 @@
       ]
     },
     "hiroshima": {
-      "facility_ids": [],
-      "total": 0,
-      "no_current_or_future_event": 0,
-      "candidate_found_added": 0,
-      "candidate_found_duplicate": 0,
-      "candidate_found_hold": 0,
-      "source_unresolved": 0,
-      "sources_checked": []
-    },
-    "hyogo": {
       "facility_ids": [
-        1486
+        1981
       ],
       "total": 1,
       "no_current_or_future_event": 0,
       "candidate_found_added": 1,
+      "candidate_found_duplicate": 0,
+      "candidate_found_hold": 0,
+      "source_unresolved": 0,
+      "sources_checked": [
+        {
+          "url": "https://toujimura.com/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:10:52.619179+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf4-1981-kagura-craft"
+        },
+        {
+          "url": "https://toujimura.com/schedule/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:11:12.010787+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf4-1981-spring-kagura-festival"
+        },
+        {
+          "url": "https://toujimura.com/archive/newslist.php",
+          "status": 200,
+          "checked_at": "2026-12-11T13:11:10.970453+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf4-1981-yakuzen-day"
+        },
+        {
+          "url": "https://toujimura.com/imgs/info/20260306_schedule.pdf",
+          "status": 200,
+          "checked_at": "2026-12-11T13:11:12.581178+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://toujimura.com/kagura/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:11:11.087300+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://toujimura.com/archive/news/?id=145",
+          "status": 200,
+          "checked_at": "2026-12-11T13:11:11.194970+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://toujimura.com/archive/news/?id=126",
+          "status": 200,
+          "checked_at": "2026-12-11T13:11:11.694295+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://toujimura.com/archive/news/?id=228",
+          "status": 200,
+          "checked_at": "2026-12-11T13:11:11.847413+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://toujimura.com/archive/news/?id=236",
+          "status": 200,
+          "checked_at": "2026-12-11T13:11:40.905580+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://toujimura.com/archive/news/?id=241",
+          "status": 200,
+          "checked_at": "2026-12-11T13:11:41.705673+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://akitakata-kankou.jp/event/22537/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:11:13.833257+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "candidate_holds": [
+        {
+          "facility_id": 1981,
+          "title": "神楽面絵付け体験",
+          "reason": "公式の12月～2月末休業告知に従い、新規掲載は再開日程確認まで保留。",
+          "sources_checked": [
+            {
+              "url": "https://toujimura.com/kagura/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:11:11.087300+00:00",
+              "cadence_role": "follow_through"
+            },
+            {
+              "url": "https://toujimura.com/archive/news/?id=228",
+              "status": 200,
+              "checked_at": "2026-12-11T13:11:11.847413+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 1981,
+          "title": "元日の獅子舞",
+          "reason": "公式四季暦は例年の元日の案内。2027年の実施告知と具体会場を確認待ち。",
+          "sources_checked": [
+            {
+              "url": "https://toujimura.com/schedule/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:11:12.010787+00:00",
+              "cadence_role": "follow_through"
+            },
+            {
+              "url": "https://toujimura.com/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:10:52.619179+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://toujimura.com/archive/newslist.php?page=2",
+          "status": 200,
+          "checked_at": "2026-12-11T13:11:40.414472+00:00",
+          "cadence_role": "follow_through"
+        }
+      ],
+      "facility_results": [
+        {
+          "facility_id": 1981,
+          "new_event_ids": [
+            "evt-w50bf4-1981-kagura-craft",
+            "evt-w50bf4-1981-spring-kagura-festival",
+            "evt-w50bf4-1981-yakuzen-day"
+          ],
+          "duplicate_event_ids": [
+            "evt-supp1-1981-20261002-2cfb6a8c",
+            "evt-supp1-1981-20261206-bccb5b04",
+            "evt-w41f4-1981-bamboo-0313",
+            "evt-w50d7-hiroshima-toujimura-kagura-dec",
+            "evt-w50d7-hiroshima-toujimura-kagura-jan",
+            "evt-w50d7-hiroshima-toujimura-kagura-feb",
+            "evt-w50d7-hiroshima-toujimura-kagura-mar"
+          ],
+          "refreshed_event_ids": [
+            "evt-supp1-1981-20261002-2cfb6a8c",
+            "evt-supp1-1981-20261206-bccb5b04",
+            "evt-w41f4-1981-bamboo-0313",
+            "evt-w50d7-hiroshima-toujimura-kagura-dec",
+            "evt-w50d7-hiroshima-toujimura-kagura-feb",
+            "evt-w50d7-hiroshima-toujimura-kagura-jan",
+            "evt-w50d7-hiroshima-toujimura-kagura-mar"
+          ],
+          "note": "2026年度公式開催表を目視し、12月から3月のかむくら座昼・夜公演、春祭りを照合。既存の通期公演と月別公演の掲載が重なるため統合の要否は別途判断。"
+        }
+      ]
+    },
+    "hyogo": {
+      "facility_ids": [
+        1486,
+        1474
+      ],
+      "total": 2,
+      "no_current_or_future_event": 0,
+      "candidate_found_added": 2,
       "candidate_found_duplicate": 0,
       "candidate_found_hold": 0,
       "source_unresolved": 0,
@@ -368,7 +518,7 @@
           "status": 200,
           "checked_at": "2026-12-11T12:58:46.449497+00:00",
           "cadence_surface": true,
-          "published_event_ids": "evt-w50bf4-1486-sylvanian-meet evt-w50bf4-1486-matching-dress evt-w50bf4-1486-icecream-game evt-w50bf4-1486-whippuru evt-w50bf4-1486-feb-aquabeads evt-w50bf4-1486-santa-drift evt-w50bf4-1486-santa-greeting evt-w50bf4-1486-newyear-play"
+          "published_event_ids": "evt-w50bf4-1486-sylvanian-meet evt-w50bf4-1486-matching-dress evt-w50bf4-1486-icecream-game evt-w50bf4-1486-whippuru evt-w50bf4-1486-feb-aquabeads evt-w50bf4-1486-santa-drift evt-w50bf4-1486-newyear-play"
         },
         {
           "url": "https://www.omochaoukoku.com/tojoko/schedule/",
@@ -410,6 +560,106 @@
           "url": "https://www.omochaoukoku.com/tojoko/today/2026-12-27/",
           "status": 200,
           "checked_at": "2026-12-11T12:59:10.331737+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.am12.jp/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:08:20.174049+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf4-1474-newyear-stars evt-w50bf4-1474-calendar-exhibition evt-w50bf4-1474-telescope-room evt-w50bf4-1474-sun-daytime evt-w50bf4-1474-christmas-special"
+        },
+        {
+          "url": "https://www.am12.jp/topics/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:08:45.665842+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.am12.jp/pla-program/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:08:45.636149+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf4-1474-jan-phenomena evt-w50bf4-1474-feb-aurora evt-w50bf4-1474-mar-greek-stars evt-w50bf4-1474-kids-winter-stars evt-w50bf4-1474-kids-planet-exploration"
+        },
+        {
+          "url": "https://www.am12.jp/junior/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:08:45.705444+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf4-1474-director-astronomy"
+        },
+        {
+          "url": "https://www.am12.jp/tokuten/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:08:46.650818+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf4-1474-ssp-nature"
+        },
+        {
+          "url": "https://www.am12.jp/baby/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:08:45.813548+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.am12.jp/star-music/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:08:46.617741+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.am12.jp/tentai-kanbou/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:08:46.662212+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.am12.jp/WPDATA/wp-content/uploads/2026/12/pla-sche_1205-0101_2.pdf",
+          "status": 200,
+          "checked_at": "2026-12-11T13:08:46.437652+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.am12.jp/topics/%e3%81%8a%e6%ad%a3%e6%9c%88%e7%89%b9%e5%88%a5%e9%96%8b%e9%a4%a8-2/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:09:03.627361+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.am12.jp/topics/christmas%ef%bd%b0kids2026/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:09:03.600963+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.am12.jp/topics/christmas_2026/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:09:03.661316+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.am12.jp/topics/shigosenger202701/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:09:04.574799+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.am12.jp/topics/hoshitoonngaku20270116/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:09:04.518961+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.am12.jp/topics/telescope_sun16f/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:09:04.602201+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.am12.jp/topics/calendar_202701/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:09:04.756813+00:00",
           "cadence_role": "follow_through"
         }
       ],
@@ -463,6 +713,114 @@
               "cadence_role": "follow_through"
             }
           ]
+        },
+        {
+          "facility_id": 1474,
+          "title": "クリスマス“キッズ”ナイトミュージアム／クリスマスナイトミュージアム",
+          "reason": "それぞれ18:30開始、19:00開始の夜間のみ。",
+          "sources_checked": [
+            {
+              "url": "https://www.am12.jp/topics/christmas%ef%bd%b0kids2026/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:09:03.600963+00:00",
+              "cadence_role": "follow_through"
+            },
+            {
+              "url": "https://www.am12.jp/topics/christmas_2026/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:09:03.661316+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 1474,
+          "title": "軌道星隊シゴセンジャー 冬場所・春場所",
+          "reason": "冬場所は12月12日9:00申込開始前、春場所は事前申込制で受付開始が未確認。",
+          "sources_checked": [
+            {
+              "url": "https://www.am12.jp/pla-program/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:08:45.636149+00:00",
+              "cadence_role": "follow_through"
+            },
+            {
+              "url": "https://www.am12.jp/topics/shigosenger202701/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:09:04.574799+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 1474,
+          "title": "星と音楽のプラネタリウム 1月・3月",
+          "reason": "1月は12月19日9:00から受付。3月は事前申込制で受付開始が未確認。",
+          "sources_checked": [
+            {
+              "url": "https://www.am12.jp/star-music/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:08:46.617741+00:00",
+              "cadence_role": "follow_through"
+            },
+            {
+              "url": "https://www.am12.jp/topics/hoshitoonngaku20270116/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:09:04.518961+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 1474,
+          "title": "ベビープラネタリウム 1～3月",
+          "reason": "初回が12月22日から受付。いずれも申込開始前。",
+          "sources_checked": [
+            {
+              "url": "https://www.am12.jp/baby/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:08:45.813548+00:00",
+              "cadence_role": "follow_through"
+            },
+            {
+              "url": "https://www.am12.jp/pla-program/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:08:45.636149+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 1474,
+          "title": "天体観望会",
+          "reason": "公式日程は19:00以降の夜間のみ。",
+          "sources_checked": [
+            {
+              "url": "https://www.am12.jp/tentai-kanbou/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:08:46.662212+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 1474,
+          "title": "1月5～7日の投影",
+          "reason": "正月特別開館の個別案内は休館、投影番組ページに冬休みのキッズ投影の記述がある。3日間はカードに含めず、公式表記を要確認。",
+          "sources_checked": [
+            {
+              "url": "https://www.am12.jp/topics/%e3%81%8a%e6%ad%a3%e6%9c%88%e7%89%b9%e5%88%a5%e9%96%8b%e9%a4%a8-2/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:09:03.627361+00:00",
+              "cadence_role": "follow_through"
+            },
+            {
+              "url": "https://www.am12.jp/pla-program/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:08:45.636149+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
         }
       ],
       "facility_results": [
@@ -475,7 +833,6 @@
             "evt-w50bf4-1486-matching-dress",
             "evt-w50bf4-1486-newyear-play",
             "evt-w50bf4-1486-santa-drift",
-            "evt-w50bf4-1486-santa-greeting",
             "evt-w50bf4-1486-sylvanian-meet",
             "evt-w50bf4-1486-whippuru"
           ],
@@ -489,7 +846,41 @@
             "evt-f3-1486-lottery-20261101",
             "evt-f3-1486-nhk-20260919"
           ],
-          "note": "公式トップ、イベント一覧、営業日程、12月13日と27日の日別案内、個別企画を照合。"
+          "note": "公式トップ、イベント一覧、営業日程、12月13日と27日の日別案内、個別企画を照合。 同じ告知にある主企画と付帯企画を一つのカードに整理。"
+        },
+        {
+          "facility_id": 1474,
+          "new_event_ids": [
+            "evt-w50bf4-1474-calendar-exhibition",
+            "evt-w50bf4-1474-christmas-special",
+            "evt-w50bf4-1474-director-astronomy",
+            "evt-w50bf4-1474-feb-aurora",
+            "evt-w50bf4-1474-jan-phenomena",
+            "evt-w50bf4-1474-kids-planet-exploration",
+            "evt-w50bf4-1474-kids-winter-stars",
+            "evt-w50bf4-1474-mar-greek-stars",
+            "evt-w50bf4-1474-newyear-stars",
+            "evt-w50bf4-1474-ssp-nature",
+            "evt-w50bf4-1474-sun-daytime",
+            "evt-w50bf4-1474-telescope-room"
+          ],
+          "duplicate_event_ids": [
+            "evt-f3-1474-meteor-20261201",
+            "evt-f3-1474-christmas-20261111"
+          ],
+          "refreshed_event_ids": [
+            "evt-f3-1474-christmas-20261111",
+            "evt-f3-1474-meteor-20261201"
+          ],
+          "note": "年度投影一覧、4週間の投影PDF、展示・予約一覧と館の催事告知を照合。別会場の宇宙飛行士報告会は施設の指定範囲外。"
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://www.am12.jp/topics/page/2/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:09:03.606527+00:00",
+          "cadence_role": "follow_through"
         }
       ]
     },
@@ -497,11 +888,12 @@
       "facility_ids": [
         471,
         519,
-        485
+        485,
+        558
       ],
-      "total": 3,
+      "total": 4,
       "no_current_or_future_event": 0,
-      "candidate_found_added": 3,
+      "candidate_found_added": 4,
       "candidate_found_duplicate": 0,
       "candidate_found_hold": 0,
       "source_unresolved": 0,
@@ -530,7 +922,7 @@
           "status": 200,
           "checked_at": "2026-12-11T12:56:05.997208+00:00",
           "cadence_surface": true,
-          "published_event_ids": "evt-w50bf4-471-rush-exhibition evt-w50bf4-471-rush-tour evt-w50bf4-471-commuter-train-tour evt-w50bf4-471-train-dispatch evt-w50bf4-471-rush-boardgame evt-w50bf4-471-paper-trains"
+          "published_event_ids": "evt-w50bf4-471-rush-exhibition evt-w50bf4-471-commuter-train-tour evt-w50bf4-471-train-dispatch evt-w50bf4-471-rush-boardgame evt-w50bf4-471-paper-trains"
         },
         {
           "url": "https://www.railway-museum.jp/news/pdf/20261202_3.pdf",
@@ -785,6 +1177,98 @@
           "status": 200,
           "checked_at": "2026-12-11T13:05:01.785198+00:00",
           "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.river-museum.jp/event/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:06:29.998512+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.river-museum.jp/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:06:30.893952+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf4-558-mushrooms evt-w50bf4-558-reeds evt-w50bf4-558-junior-staff evt-w50bf4-558-christmas-bell"
+        },
+        {
+          "url": "https://www.river-museum.jp/event/calendar/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:06:46.472307+00:00",
+          "cadence_surface": true,
+          "published_event_ids": "evt-w50bf4-558-newyear-games evt-w50bf4-558-mayudama evt-w50bf4-558-transport-exhibition evt-w50bf4-558-diatom-microscope evt-w50bf4-558-spring-search"
+        },
+        {
+          "url": "https://www.river-museum.jp/ex-post/%e3%82%a2%e3%83%b3%e3%83%a2%e3%83%8a%e3%82%a4%e3%83%88-%ef%bd%9e%e5%a4%aa%e5%8f%a4%e3%81%ae%e6%b5%b7%e3%81%8b%e3%82%89%e3%81%ae%e3%81%9f%e3%82%88%e3%82%8a%ef%bd%9e/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:06:46.372584+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.river-museum.jp/ex-post/%e3%81%8d%e3%81%ae%e3%81%93%e3%81%af%e6%9c%a8%e3%81%ae%e5%ad%90%ef%bc%9f%e7%a7%8b%e3%81%ae%e3%81%8d%e3%81%ae%e3%81%93%e3%82%ae%e3%83%a3%e3%83%a9%e3%83%aa%e3%83%bc/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:06:46.398131+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.river-museum.jp/ex-post/%e5%8f%8e%e8%94%b5%e5%93%81%e3%81%a7%e8%a6%8b%e3%82%8b%e3%83%a8%e3%82%b7%e3%83%bb%e3%82%a2%e3%82%b7/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:06:46.384412+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.river-museum.jp/ev-post/%e7%81%ab%e8%b5%b7%e3%81%93%e3%81%97%e4%bd%93%e9%a8%93/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:07:06.390259+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.river-museum.jp/ev-post/%e3%83%aa%e3%83%bc%e3%82%b9%e3%81%a5%e3%81%8f%e3%82%8a-3/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:07:06.296617+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.river-museum.jp/ev-post/%e3%81%8b%e3%82%8f%e3%81%af%e3%81%8f-%e3%81%93%e3%81%a9%e3%82%82%e4%ba%a4%e6%b5%81%e5%93%a1/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:07:06.304642+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.river-museum.jp/ev-post/%e3%83%9f%e3%83%8b%e9%96%80%e6%9d%be%e3%81%a5%e3%81%8f%e3%82%8a-3/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:07:06.334370+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.river-museum.jp/ev-post/%e3%81%8b%e3%82%8f%e3%81%af%e3%81%8f%e3%82%af%e3%83%aa%e3%82%b9%e3%83%9e%e3%82%b9%e3%83%9e%e3%83%ab%e3%82%b7%e3%82%a7/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:07:06.991415+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.river-museum.jp/ev-post/%e5%b9%b2%e6%94%af%e9%a3%be%e3%82%8a%e4%bd%9c%e3%82%8a%e3%81%8a%e9%a6%ac%e3%81%95%e3%82%93%e3%81%ae%e3%81%8b%e3%82%8f%e3%81%84%e3%81%84%e7%bd%ae%e7%89%a9%e3%82%92%e3%81%a4%e3%81%8f%e3%82%8d%ef%bc%81/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:07:07.103922+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.river-museum.jp/kawahakublog/2026/12/03/5460/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:07:07.182530+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.river-museum.jp/kawahakublog/2026/12/04/5466/",
+          "status": 200,
+          "checked_at": "2026-12-11T13:07:07.080796+00:00",
+          "cadence_role": "follow_through"
+        },
+        {
+          "url": "https://www.pref.saitama.lg.jp/f2216/library-info/r0812kawahaku04.html",
+          "status": 200,
+          "checked_at": "2026-12-11T13:07:07.966242+00:00",
+          "cadence_role": "follow_through"
         }
       ],
       "source_cadence_checks": [
@@ -817,7 +1301,6 @@
             "evt-w50bf4-471-photo-poetry",
             "evt-w50bf4-471-rush-boardgame",
             "evt-w50bf4-471-rush-exhibition",
-            "evt-w50bf4-471-rush-tour",
             "evt-w50bf4-471-shinkansen-cab",
             "evt-w50bf4-471-train-dispatch",
             "evt-w50bf4-471-winter-candle"
@@ -841,7 +1324,7 @@
             "evt-471-202611-rally",
             "evt-471-202611-treasurefilms"
           ],
-          "note": "公式イベントXMLと公式PDFを照合。とれたんずは既存の複合催事カードに含まれるため再登録せず。トレインくじ・誕生日特典は物販・来館特典として採用外。"
+          "note": "公式イベントXMLと公式PDFを照合。とれたんずは既存の複合催事カードに含まれるため再登録せず。トレインくじ・誕生日特典は物販・来館特典として採用外。 同じ告知にある主企画と付帯企画を一つのカードに整理。"
         },
         {
           "facility_id": 519,
@@ -886,6 +1369,35 @@
             "evt-485-202611-nazotoki"
           ],
           "note": "イベント一覧、告知、最新の休止情報を照合。既存クリスマスカードの主公演は重複として扱い、別時刻のサンタ企画を採用。"
+        },
+        {
+          "facility_id": 558,
+          "new_event_ids": [
+            "evt-w50bf4-558-christmas-bell",
+            "evt-w50bf4-558-diatom-microscope",
+            "evt-w50bf4-558-junior-staff",
+            "evt-w50bf4-558-mayudama",
+            "evt-w50bf4-558-mushrooms",
+            "evt-w50bf4-558-newyear-games",
+            "evt-w50bf4-558-reeds",
+            "evt-w50bf4-558-spring-search",
+            "evt-w50bf4-558-transport-exhibition"
+          ],
+          "duplicate_event_ids": [
+            "evt-558-202607-01",
+            "evt-w43bd9-saitama-pref-111",
+            "evt-hold-b3-156",
+            "evt-hold-b3-159",
+            "evt-w50d10-saitama-kawahaku-wreath",
+            "evt-w50d10-saitama-kawahaku-kadomatsu",
+            "evt-w50d10-saitama-kawahaku-sheep",
+            "evt-w50d10-saitama-kawahaku-setsubun"
+          ],
+          "refreshed_event_ids": [
+            "evt-558-202607-01",
+            "evt-w43bd9-saitama-pref-111"
+          ],
+          "note": "公式の12月～3月カレンダー、展示・催事の個別案内および県の告知を照合。県別掲載済みの同内容は重複計上を回避。"
         }
       ],
       "candidate_holds": [
@@ -942,6 +1454,90 @@
               "url": "https://www.seibuen-amusement-park.jp/news/immersiveshowcampaign202510/index.html",
               "status": 200,
               "checked_at": "2026-12-11T13:05:01.785198+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 558,
+          "title": "荒川図画コンクール 作品展",
+          "reason": "公式カレンダーで初日を2027年1月5日（土）と記載。同日は火曜で、公式の開始日を確認待ち。",
+          "sources_checked": [
+            {
+              "url": "https://www.river-museum.jp/event/calendar/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:06:46.472307+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 558,
+          "title": "かわはくこども交流員 1月24日以降",
+          "reason": "各回は開催の1か月前から受付。12月11日時点の受付対象は12月20日・1月11日。",
+          "sources_checked": [
+            {
+              "url": "https://www.river-museum.jp/ev-post/%e3%81%8b%e3%82%8f%e3%81%af%e3%81%8f-%e3%81%93%e3%81%a9%e3%82%82%e4%ba%a4%e6%b5%81%e5%93%a1/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:07:06.304642+00:00",
+              "cadence_role": "follow_through"
+            },
+            {
+              "url": "https://www.river-museum.jp/event/calendar/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:06:46.472307+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 558,
+          "title": "光る！泥だんごづくり／珪藻をみよう！つくろう！／土の断面観察＆ミニモノリスづくり",
+          "reason": "いずれも予告カレンダーで事前申込制。各開催の1か月前となる受付開始を待つ。",
+          "sources_checked": [
+            {
+              "url": "https://www.river-museum.jp/event/calendar/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:06:46.472307+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 558,
+          "title": "荒川で冬のバードウォッチング／石造物を見てみよう",
+          "reason": "カレンダーで日付は確認。現地観察の集合・実施場所の個別告知待ち。",
+          "sources_checked": [
+            {
+              "url": "https://www.river-museum.jp/event/calendar/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:06:46.472307+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 558,
+          "title": "「かや」ってべんり！",
+          "reason": "開幕日は2月23日、終了は6月中旬との予告。具体的な終了日か詳細告知を確認待ち。",
+          "sources_checked": [
+            {
+              "url": "https://www.river-museum.jp/event/calendar/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:06:46.472307+00:00",
+              "cadence_role": "follow_through"
+            }
+          ]
+        },
+        {
+          "facility_id": 558,
+          "title": "廃線跡ウォーキング／荒川ゼミナール 合流点を訪ねる",
+          "reason": "大人向け・屋外移動の企画または事前申込開始前。家族の参加条件や集合場所を確認待ち。",
+          "sources_checked": [
+            {
+              "url": "https://www.river-museum.jp/event/calendar/",
+              "status": 200,
+              "checked_at": "2026-12-11T13:06:46.472307+00:00",
               "cadence_role": "follow_through"
             }
           ]
