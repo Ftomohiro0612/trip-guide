@@ -29,17 +29,19 @@ export type CompletionSummary = {
 
 export function buildCompletionSummary({
   currentVisitId,
+  batchVisitIds = [],
   children,
   visits,
   categoryForSlug,
 }: {
   currentVisitId: string;
+  batchVisitIds?: string[];
   children: CompletionChild[];
   visits: CompletionVisit[];
   categoryForSlug: (slug: string) => string;
 }): CompletionSummary {
-  const currentVisit = visits.find((visit) => visit.id === currentVisitId);
-  const currentChildIds = new Set(currentVisit?.childIds ?? []);
+  const currentIds = new Set([currentVisitId, ...batchVisitIds]);
+  const currentChildIds = new Set(visits.filter((visit) => currentIds.has(visit.id)).flatMap((visit) => visit.childIds));
   const links: ChildVisitLink[] = visits.flatMap((visit) =>
     visit.childIds.map((childId) => ({ child_id: childId, visit_id: visit.id })),
   );

@@ -99,9 +99,9 @@ export default function QuickVisitForm({ intent, onCancel }: { intent: VisitInte
       {!facility.slug && results.map((result) => <button type="button" key={result.slug} className="block text-sm text-brand" onClick={() => { setFacility(result); setResults([]); }}>{result.name}</button>)}
       <label className="block text-sm">訪問日<input required type="date" value={date} onChange={(event) => setDate(event.target.value)} className="mt-1 block rounded-lg border p-2" /></label>
       <QuickVisitReactions value={reactions} onChange={setReactions} />
-      <details><summary className="cursor-pointer text-sm">コメント（任意）</summary><textarea aria-label="コメント" value={memo} onChange={(event) => setMemo(event.target.value)} className="mt-2 w-full rounded-lg border p-2" /></details>
+      <details><summary className="cursor-pointer text-sm">日記・メモ（任意）</summary><textarea aria-label="日記・メモ（任意）" value={memo} onChange={(event) => setMemo(event.target.value)} className="mt-2 w-full rounded-lg border p-2" /></details>
     </fieldset>
-    {PHOTO_UPLOAD_ENABLED && <details><summary className="cursor-pointer text-sm">写真（任意）</summary><VisitPhotoUploader ref={uploader} disabled={busy} initialExistingCount={0} onBusyChange={setPhotoBusy} /></details>}
+    {PHOTO_UPLOAD_ENABLED && <details><summary className="cursor-pointer text-sm">写真（任意）</summary><VisitPhotoUploader ref={uploader} disabled={busy} initialExistingCount={0} visitedOn={date} onBusyChange={setPhotoBusy} /></details>}
     {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
     <div className="flex gap-3"><button disabled={busy || saveBlocked || photoBusy || !date || !facility.name.trim() || !hasQuickReactions(reactions)} className="rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white disabled:opacity-40">{busy ? "保存中..." : savedId ? "保存を再試行" : "記録する"}</button>
       <button type="button" disabled={busy || Boolean(savedId)} onClick={onCancel} className="text-sm text-slate-500">閉じる</button></div>

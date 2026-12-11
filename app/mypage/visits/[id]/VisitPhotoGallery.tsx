@@ -95,9 +95,9 @@ export default function VisitPhotoGallery({
   const featuredPhotoUrl = featuredPhoto.fullUrl ?? featuredPhoto.thumbUrl;
 
   return (
-    <section className={variant === "large" ? "bg-black" : "space-y-3"}>
+    <section className={variant === "large" ? "bg-stone-100" : "space-y-3"}>
       {variant === "large" ? (
-        <div className="relative h-[68dvh] min-h-[26rem] max-h-[42rem] overflow-hidden bg-black shadow-2xl">
+        <div className="relative h-[min(55dvh,32rem)] overflow-hidden">
           <h2 className="sr-only">{title}</h2>
           <button
             type="button"
@@ -105,7 +105,7 @@ export default function VisitPhotoGallery({
               if (featuredPhoto.fullUrl) setActivePhoto(featuredPhoto);
             }}
             disabled={!featuredPhoto.fullUrl}
-            className="absolute inset-0 block h-full w-full bg-black disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+            className="absolute inset-0 block h-full w-full disabled:cursor-default focus-visible:outline-offset-[-4px]"
             aria-label={`${featuredPhotoIndex + 1}枚目の写真を拡大表示`}
           >
             {featuredPhotoUrl ? (
@@ -114,24 +114,19 @@ export default function VisitPhotoGallery({
               <img
                 src={featuredPhotoUrl}
                 alt={`おでかけの写真 ${featuredPhotoIndex + 1}`}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
                 loading="eager"
               />
             ) : (
-              <span className="flex h-full w-full items-center justify-center px-4 text-sm text-white/75">
+              <span className="flex h-full w-full items-center justify-center px-4 text-sm text-stone-600">
                 写真を表示できません
               </span>
             )}
           </button>
 
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/45"
-            aria-hidden="true"
-          />
-
           {photos.length > 1 && (
             <div
-              className="absolute right-5 bottom-5 z-20 flex max-w-[calc(100%-2.5rem)] justify-end gap-2 touch-pan-y"
+              className="absolute right-3 bottom-3 z-20 flex max-w-[calc(100%-1.5rem)] justify-end gap-2 touch-pan-y"
               role="group"
               aria-label="おでかけの写真を選ぶ"
             >

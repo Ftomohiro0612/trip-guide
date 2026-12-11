@@ -6,6 +6,8 @@ import { plannedDateChoices, selectVisitIntent, shiftDate, tokyoDate } from "../
 import { hasQuickReactions } from "../lib/quick-visit-validation.ts";
 import { nextVisitCandidate } from "../lib/visit-next-candidate.ts";
 import { isChildLikeEligibleVisit } from "../lib/child-insights.ts";
+import * as visitFields from "../lib/visit-record-fields.ts";
+import * as otherNotes from "../lib/visit-other-note.ts";
 
 const today = "2026-09-22";
 const intent = (date, extra = {}) => ({ id: "a", facility_slug: "park", facility_name: "Park", planned_date: date,
@@ -77,7 +79,10 @@ function quickStore() {
         insert(rows) { payload = rows; inserts.push({ table, rows }); return query; },
         then(resolve, reject) {
           const data = table === "children" ? [{ id: "child", nickname: "Test", birth_year: 2020, birth_month: 1 }]
-            : table === "reaction_tags" ? [{ id: "animal", label: "動物" }]
+            : table === "reaction_tags" ? [
+              { id: "animal", label: "動物", tag_type: "interest" },
+              { id: "other", label: "その他", tag_type: "behavior" },
+            ]
               : table === "visit_children" ? payload.map((row) => ({ id: "link", child_id: row.child_id })) : [];
           return Promise.resolve({ data, error: null }).then(resolve, reject);
         },
@@ -92,6 +97,8 @@ function quickStore() {
     if (name === "@/lib/supabase/client") return { createClient: () => client };
     if (name === "@/lib/quick-visit-validation") return { hasQuickReactions };
     if (name === "@/lib/child-age") return { childAgeAtVisit: () => 6 };
+    if (name === "@/lib/visit-record-fields") return visitFields;
+    if (name === "@/lib/visit-other-note") return otherNotes;
     throw new Error(`Unexpected import: ${name}`);
   };
   new Function("require", "exports", compiled)(require, exports);

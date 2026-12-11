@@ -987,16 +987,14 @@ export default async function MypagePage() {
         {myPlacesEvents.length > 0 && (
           <section className="space-y-4">
             <MypageSectionHeading eyebrow="NEARBY MOMENTS" title="行きたい・行った場所のイベント" description="行きたいリストと家族の足あとから見つけました" />
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{myPlacesEvents.map((item) => <MyPlacesEventCard key={item.event.id} item={item} />)}</div>
+            <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2">{myPlacesEvents.map((item) => <MyPlacesEventCard key={item.event.id} item={item} />)}</div>
           </section>
         )}
       </div>
 
-      <section data-mypage-section="account" className="rounded-[1.75rem] bg-gradient-to-br from-slate-100 via-white to-brand/5 p-5 shadow-sm ring-1 ring-slate-200/80 sm:p-6 lg:col-span-2 lg:order-8">
-        <p className="text-[10px] font-bold tracking-[0.16em] text-brand">ACCOUNT</p>
-        <h2 className="mt-1 text-lg font-black tracking-tight text-slate-950">アカウント</h2>
-        <div className="mt-4"><LogoutButton /></div>
-      </section>
+      <div data-mypage-section="account" className="lg:col-span-2 lg:order-8">
+        <LogoutButton />
+      </div>
     </div>
   );
 }

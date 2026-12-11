@@ -1,6 +1,7 @@
 import { eventPeriodDays, getTokyoDateString, getWeekendDates, isEventOnDay } from "./event-dates";
-import { CHILD_EVENT_APPEAL_TIERS, getStrongAppealTags } from "./event-discovery";
-import { participationForChild, weekendChildAge } from "./weekend-participation";
+import { CHILD_EVENT_APPEAL_TIERS } from "./event-discovery";
+import { weekendEventFit, weekendYoungestAgeReason } from "./weekend-event-fit";
+import { eventParticipationForChild, participationForChild, weekendChildAge } from "./weekend-participation";
 import { isChildRecommendationEligible } from "./facility-child-use";
 import { RECOMMENDED_FOR_TAG_META } from "./recommended-tags";
 import { buildEventSnapshot, buildFacilitySnapshot } from "./soudan/snapshot";
@@ -32,6 +33,11 @@ export type WeekendJudgement = {
   openDays: number;
   confirmed: boolean;
   children: number;
+  childTarget: number;
+  childReason: string | null;
+  youngestFit: number;
+  youngestReason: string | null;
+  activity: { key: string; label: string } | null;
   booking: "not_required" | "needed" | "unknown";
   indoor: "indoor" | "rain_ok" | null;
   near: { from: string; km: number | null; municipality: string | null } | null;
@@ -82,9 +88,14 @@ export type WeekendProposal = {
 
 type Candidate = { pick: WeekendPick; venues: string[] };
 
-function checkSiblings(children: readonly WeekendChild[], label: string | null, dates: readonly string[]) {
+function checkSiblings(
+  children: readonly WeekendChild[],
+  label: string | null,
+  dates: readonly string[],
+  check = participationForChild,
+) {
   return children.map((child) => {
-    const results = dates.map((date) => participationForChild(label, child, date));
+    const results = dates.map((date) => check(label, child, date));
     const fits = results.includes(false) ? false : results.includes(null) ? null : true;
     return { nickname: child.nickname, age: weekendChildAge(child, dates[0]), fits };
   });
@@ -176,6 +187,11 @@ function dayName(date: string) {
   return new Date(`${date}T00:00:00Z`).getUTCDay() === 6 ? "土曜" : "日曜";
 }
 
+function differentActivity(main: WeekendJudgement, candidate: WeekendJudgement) {
+  const activity = candidate.activity;
+  return activity && activity.key !== "experience" && activity.key !== main.activity?.key ? activity : null;
+}
+
 /** One-line reasons for a pick. Every phrase restates one field of the judgement. */
 export function weekendReasons(j: WeekendJudgement, limit = 4): string[] {
   const reasons: string[] = [];
@@ -186,9 +202,12 @@ export function weekendReasons(j: WeekendJudgement, limit = 4): string[] {
     if (j.near.km !== null) reasons.push(`${j.near.from}から約${Math.max(1, Math.round(j.near.km))}km`);
     else if (j.near.municipality) reasons.push(`${j.near.municipality}で開催`);
   }
-  if (j.booking === "not_required") reasons.push("予約不要");
+  if (j.childReason) reasons.push(j.childReason);
+  if (j.youngestReason) reasons.push(j.youngestReason);
   if (j.interest) reasons.push(`${j.interest.nickname}の好きな「${j.interest.label}」`);
-  else if (j.tags.length > 0 && TAG_PHRASES[j.tags[0]]) reasons.push(TAG_PHRASES[j.tags[0]]);
+  if (j.activity && j.childReason !== "親子で体験") reasons.push(j.activity.label);
+  else if (!j.interest && !j.childReason && j.tags.length > 0 && TAG_PHRASES[j.tags[0]]) reasons.push(TAG_PHRASES[j.tags[0]]);
+  if (j.booking === "not_required") reasons.push("予約不要");
   if (j.indoor) reasons.push(j.indoor === "indoor" ? "屋内" : "雨でも楽しめる");
   if (j.free) reasons.push("無料");
   if (j.afternoonUntil) reasons.push(`午後も開催（${j.afternoonUntil}まで）`);
@@ -204,7 +223,9 @@ export function weekendComplements(main: WeekendJudgement, candidate: WeekendJud
   if (main.kind === "event" && candidate.days.some((day) => !main.days.includes(day))) list.push("other_day");
   if (candidate.afternoonUntil && !main.afternoonUntil) list.push("afternoon");
   if (candidate.kind === "facility" && main.kind === "event") list.push("anytime");
-  if (candidate.tags.length > 0 && !candidate.tags.some((tag) => main.tags.includes(tag))) list.push("different");
+  if (differentActivity(main, candidate) ||
+    (candidate.tags.length > 0 && !candidate.tags.some((tag) => main.tags.includes(tag)) &&
+      (!candidate.activity || candidate.activity.key !== main.activity?.key))) list.push("different");
   return list;
 }
 
@@ -224,7 +245,12 @@ export function weekendBackupRole(main: WeekendJudgement, backup: WeekendJudgeme
       case "other_day": return `${dayName(backup.days.find((day) => !main.days.includes(day))!)}にも行ける`;
       case "afternoon": return `午後も開催（${backup.afternoonUntil}まで）`;
       case "anytime": return "日時が決まっていない常設の施設";
-      case "different": return "本命とは違う楽しみ方";
+      case "different": {
+        const activity = differentActivity(main, backup);
+        if (activity) return activity.label;
+        const differentTag = backup.tags.find((tag) => !main.tags.includes(tag) && TAG_PHRASES[tag]);
+        return differentTag ? TAG_PHRASES[differentTag] : "本命とは違う楽しみ方";
+      }
     }
   });
   return phrases.slice(0, 2).join("・") || "条件に合う次の候補";
@@ -232,19 +258,26 @@ export function weekendBackupRole(main: WeekendJudgement, backup: WeekendJudgeme
 
 /**
  * Smaller sorts first. Uses the judgement only.
- * Candidates every child can join come first. Among them, something with a
- * reason for a child to want it (a recorded like or a child-appeal tag) comes
- * before something without one, and a dated event before a permanent facility.
+ * Child-directed events come first after eligibility checks. Within that group,
+ * use the youngest child's age fit and recorded interests before convenience.
  */
 export function compareWeekendJudgements(a: WeekendJudgement, b: WeekendJudgement): number {
   const tier = (j: WeekendJudgement) => (j.confirmed ? 0 : 4) +
     (j.interestScore > 0 || j.appeal > 0 ? 0 : 2) + (j.kind === "event" ? 0 : 1);
   const band = (j: WeekendJudgement) => !j.near ? 0 : j.near.km === null ? 1 : j.near.km <= 5 ? 3 : j.near.km <= 15 ? 2 : 1;
   const booking = (j: WeekendJudgement) => j.booking === "not_required" ? 2 : j.booking === "needed" ? 1 : 0;
+  if (a.childTarget !== b.childTarget) return b.childTarget - a.childTarget;
+  if (a.childTarget > 0) {
+    return b.youngestFit - a.youngestFit || Number(b.confirmed) - Number(a.confirmed) ||
+      b.interestScore - a.interestScore || b.appeal - a.appeal || a.period - b.period ||
+      booking(b) - booking(a) || band(b) - band(a) ||
+      Number(Boolean(b.indoor)) - Number(Boolean(a.indoor)) || Number(b.free) - Number(a.free) ||
+      a.reference.localeCompare(b.reference);
+  }
   if (tier(a) !== tier(b)) return tier(a) - tier(b);
   if (a.kind === "event") {
-    return booking(b) - booking(a) || b.interestScore - a.interestScore || b.appeal - a.appeal ||
-      band(b) - band(a) || a.period - b.period || a.reference.localeCompare(b.reference);
+    return b.interestScore - a.interestScore || b.appeal - a.appeal || a.period - b.period ||
+      booking(b) - booking(a) || band(b) - band(a) || a.reference.localeCompare(b.reference);
   }
   return a.rank - b.rank || b.interestScore - a.interestScore || b.appeal - a.appeal || band(b) - band(a) ||
     (a.near?.km ?? 0) - (b.near?.km ?? 0) || a.id - b.id;
@@ -302,18 +335,25 @@ export function listWeekendCandidates(input: SelectInput): { candidates: Candida
     const on = days.filter((date) => isEventOnDay(event, date));
     if (on.length === 0 || isWeekendApplicationClosed(event.reservation_label, today, on.at(-1)!)) continue;
     if (conditions.indoor && event.is_indoor !== true) continue;
-    if (conditions.noReservation && event.reservation !== "not_required") continue;
+    // Some records have a walk-in flag for weekdays and a separate weekend requirement.
+    const reservation = event.reservation === "not_required" && /土日[^。]*予約制/u.test(event.reservation_label ?? "")
+      ? "unknown" : event.reservation;
+    if (conditions.noReservation && reservation !== "not_required") continue;
     const where = near(event.prefecture, place && places ? places.locateEvent(event) : null, true);
     if (where === undefined) continue;
     const facts = buildEventSnapshot(view);
-    const participation = checkSiblings(children, facts.age, on);
+    const participation = checkSiblings(children, facts.age, on, eventParticipationForChild);
     if (participation.some(({ fits }) => fits === false)) continue;
-    const tags = getStrongAppealTags(event, Infinity) as string[];
+    const { target, reason, activity, tags } = weekendEventFit(event);
+    const youngest = participation.reduce((a, b) => (a.age ?? Infinity) <= (b.age ?? Infinity) ? a : b);
+    const youngestReason = youngest.fits === true ? weekendYoungestAgeReason(facts.age) : null;
     const liked = interests(tags, children);
     const judgement: WeekendJudgement = {
       kind: "event", reference: event.id, days: on, openDays: days.length,
       confirmed: participation.every(({ fits }) => fits === true), children: children.length,
-      booking: event.reservation === "not_required" ? "not_required" : event.reservation === "unknown" ? "unknown" : "needed",
+      childTarget: target, childReason: reason, activity, youngestReason,
+      youngestFit: youngestReason ? 2 : Number(youngest.fits === true),
+      booking: reservation === "not_required" ? "not_required" : reservation === "unknown" ? "unknown" : "needed",
       indoor: event.is_indoor === true ? "indoor" : null,
       near: where, interest: liked.best, interestScore: liked.score,
       appeal: tags.some((tag) => TIER_A.includes(tag)) ? 2 : tags.length > 0 ? 1 : 0, tags,
@@ -322,7 +362,7 @@ export function listWeekendCandidates(input: SelectInput): { candidates: Candida
     };
     candidates.push({
       pick: { kind: "event", reference: event.id, facts, dates: weekend.filter((date) => isEventOnDay(event, date)),
-        participation, reservation: reservationText(event.reservation), reasons: weekendReasons(judgement), role: null, judgement },
+        participation, reservation: reservationText(reservation), reasons: weekendReasons(judgement), role: null, judgement },
       venues: venueKeys(event.prefecture, view.venueName, event.facility_id),
     });
   }
@@ -344,6 +384,7 @@ export function listWeekendCandidates(input: SelectInput): { candidates: Candida
       const judgement: WeekendJudgement = {
         kind: "facility", reference: facility.slug, days: [], openDays: days.length,
         confirmed: participation.every(({ fits }) => fits === true), children: children.length,
+        childTarget: 0, childReason: null, activity: null, youngestReason: null, youngestFit: 0,
         booking: "unknown", indoor, near: where, interest: liked.best, interestScore: liked.score,
         appeal: tags.some((tag) => TIER_A.includes(tag)) ? 2 : tags.length > 0 ? 1 : 0, tags,
         free: facility.is_free === true, afternoonUntil: null, period: 0,
@@ -369,7 +410,8 @@ function pickTwo(candidates: readonly Candidate[]): WeekendPick[] {
   const backup = candidates
     .map((candidate, index) => ({ candidate, index, score: complementScore(main.pick.judgement, candidate.pick.judgement) }))
     .filter(({ candidate, index }) => index > 0 && !candidate.venues.some((key) => main.venues.includes(key)))
-    .sort((a, b) => Number(b.candidate.pick.judgement.confirmed) - Number(a.candidate.pick.judgement.confirmed) ||
+    .sort((a, b) => Number(b.candidate.pick.judgement.childTarget > 0) - Number(a.candidate.pick.judgement.childTarget > 0) ||
+      Number(b.candidate.pick.judgement.confirmed) - Number(a.candidate.pick.judgement.confirmed) ||
       b.score - a.score || a.index - b.index)[0]?.candidate;
   return backup
     ? [main.pick, { ...backup.pick, role: weekendBackupRole(main.pick.judgement, backup.pick.judgement) }]

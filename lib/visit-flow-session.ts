@@ -7,6 +7,7 @@ export type VisitCompletionSession = {
   entryMethod: "standard" | "photo_publish";
   returnFacility?: string;
   batchIds?: string[];
+  createdCount?: number;
 };
 
 export type VisitEditSession = {

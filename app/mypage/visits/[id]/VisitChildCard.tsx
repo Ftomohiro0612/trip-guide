@@ -22,15 +22,18 @@ export type VisitChildCardData = {
   visit_child_tags: VisitChildTagData[] | null;
 };
 
+type ReactionTagDetails = { label: string; tag_type?: string };
+
 export type VisitChildTagData = {
   tag_id: string;
-  reaction_tags: { label: string } | { label: string }[] | null;
+  reaction_tags: ReactionTagDetails | ReactionTagDetails[] | null;
 };
 
 export type VisitChildReactionTag = {
   id: string;
   label: string;
   icon: string;
+  kind?: string;
 };
 
 const satisfactionMeta: Record<string, { label: string; stars: string }> = {
@@ -57,6 +60,11 @@ const reactionTagIcons: Record<string, string> = {
   experience: "🌾",
   exhibition: "🔭",
   science: "🔬",
+  space: "🌌",
+  games_shopping: "🎮",
+  railway: "🚆",
+  snow_play: "❄️",
+  attraction: "🎢",
   dinosaur: "🦕",
   character: "⭐",
   nature: "🌲",
@@ -99,13 +107,6 @@ function ageAtVisit(
   return "訪問日未設定";
 }
 
-function reactionTagLabel(tag: VisitChildTagData): string | null {
-  if (Array.isArray(tag.reaction_tags)) {
-    return tag.reaction_tags[0]?.label ?? null;
-  }
-  return tag.reaction_tags?.label ?? null;
-}
-
 export function visitChildAgeLabel(
   row: VisitChildCardData,
   visitedOn: string | null,
@@ -119,12 +120,15 @@ export function getVisitChildReactionTags(
   row: VisitChildCardData,
 ): VisitChildReactionTag[] {
   return (row.visit_child_tags ?? [])
-    .map((tag) => ({
-      id: tag.tag_id,
-      label: reactionTagLabel(tag),
-      icon: reactionTagIcons[tag.tag_id] ?? "🏷️",
-    }))
-    .filter((tag): tag is VisitChildReactionTag => Boolean(tag.label));
+    .flatMap(({ tag_id, reaction_tags }) => {
+      const tag = Array.isArray(reaction_tags) ? reaction_tags[0] : reaction_tags;
+      return tag?.label ? [{
+        id: tag_id,
+        label: tag.label,
+        kind: tag.tag_type,
+        icon: reactionTagIcons[tag_id] ?? "🏷️",
+      }] : [];
+    });
 }
 
 export function VisitChildCard({
@@ -151,12 +155,16 @@ export function VisitChildCard({
   const interestOtherSelected = isInterestOtherSelected(
     row.interest_other_note,
   );
-  const otherNotes = [row.interest_other_note, row.behavior_other_note]
-    .map((note) => note?.trim())
-    .filter((note): note is string => Boolean(note));
+  const interestTags = tags.filter((tag) => tag.kind !== "behavior");
+  if (interestOtherSelected) interestTags.push({ id: "interest-other", label: "その他", icon: "✍️" });
+  const groups = [
+    { title: "楽しんでいたこと", tags: interestTags, note: row.interest_other_note?.trim() },
+    { title: "そのときの様子", tags: tags.filter((tag) => tag.kind === "behavior"), note: row.behavior_other_note?.trim() },
+  ].filter((group) => group.tags.length > 0 || group.note);
+  const ageLabel = visitChildAgeLabel(row, visitedOn);
 
   return (
-    <article className="bg-white border border-slate-200 rounded-2xl px-4 py-4 space-y-3 shadow-sm">
+    <article className="min-w-0 space-y-4 rounded-2xl bg-white/75 px-4 py-4 shadow-sm ring-1 ring-amber-900/10">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <ChildAvatar
@@ -166,71 +174,55 @@ export function VisitChildCard({
             size="md"
           />
           <div className="min-w-0">
-            <h3 className="font-bold text-slate-900 truncate">{child.nickname}</h3>
-            <p className="text-xs text-slate-400">
-              訪問時 {visitChildAgeLabel(row, visitedOn)}
-              {approximateHeightCm !== null
-                ? `・約${approximateHeightCm.toFixed(1)}cm`
-                : ""}
-            </p>
+            <h3 className="break-words font-black text-stone-900">{child.nickname}</h3>
+            {(ageLabel !== "訪問日未設定" || approximateHeightCm !== null) && (
+              <p className="text-xs text-stone-600">
+                {[
+                  ageLabel === "訪問日未設定" ? null : ageLabel,
+                  approximateHeightCm === null ? null : `約${approximateHeightCm.toFixed(1)}cm`,
+                ].filter(Boolean).join("・")}
+              </p>
+            )}
           </div>
         </div>
-        {satisfaction && (
+        {satisfaction && satisfaction.label !== "未記録" && (
           <div className="text-right shrink-0">
-            <p className="text-xs tracking-wide text-amber-500">
+            <p aria-hidden="true" className="text-xs tracking-wide text-amber-600">
               {satisfaction.stars}
             </p>
-            <p className="text-xs font-bold text-slate-700">
+            <p className="text-xs font-bold text-stone-700">
               {satisfaction.label}
             </p>
           </div>
         )}
       </div>
 
-      {(tags.length > 0 || interestOtherSelected) && (
-        <div className="flex flex-wrap gap-1.5">
-          {interestOtherSelected && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-700 ring-1 ring-sky-100">
-              <span aria-hidden>✍️</span>
-              その他
-            </span>
+      {groups.map(({ title, tags, note }) => (
+        <div key={title} className="space-y-2">
+          <p className="text-xs font-bold text-stone-600">{title}</p>
+          {tags.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5">
+              {tags.map((tag) => (
+                <li key={tag.id} className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-900 ring-1 ring-amber-900/10">
+                  <span aria-hidden>{tag.icon}</span>
+                  {tag.label}
+                </li>
+              ))}
+            </ul>
           )}
-          {tags.map((tag) => (
-            <span
-              key={tag.id}
-              className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-700 ring-1 ring-sky-100"
-            >
-              <span aria-hidden>{tag.icon}</span>
-              {tag.label}
-            </span>
-          ))}
+          {note && <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-stone-700">{note}</p>}
         </div>
-      )}
+      ))}
 
       {row.child_diary?.trim() && (
-        <blockquote className="rounded-xl border border-violet-100 bg-violet-50/70 px-3 py-3">
-          <p className="text-xs font-bold text-violet-700">
-            <span aria-hidden>“ </span>
-            {child.nickname}の日記
-          </p>
-          <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
+        <blockquote className="border-l-2 border-sky-300 pl-3">
+          <p className="text-xs font-bold text-sky-800">{child.nickname}の日記</p>
+          <p className="mt-1.5 whitespace-pre-wrap break-words text-sm leading-relaxed text-stone-700">
             {row.child_diary.trim()}
           </p>
         </blockquote>
       )}
 
-      {otherNotes.length > 0 && (
-        <div className="space-y-1 border-t border-slate-100 pt-2">
-          {otherNotes.map((note, index) => (
-            <p
-              key={`${index}-${note}`}
-              className="text-sm leading-relaxed text-slate-700"
-            >
-              <span className="font-bold text-slate-500">その他:</span> {note}
-            </p>
-          ))}
-        </div>
-      )}
     </article>
   );
 }
