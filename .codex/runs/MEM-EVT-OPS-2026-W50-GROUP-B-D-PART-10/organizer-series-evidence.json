@@ -1,0 +1,757 @@
+{
+  "mission_id": "MEM-EVT-OPS-2026-W50-GROUP-B-D-PART-10",
+  "executed_in_this_mission": true,
+  "executed_at": "2026-12-11T05:42:54.024043+00:00",
+  "horizon_end_date": "2027-02-05",
+  "per_region": {
+    "nagano": {
+      "sources_checked": [
+        {
+          "url": "https://150th.pref.nagano.lg.jp/event/",
+          "organizer_name": "長野県150周年記念事業",
+          "multi_venue_basis": "県の記念事業の日程がMIDORI長野、県立長野図書館、ギャラリー82等の複数会場を網羅。",
+          "host_shared_with_registry_reason": "県150周年記念事業による複数会場の総合日程。",
+          "status": 200,
+          "checked_at": "2026-12-11T05:41:27.013954+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://naganobunka.or.jp/event/",
+          "organizer_name": "一般財団法人 長野県文化振興事業団",
+          "multi_venue_basis": "県民文化会館・松本文化会館・伊那文化会館の公演を財団の共通イベント一覧で公開。",
+          "host_shared_with_registry_reason": "単一施設のページではなく、財団が運営する長野・松本・伊那の会館を横断した公開日程。詳細は共通日程に掲載された公演の一次情報。",
+          "published_event_ids": "evt-w50d10-nagano-ina-kabuki evt-w50d10-nagano-ina-kabuki-exhibit",
+          "status": 200,
+          "checked_at": "2026-12-11T05:41:29.603558+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://naganobunka.or.jp/event/page/2/",
+          "organizer_name": "一般財団法人 長野県文化振興事業団",
+          "multi_venue_basis": "県民文化会館・松本文化会館・伊那文化会館の公演を財団の共通イベント一覧で公開。",
+          "host_shared_with_registry_reason": "単一施設のページではなく、財団が運営する長野・松本・伊那の会館を横断した公開日程。詳細は共通日程に掲載された公演の一次情報。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T05:41:47.843767+00:00"
+        },
+        {
+          "url": "https://naganobunka.or.jp/event/page/3/",
+          "organizer_name": "一般財団法人 長野県文化振興事業団",
+          "multi_venue_basis": "県民文化会館・松本文化会館・伊那文化会館の公演を財団の共通イベント一覧で公開。",
+          "host_shared_with_registry_reason": "単一施設のページではなく、財団が運営する長野・松本・伊那の会館を横断した公開日程。詳細は共通日程に掲載された公演の一次情報。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T05:41:48.619835+00:00"
+        },
+        {
+          "url": "https://naganobunka.or.jp/event/inabun/3364/",
+          "organizer_name": "一般財団法人 長野県文化振興事業団",
+          "multi_venue_basis": "県民文化会館・松本文化会館・伊那文化会館の公演を財団の共通イベント一覧で公開。",
+          "host_shared_with_registry_reason": "単一施設のページではなく、財団が運営する長野・松本・伊那の会館を横断した公開日程。詳細は共通日程に掲載された公演の一次情報。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T05:41:49.331677+00:00"
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://naganobunka.or.jp/event/n-bunka/3355/",
+          "status": 200,
+          "checked_at": "2026-12-11T05:41:50.060363+00:00"
+        },
+        {
+          "url": "https://naganobunka.or.jp/event/inabun/3344/",
+          "status": 200,
+          "checked_at": "2026-12-11T05:41:50.961537+00:00"
+        },
+        {
+          "url": "https://naganobunka.or.jp/event/matsubun/3316/",
+          "status": 200,
+          "checked_at": "2026-12-11T05:41:51.803103+00:00"
+        },
+        {
+          "url": "https://naganobunka.or.jp/event/n-bunka/3312/",
+          "status": 200,
+          "checked_at": "2026-12-11T05:41:53.036466+00:00"
+        },
+        {
+          "url": "https://naganobunka.or.jp/event/matsubun/3223/",
+          "status": 200,
+          "checked_at": "2026-12-11T05:42:15.674623+00:00"
+        }
+      ],
+      "candidate_dispositions": [
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "第17回信州農村歌舞伎祭",
+          "reason": "主催詳細で開催日・会場・参加経路を確認。",
+          "event_id": "evt-w50d10-nagano-ina-kabuki"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "信州農村歌舞伎祭 関連展示",
+          "reason": "主催詳細で開催日・会場・参加経路を確認。",
+          "event_id": "evt-w50d10-nagano-ina-kabuki-exhibit"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "まつぶんクリスマスフェスティバル2026",
+          "reason": "松本文化会館の一般公開と同じ公演を既に登録。",
+          "event_id": "evt-nagano-w45d8-matsubun-xmas"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "ニューイヤー・コンサート2027",
+          "reason": "県民文化会館の小学生以上向け招待案内と日付を確認。",
+          "event_id": "evt-nagano-w45d8-vienna-newyear"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "こころにつながる 新春寄席",
+          "reason": "未就学児は入場不可で、公式内容に子ども向けプログラムなし。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "音楽家気分で世界のピアノを奏でよう",
+          "reason": "12月5日終了のWEB先行先着期間が一般発売欄にも表示され、現在の予約経路・残枠を確認できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "コンテンポラリーダンスワークショップ",
+          "reason": "2月参加者はワークショップと成果公演に参加する条件。初参加の親子が今から申し込めるか確認できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "長野県150周年記念事業の開催中企画",
+          "reason": "県公式の最初の種別で全12件を判定済み。今回の再取得でも掲載内容に変化なし。"
+        }
+      ],
+      "candidates_found": 8,
+      "added": 2,
+      "duplicate_or_already_present": 3,
+      "hold": 3,
+      "stale_false": 0
+    },
+    "saitama": {
+      "sources_checked": [
+        {
+          "url": "https://www.parks.or.jp/event/",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "published_event_ids": "evt-w50d10-saitama-zoo-sheep-newyear evt-w50d10-saitama-aquarium-invasive evt-w50d10-saitama-tokorozawa-wood-quest evt-w50d10-saitama-tokorozawa-tea-xmas evt-w50d10-saitama-aquarium-smile evt-w50d10-saitama-aquarium-fish-footbath evt-w50d10-saitama-zoo-capybara evt-w50d10-saitama-aquarium-backstage evt-w50d10-saitama-chikozan-animal-bath evt-w50d10-saitama-chikozan-pony-weigh evt-w50d10-saitama-zoo-butter",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:14.705576+00:00",
+          "cadence_surface": true
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/009/009487.html",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:44.821145+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/suizokukan/event/009/009486.html",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:45.470672+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/tokorozawa-kokuu/event/009/009460.html",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:47.484880+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/tokorozawa-kokuu/event/009/009451.html",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:49.165973+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/suizokukan/event/009/009446.html",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:49.779662+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/suizokukan/event/009/009421.html",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:53.952276+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/009/009436.html",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:44.821263+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/suizokukan/event/009/009422.html",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:48.077244+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/chikozan/event/008/008227.html",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:51.646073+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/chikozan/event/006/006142.html",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:53.398732+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/000/000223.html",
+          "organizer_name": "公益財団法人 埼玉県公園緑地協会",
+          "multi_venue_basis": "公式一覧は所沢航空記念公園、埼玉県こども動物自然公園、羽生水郷公園、智光山公園ほか各施設のイベントを掲載。",
+          "host_shared_with_registry_reason": "県公園緑地協会の同じホストが複数園を横断して告知。個別詳細は同じ公式日程からの一次確認。",
+          "cadence_role": "follow_through",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:53.953269+00:00"
+        }
+      ],
+      "source_cadence_checks": [
+        {
+          "url": "https://www.parks.or.jp/kazohanasaki/event/009/009457.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:46.069516+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/chikozan/event/009/009453.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:46.820431+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/shirakobatosuijo/event/009/009449.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:48.042593+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/tokorozawa-kokuu/event/009/009287.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:48.611400+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/kawagoesuijo/event/009/009440.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:50.358740+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/tokorozawa-kokuu/event/008/008873.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:51.010635+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/kumagaya/event/009/009430.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:51.608754+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/kumagaya/event/009/009416.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:52.212649+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/kumagaya/event/008/008793.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:52.784888+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/suizokukan/event/009/009401.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:53.368041+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/009/009437.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:45.470281+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/004/004551.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:46.087349+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/kawagoesuijo/event/009/009442.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:46.813621+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/009/009405.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:47.498369+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/suizokukan/event/009/009424.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:48.622049+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/009/009417.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:49.172060+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/suizokukan/event/009/009423.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:49.790569+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/shirakobatosuijo/event/009/009377.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:50.340213+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/suizokukan/event/009/009350.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:50.969254+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/shirakobatosuijo/event/009/009336.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:51.551657+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/009/009309.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:52.127810+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/tokorozawa-kokuu/event/009/009314.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:52.739189+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/yoshimi/event/009/009312.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:53.335494+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/saitamasuijo/event/009/009310.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:53.975471+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/tokorozawa-kokuu/event/008/008971.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:44.818605+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/kazohanasaki/event/009/009114.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:45.471096+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/kawagoesuijo/event/009/009110.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:46.110367+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/008/008921.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:46.815961+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/006/006349.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:47.457308+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/koshigaya/event/008/008975.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:48.047233+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/omiyazoo/event/006/006479.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:48.590983+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/kazohanasaki/event/008/008792.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:49.164808+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/kumagaya/event/007/007851.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:49.780117+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/008/008629.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:50.341786+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/008/008628.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:51.017052+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/003/003266.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:52.238949+00:00"
+        },
+        {
+          "url": "https://www.parks.or.jp/sczoo/event/006/006724.html",
+          "status": 200,
+          "checked_at": "2026-12-11T06:07:52.812692+00:00"
+        }
+      ],
+      "candidate_dispositions": [
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "埼玉県こども動物自然公園 お正月イベント2027",
+          "reason": "公園・施設公式の詳細で日時、会場と親子の参加経路を確認。",
+          "event_id": "evt-w50d10-saitama-zoo-sheep-newyear"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "さいたま水族館 外来種を知ろう",
+          "reason": "公園・施設公式の詳細で日時、会場と親子の参加経路を確認。",
+          "event_id": "evt-w50d10-saitama-aquarium-invasive"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "2027　プールトラウトグランプリ",
+          "reason": "競技型トラウト大会。通常の親子体験枠と子どもの参加資格は確認できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "【植物園】お正月の寄せ植え教室",
+          "reason": "寄せ植えの申込枠・子どもの参加可否を確認できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "所沢航空記念公園 木彫りクエスト",
+          "reason": "公園・施設公式の詳細で日時、会場と親子の参加経路を確認。",
+          "event_id": "evt-w50d10-saitama-tokorozawa-wood-quest"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "ウォーキング＆ストレッチ教室開催！！",
+          "reason": "運動教室。園児が参加できる内容・条件を確認できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "【イベント】ヨガ教室（ほんわかヨガ）〈春季・秋季第二水曜開催！！〉",
+          "reason": "ヨガ教室。親子向けの対象又は参加枠を確認できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "親子で楽しむ クリスマス茶会",
+          "reason": "公園・施設公式の詳細で日時、会場と親子の参加経路を確認。",
+          "event_id": "evt-w50d10-saitama-tokorozawa-tea-xmas"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "さいたま水族館 スマイル幼稚園",
+          "reason": "公園・施設公式の詳細で日時、会場と親子の参加経路を確認。",
+          "event_id": "evt-w50d10-saitama-aquarium-smile"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "フリーマーケット　1月～3月",
+          "reason": "会場の連続期間の表示。各回の出店・観覧条件を確定できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "【イベント】ヨガ教室（リフレッシュヨガ）〈春季・秋季第三土曜日に開催！〉",
+          "reason": "ヨガ教室。親子向けの対象又は参加枠を確認できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "野鳥観察会",
+          "reason": "開催日の案内は確認。小さな子どもの参加経路と対象条件の公式本文を確認できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "12月【公園イベント情報】主なスポーツ大会やイベントなど",
+          "reason": "大会一覧。子ども・家族の体験参加枠としての確定条件なし。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "令和8年度 スポ文講座",
+          "reason": "通年多数の講座の一覧。個別の親子向け参加枠を確定できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "冬のイルミネーション2026",
+          "reason": "施設公式の日付欄は12月13日（日）、点灯時刻欄は12月13日（土曜）。当該回の公式表記が矛盾。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "さいたま水族館 おさかなの足湯",
+          "reason": "公園・施設公式の詳細で日時、会場と親子の参加経路を確認。",
+          "event_id": "evt-w50d10-saitama-aquarium-fish-footbath"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "カピバラ温泉2026",
+          "reason": "公園・施設公式の詳細で日時、会場と親子の参加経路を確認。",
+          "event_id": "evt-w50d10-saitama-zoo-capybara"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "足湯体験",
+          "reason": "カピバラ温泉に付随する同会場企画。午後2:15から当日先着券。単独掲載は保留。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "工作教室",
+          "reason": "定例工作教室。今回の作品・小さな子どもの参加枠は追加確認待ち。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "12月スタジオプログラム",
+          "reason": "一般スタジオプログラム一覧。子ども向け参加枠の確定案内なし。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "第83回ズーオリエンテーリング「コアラからまなぶ動物のなぞ～おかげさまで来園40周年～」",
+          "reason": "コアラ40周年の既存関連企画と同施設。同一区分での見せ方を確認。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "飼育員とめぐる水族館 探検ツアー",
+          "reason": "公園・施設公式の詳細で日時、会場と親子の参加経路を確認。",
+          "event_id": "evt-w50d10-saitama-aquarium-backstage"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "チョウザメの餌やり解説",
+          "reason": "水族館内の定例解説枠。親子の独立した行き先企画としては探検ツアーを優先。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "年末ビンゴ大会2026",
+          "reason": "参加は事前抽選。当該回の応募受付状況と新規参加可否を確認できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "飼育員による解説イベント「ホリデースクール」",
+          "reason": "水族館内の定例解説枠。親子向けの独立枠としては探検ツアーを優先。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "令和８年度イベント一覧（１０月～１２月）",
+          "reason": "園の複数イベントの一覧。個別の公式会場と参加条件が確認できる項目を優先。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "特別企画展「Gold Fish Science ～金魚から科学する～」",
+          "reason": "施設公式の最新日程と既存掲載を照合した。",
+          "event_id": "evt-6966-202610-f10-04"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "フリーマーケット開催について（9月25日更新）",
+          "reason": "フリーマーケットの複数回の告知。親子対象の確定回と参加条件は確認できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "アートフェスタ2026「watch! Animal sign」",
+          "reason": "施設公式の最新日程と既存掲載を照合した。",
+          "event_id": "evt-519-202610-artfesta"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "【イベント】所沢飛行場と航空公園のあゆみ",
+          "reason": "各回の観覧・参加手続きがまとまっておらず、1月開催回を要確認。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "パークゴルフ大会　開催日のお知らせ.",
+          "reason": "施設公式の最新日程と既存掲載を照合した。",
+          "event_id": "evt-hold-b3-254"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "上尾プレーパーク　めぶきの会",
+          "reason": "協会公式は受付終了と表示。今後回の参加経路の確認待ち。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "【12月19日開催】 いきものガイドウォーク",
+          "reason": "有料になったガイドウォーク。新規予約枠と年齢条件の確認待ち。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "12月・1月・2月・3月　フリーマーケット",
+          "reason": "フリーマーケットの日程集約。当該回の開催・一般観覧条件の要確認。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "フリーマーケット　10月～12月",
+          "reason": "フリーマーケットの日程集約。当該回の開催・一般観覧条件の要確認。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "ワークシートの問題・解答・解説",
+          "reason": "ワークシートの解答集。独立した開催枠を持つイベントなし。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "キリンのバックヤードツアー",
+          "reason": "施設公式の最新日程と既存掲載を照合した。",
+          "event_id": "evt-f9-519-giraffe-2026"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "プレーパークinたかもとヘルスパーク",
+          "reason": "施設公式の最新日程と既存掲載を照合した。",
+          "event_id": "evt-hold-b3-258"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "定例イベント",
+          "reason": "通常営業の定例体験一覧。今回の特別開催として切り出せる条件なし。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "👚子ども服譲渡会👕",
+          "reason": "子ども服の譲渡活動。一般家族向けの個別体験プログラムなし。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "親子deボール遊びしよ♪",
+          "reason": "通年の親子遊びの案内。今期の個別の開催時刻・会場を要確認。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "みんなでつくろう　世界ねずっ地図",
+          "reason": "通年の園内掲示関連企画。今回の独立したイベント開催条件を確認できず。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "コアラ HAPPY 40th ANNIVERSARY！",
+          "reason": "施設公式の最新日程と既存掲載を照合した。",
+          "event_id": "evt-f9-519-koalab-2026"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "智光山公園こども動物園 どうぶつ温泉",
+          "reason": "公園・施設公式の詳細で日時、会場と親子の参加経路を確認。",
+          "event_id": "evt-w50d10-saitama-chikozan-animal-bath"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "hold",
+          "title": "体験・定例イベント",
+          "reason": "通年の定例体験一覧。開催回を特定した体験を個別に扱った。"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "duplicate_or_already_present",
+          "title": "ZOO HOPPER GUIDE（ズーホッパーガイド）",
+          "reason": "施設公式の最新日程と既存掲載を照合した。",
+          "event_id": "evt-f9-519-hopper-2026"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "ポニーとロバの体重測定",
+          "reason": "公園・施設公式の詳細で日時、会場と親子の参加経路を確認。",
+          "event_id": "evt-w50d10-saitama-chikozan-pony-weigh"
+        },
+        {
+          "source_type": "organizer",
+          "disposition": "added",
+          "title": "埼玉県こども動物自然公園 バターづくり体験",
+          "reason": "公園・施設公式の詳細で日時、会場と親子の参加経路を確認。",
+          "event_id": "evt-w50d10-saitama-zoo-butter"
+        }
+      ],
+      "candidates_found": 48,
+      "added": 11,
+      "duplicate_or_already_present": 7,
+      "hold": 30,
+      "stale_false": 0
+    }
+  }
+}
