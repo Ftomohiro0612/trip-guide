@@ -55,7 +55,7 @@ export default function VisitCompletePage() {
 
   if (failed) {
     return (
-      <main className="mx-auto max-w-lg px-4 py-16 text-center">
+      <main data-visit-memory-screen className="mx-auto max-w-lg px-4 py-16 text-center">
         <p className="text-sm text-slate-600">完了した記録を確認できませんでした。</p>
         <Link href="/mypage/visits" className="mt-6 inline-flex font-bold text-brand underline">
           おでかけ履歴を見る
@@ -64,7 +64,7 @@ export default function VisitCompletePage() {
     );
   }
   if (!context || !data) {
-    return <main className="mx-auto max-w-lg px-4 py-16 text-center text-sm text-slate-500">記録を確認しています...</main>;
+    return <main data-visit-memory-screen className="mx-auto max-w-lg px-4 py-16 text-center text-sm text-slate-500">記録を確認しています...</main>;
   }
 
   const visitsHref = data.children.length === 0 ? "/mypage/visits?no_child=1" : "/mypage/visits";
@@ -75,7 +75,7 @@ export default function VisitCompletePage() {
   ));
 
   return (
-    <main className="fixed inset-0 z-[60] overflow-y-auto bg-[#fffaf3] px-4 py-5 text-center">
+    <main data-visit-memory-screen className="fixed inset-0 z-[60] overflow-y-auto bg-[#fffaf3] px-4 py-5 text-center">
       <div className="mx-auto flex min-h-full max-w-lg flex-col items-center justify-center gap-5">
       <VisitCompletionViewEvent visitId={context.visitId} entryMethod={context.entryMethod} />
       <div>
@@ -150,7 +150,7 @@ export default function VisitCompletePage() {
 function MemoryCard({ memory }: { memory: LoadedCompletion["memoryPreviews"][number] }) {
   const strip = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  const detailHref = `/mypage/visits/${memory.visitId}`;
+  const detailHref = `/mypage/visits/${memory.visitId}?from=complete`;
   const count = memory.photoUrls.length;
   function goTo(next: number) {
     const gallery = strip.current;

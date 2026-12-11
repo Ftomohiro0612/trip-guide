@@ -31,7 +31,6 @@ import {
   visitLabel,
   weatherLabels,
 } from "@/lib/visit-labels";
-import DeleteVisitButton from "../DeleteVisitButton";
 import VisitPhotoGallery, {
   type VisitPhotoGalleryPhoto,
 } from "./VisitPhotoGallery";
@@ -83,11 +82,6 @@ type VisitPhoto = {
   taken_on: string | null;
 };
 
-function formatVisitedOn(value: string | null): string {
-  if (!value) return "日付未設定";
-  return value.replaceAll("-", "/");
-}
-
 function chipLabel(labels: Record<string, string>, value: string | null): string | null {
   if (!value) return null;
   const label = visitLabel(labels, value);
@@ -111,26 +105,6 @@ function hasOtherNotes(row: VisitChildCardData): boolean {
   );
 }
 
-function SummaryChip({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: string;
-  tone: "green" | "violet";
-}) {
-  const className =
-    tone === "green"
-      ? "rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-bold text-emerald-700 ring-1 ring-emerald-100"
-      : "rounded-full bg-violet-50 px-3 py-1.5 text-sm font-bold text-violet-700 ring-1 ring-violet-100";
-  return (
-    <span className={className}>
-      {label}: {value}
-    </span>
-  );
-}
-
 export default async function VisitDetailPage({
   params,
   searchParams,
@@ -142,10 +116,10 @@ export default async function VisitDetailPage({
   const query = await searchParams;
   // アルバムから開いたときは、アルバムの同じページへ戻れるようにする
   const albumPage = Number(query.p);
-  const backToAlbum =
-    query.from === "album"
-      ? `/mypage/album${Number.isInteger(albumPage) && albumPage > 0 && albumPage < 1000 ? `#p=${albumPage}` : ""}`
-      : null;
+  const albumPosition = query.from === "album" &&
+    Number.isInteger(albumPage) && albumPage > 0 && albumPage < 1000 ? `#p=${albumPage}` : "";
+  const fromCompletion = query.from === "complete";
+  const backHref = fromCompletion ? "/mypage/visits/complete" : `/mypage/album${albumPosition}`;
   const supabase = await createClient();
   const {
     data: { user },
@@ -190,7 +164,7 @@ export default async function VisitDetailPage({
     supabase
       .from("visit_children")
       .select(
-        "id, child_id, child_age_at_visit, satisfaction, interest_other_note, behavior_other_note, child_diary, children(nickname, birth_year, birth_month, avatar_url), visit_child_tags(tag_id, reaction_tags(label))",
+        "id, child_id, child_age_at_visit, satisfaction, interest_other_note, behavior_other_note, child_diary, children(nickname, birth_year, birth_month, avatar_url), visit_child_tags(tag_id, reaction_tags(label, tag_type))",
       )
       .eq("visit_id", visitRow.id),
     supabase
@@ -220,7 +194,7 @@ export default async function VisitDetailPage({
     const { data: previousVisitChildren } = await supabase
       .from("visit_children")
       .select(
-        "id, child_id, child_age_at_visit, satisfaction, interest_other_note, behavior_other_note, child_diary, children(nickname, birth_year, birth_month, avatar_url), visit_child_tags(tag_id, reaction_tags(label))",
+        "id, child_id, child_age_at_visit, satisfaction, interest_other_note, behavior_other_note, child_diary, children(nickname, birth_year, birth_month, avatar_url), visit_child_tags(tag_id, reaction_tags(label, tag_type))",
       )
       .eq("visit_id", previousVisit.id);
     previousChildRows = (previousVisitChildren ?? []) as VisitChildCardData[];
@@ -293,9 +267,9 @@ export default async function VisitDetailPage({
   const reflectiveChildRows = childRows.filter(
     (row) => Boolean(row.satisfaction) || hasReactionTags(row) || hasOtherNotes(row),
   );
-  const revisitLabel = chipLabel(familyRevisitLabels, visitRow.family_revisit);
-  const fatigueLabel = chipLabel(fatigueLabels, visitRow.parent_fatigue);
-  const optionalSummaryItems = [
+  const summaryItems = [
+    { label: "また行きたいか", value: chipLabel(familyRevisitLabels, visitRow.family_revisit) },
+    { label: "親の疲れ度", value: chipLabel(fatigueLabels, visitRow.parent_fatigue) },
     { label: "天気", value: chipLabel(weatherLabels, visitRow.weather) },
     { label: "混雑", value: chipLabel(crowdingLabels, visitRow.crowding) },
     { label: "アクセス・移動", value: chipLabel(parkingLabels, visitRow.parking) },
@@ -315,161 +289,65 @@ export default async function VisitDetailPage({
       value: chipLabel(expectationLabels, visitRow.expectation_vs_reality),
     },
   ].filter((item): item is { label: string; value: string } => Boolean(item.value));
-  const hasPrimarySummary = Boolean(revisitLabel || fatigueLabel);
-
   return (
-    <main className="min-h-screen bg-[#fffaf3]">
-    <div className="mx-auto max-w-lg">
-      {PHOTO_UPLOAD_ENABLED && photos.length > 0 && (
-        <div className="px-4 pt-4">
-        <div className="overflow-hidden rounded-[2rem] shadow-2xl">
-        <VisitPhotoGallery
-          visitId={visitRow.id}
-          initialPhotos={photos}
-          deletable={false}
-          variant="large"
-        />
-        </div>
-        </div>
-      )}
-
-      <div className="space-y-6 px-4 py-7">
-        {backToAlbum ? (
-          <Link
-            href={backToAlbum}
-            className="inline-block rounded-full bg-amber-500 px-4 py-2 text-sm font-black text-white shadow-sm"
-          >
-            ← アルバムに戻る
+    <main data-visit-memory-screen className="min-h-screen bg-[#fbf6ee] text-stone-800">
+      <div className="mx-auto max-w-3xl space-y-7 px-4 pb-10 pt-5 sm:px-8 sm:pt-8">
+        <div className="flex items-center justify-between gap-4">
+          <Link href={backHref} className="py-2 text-sm font-bold text-stone-600 underline underline-offset-4">
+            {fromCompletion ? "← 保存結果に戻る" : "← アルバムに戻る"}
           </Link>
-        ) : (
-          <Link
-            href="/mypage/visits"
-            className="text-slate-400 hover:text-slate-600 transition-colors"
-          >
-            ← 履歴に戻る
+          <Link href={`/mypage/visits/${visitRow.id}/edit`} className="rounded-full border border-stone-300 px-4 py-2 text-xs font-bold text-stone-600 hover:bg-white">
+            {isDraft ? "下書きを編集" : "編集"}
           </Link>
-        )}
+        </div>
 
         <header className="space-y-2">
-          <p className="text-xs font-black tracking-[0.18em] text-amber-600">OUR FAMILY MEMORY</p>
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h1 className="break-words text-2xl font-black leading-tight text-slate-950">
-                {isEventRecord ? (
-                  displayName
-                ) : (
-                  <Link
-                    href={`/mypage/visits/facility/${visitRow.facility_slug}`}
-                    className="hover:text-brand transition-colors"
-                  >
-                    {displayName}
-                  </Link>
-                )}
-              </h1>
-              {isEventRecord && (
-                <div className="mt-2 space-y-1">
-                  <span className="inline-flex rounded-full bg-violet-100 px-2.5 py-1 text-xs font-bold text-violet-700">
-                    イベント記録
-                  </span>
-                  {visitRow.event_date_label_snapshot && (
-                    <p className="text-sm font-bold text-slate-700">
-                      {visitRow.event_date_label_snapshot}
-                    </p>
-                  )}
-                  {visitRow.event_venue_name_snapshot && (
-                    <p className="text-sm text-slate-600">
-                      会場: {visitRow.event_venue_name_snapshot}
-                      {visitRow.event_prefecture_label_snapshot
-                        ? `（${visitRow.event_prefecture_label_snapshot}）`
-                        : ""}
-                    </p>
-                  )}
-                </div>
-              )}
-              {isDraft && (
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">
-                    下書き
-                  </span>
-                  <Link
-                    href={`/mypage/visits/${visitRow.id}/edit`}
-                    className="text-xs font-bold text-brand hover:underline"
-                  >
-                    編集して公開
-                  </Link>
-                </div>
-              )}
-              {hasFacilityPage ? (
-                <Link
-                  href={`/facilities/${facility.slug}`}
-                  className="mt-1 inline-block text-sm text-brand hover:underline"
-                >
-                  施設ページを見る →
-                </Link>
-              ) : facility ? (
-                <p className="mt-1 text-sm text-slate-400">
-                  施設ページは現在公開していません
-                </p>
-              ) : null}
-            </div>
-            <span className="shrink-0 text-xs text-slate-400">
-              {isEventRecord ? "記録日: " : ""}
-              {formatVisitedOn(visitRow.visited_on)}
-            </span>
-          </div>
+          {visitRow.visited_on && (
+            <time dateTime={visitRow.visited_on} className="text-sm font-black tracking-widest text-amber-800">
+              {visitRow.visited_on.replaceAll("-", "/")}
+            </time>
+          )}
+          <h1 className="break-words text-3xl font-black leading-tight text-stone-900 sm:text-4xl">{displayName}</h1>
+          {isDraft && <p className="text-xs font-bold text-amber-800">下書き</p>}
+          {isEventRecord && visitRow.event_date_label_snapshot && (
+            <p className="text-sm text-stone-600">{visitRow.event_date_label_snapshot}</p>
+          )}
+          {isEventRecord && visitRow.event_venue_name_snapshot && (
+            <p className="text-sm text-stone-600">
+              {visitRow.event_venue_name_snapshot}
+              {visitRow.event_prefecture_label_snapshot ? `（${visitRow.event_prefecture_label_snapshot}）` : ""}
+            </p>
+          )}
         </header>
 
-        {hasSameFacilityHistory && (
-          <Link
-            href={`/mypage/visits/facility/${visitRow.facility_slug}`}
-            className="group flex items-center justify-between gap-3 rounded-[2rem] bg-gradient-to-r from-slate-950 via-violet-950 to-rose-950 px-5 py-5 text-sm font-black text-white shadow-lg transition-transform hover:-translate-y-0.5"
-          >
-            <span>
-              <span className="block text-xs font-bold tracking-[0.16em] text-white/60">MEMORIES AT THIS PLACE</span>
-              <span className="mt-1 block">この場所での思い出をすべて見る</span>
-              <span className="mt-0.5 block text-xs font-normal text-white/70">
-                同じ場所の記録を時系列で振り返れます
-              </span>
-            </span>
-            <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:translate-x-1">
-              →
-            </span>
-          </Link>
+        {photos.length > 0 && (
+          <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-sm ring-1 ring-amber-900/10">
+            <VisitPhotoGallery visitId={visitRow.id} initialPhotos={photos} deletable={false} variant="large" />
+          </div>
         )}
 
-        {previousVisit && (
-          <VisitComparison
-            previousVisit={previousVisit}
-            currentVisit={visitRow}
-            previousChildren={previousChildRows}
-            currentChildren={childRows}
-          />
+        {visitRow.parent_memo?.trim() && (
+          <blockquote className="border-l-4 border-amber-400 pl-4">
+            <p className="mb-1 text-xs font-bold text-amber-800">日記・メモ</p>
+            <p className="whitespace-pre-wrap break-words text-base leading-relaxed">{visitRow.parent_memo.trim()}</p>
+          </blockquote>
         )}
 
         {reflectiveChildRows.length > 0 && (
           <section className="space-y-3">
-            <h2 className="font-bold text-slate-800">子どもの反応</h2>
-            <div className="space-y-3">
+            <h2 className="text-lg font-black text-stone-900">子どもたちの思い出</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
               {reflectiveChildRows.map((row) => {
                 const child = getVisitChildProfile(row.children);
                 if (!child) return null;
-                const avatarUrl = child.avatar_url
-                  ? avatarUrlByPath.get(child.avatar_url) ?? null
-                  : null;
-                const growthRecord = findGrowthRecordOnOrBefore(
-                  growthRows,
-                  row.child_id,
-                  visitRow.visited_on,
-                );
+                const growthRecord = findGrowthRecordOnOrBefore(growthRows, row.child_id, visitRow.visited_on);
                 return (
                   <VisitChildCard
                     key={row.id}
                     row={row}
                     visitedOn={visitRow.visited_on}
-                    avatarUrl={avatarUrl}
-                    approximateHeightCm={
-                      growthRecord ? growthRecordHeight(growthRecord) : null
-                    }
+                    avatarUrl={child.avatar_url ? avatarUrlByPath.get(child.avatar_url) ?? null : null}
+                    approximateHeightCm={growthRecord ? growthRecordHeight(growthRecord) : null}
                   />
                 );
               })}
@@ -477,76 +355,47 @@ export default async function VisitDetailPage({
           </section>
         )}
 
-        {(hasPrimarySummary || optionalSummaryItems.length > 0) && (
+        {summaryItems.length > 0 && (
           <section className="space-y-3">
-            <h2 className="font-bold text-slate-800">評価サマリ</h2>
-            {hasPrimarySummary && (
-              <div className="flex flex-wrap gap-2">
-                {revisitLabel && (
-                  <SummaryChip
-                    label="また行きたい"
-                    value={revisitLabel}
-                    tone="green"
-                  />
-                )}
-                {fatigueLabel && (
-                  <SummaryChip
-                    label="親の疲れ度"
-                    value={fatigueLabel}
-                    tone="violet"
-                  />
-                )}
-              </div>
-            )}
-            {optionalSummaryItems.length > 0 && (
-              <dl className="grid gap-2 sm:grid-cols-2">
-                {optionalSummaryItems.map((item) => (
-                  <div
-                    key={item.label}
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-2"
-                  >
-                    <dt className="text-xs font-bold text-slate-400">
-                      {item.label}
-                    </dt>
-                    <dd className="mt-0.5 text-sm font-medium text-slate-800">
-                      {item.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            )}
+            <h2 className="text-lg font-black text-stone-900">この日のおでかけ</h2>
+            <dl className="grid gap-x-6 gap-y-2 border-y border-amber-900/15 py-4 text-sm sm:grid-cols-2">
+              {summaryItems.map(({ label, value }) => (
+                <div key={label} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                  <dt className="text-xs font-bold text-stone-600">{label}</dt>
+                  <dd className="font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
         )}
 
-        {visitRow.parent_memo?.trim() && (
-          <section className="space-y-2">
-            <h2 className="font-bold text-slate-800">メモ</h2>
-            <div className="bg-white border border-slate-200 rounded-xl px-4 py-3">
-              <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
-                {visitRow.parent_memo}
-              </p>
-            </div>
-          </section>
-        )}
-
-        <div className="space-y-3 pt-2">
-          <Link
-            href={`/mypage/visits/${visitRow.id}/edit`}
-            className="block w-full rounded-xl bg-slate-950 py-3.5 text-center text-sm font-black text-white transition-colors hover:bg-slate-800"
-          >
-            編集する
-          </Link>
-          <div className="text-right">
-            <DeleteVisitButton
-              visitId={visitRow.id}
-              facilityName={displayName}
-              redirectTo="/mypage/visits"
-              variant="subtle"
+        {previousVisit && (
+          <details className="space-y-3">
+            <summary className="cursor-pointer text-sm font-bold text-stone-600">前に行ったときの記録と見比べる</summary>
+            <VisitComparison
+              previousVisit={previousVisit}
+              currentVisit={visitRow}
+              previousChildren={previousChildRows}
+              currentChildren={childRows}
             />
+          </details>
+        )}
+
+        {(hasSameFacilityHistory || hasFacilityPage) && (
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-stone-600">
+            {hasSameFacilityHistory && (
+              <Link href={`/mypage/visits/facility/${visitRow.facility_slug}`} className="underline underline-offset-4">
+                この場所での思い出をすべて見る
+              </Link>
+            )}
+            {hasFacilityPage && (
+              <Link href={`/facilities/${facility.slug}`} className="underline underline-offset-4">
+                施設ページを見る
+              </Link>
+            )}
           </div>
-        </div>
+        )}
       </div>
-    </div>
     </main>
   );
 }
