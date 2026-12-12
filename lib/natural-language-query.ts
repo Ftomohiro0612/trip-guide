@@ -1,4 +1,5 @@
 import { categories, prefectures } from "@/lib/facilities";
+import { normalizeForSearchMatch } from "@/lib/facility-name-match";
 import type { FilterParams } from "@/lib/filter";
 
 /**
@@ -57,6 +58,7 @@ function stripMatched(input: string, needle: string): string {
 
 export function parseNaturalLanguageQuery(
   rawInput: string,
+  facilityAliases: readonly string[] = [],
 ): NaturalLanguageQueryResult {
   const original = rawInput.trim();
   let working = original;
@@ -70,6 +72,14 @@ export function parseNaturalLanguageQuery(
     tags: [],
     q: "",
   };
+
+  const normalized = normalizeForSearchMatch(original);
+  if (
+    normalized &&
+    facilityAliases.some((alias) => normalizeForSearchMatch(alias) === normalized)
+  ) {
+    return { ...result, q: original };
+  }
 
   // 1. 都道府県(フルネーム優先。誤マッチを避けるため長い名称から試す)
   const prefectureCandidates = prefectures

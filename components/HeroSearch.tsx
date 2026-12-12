@@ -59,8 +59,9 @@ function getSpeechSupportedServerSnapshot() {
 function navigateToFacilitiesSearch(
   router: ReturnType<typeof useRouter>,
   query: string,
+  facilityAliases: readonly string[],
 ) {
-  const parsed = parseNaturalLanguageQuery(query);
+  const parsed = parseNaturalLanguageQuery(query, facilityAliases);
   const filters: FilterParams = {
     prefectures: parsed.prefectures,
     categories: parsed.categories,
@@ -81,7 +82,11 @@ function navigateToFacilitiesSearch(
   router.push(destination);
 }
 
-export default function HeroSearch() {
+export default function HeroSearch({
+  facilityAliases,
+}: {
+  facilityAliases: readonly string[];
+}) {
   const router = useRouter();
   const listboxId = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -263,7 +268,7 @@ export default function HeroSearch() {
     const trimmed = query.trim();
     if (!trimmed) return;
     setSuggestionsOpen(false);
-    navigateToFacilitiesSearch(router, trimmed);
+    navigateToFacilitiesSearch(router, trimmed, facilityAliases);
   }
 
   return (
