@@ -532,7 +532,11 @@ export default function HomePage() {
               </p>
 
               <div className="mx-auto mt-7 w-full max-w-2xl lg:mx-0">
-                <HeroSearch />
+                <HeroSearch
+                  facilityAliases={discoverableFacilities.flatMap(
+                    (facility) => facility.search_aliases ?? [],
+                  )}
+                />
               </div>
 
               <div className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-2 lg:mx-0 lg:justify-start">
